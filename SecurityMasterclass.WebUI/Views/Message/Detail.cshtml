@@ -1,0 +1,49 @@
+﻿@model SecurityMasterclass.WebUI.Models.MessageDetailViewModel
+
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <h3 class="mb-4">Mesaj Detayı</h3>
+
+            <div class="mb-3">
+                <strong>Gönderen:</strong>
+                <p>@Model.SenderUserName</p>
+            </div>
+
+            <div class="mb-3">
+                <strong>Konu:</strong>
+                <p>@Model.Subject</p>
+            </div>
+
+            <div class="mb-3">
+                <strong>Mesaj:</strong>
+                <p>@Model.Content</p>
+            </div>
+
+            <div class="mb-3">
+                <strong>Tarih:</strong>
+                <p>@Model.SentDate</p>
+            </div>
+
+            <a asp-controller="Message"
+               asp-action="Reply"
+               asp-route-id="@Model.MessageId"
+               class="btn btn-primary me-2">
+                Yanıtla
+            </a>
+
+
+            <a asp-controller="Message"
+               asp-action="Inbox"
+               class="btn btn-secondary">
+                Gelen Kutusuna Dön
+            </a>
+
+        </div>
+    </div>
+</div>

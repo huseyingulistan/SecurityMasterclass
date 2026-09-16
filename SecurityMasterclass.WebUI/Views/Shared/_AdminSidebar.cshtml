@@ -1,0 +1,211 @@
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var currentAction =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool IsActive(string controller, string action)
+    {
+        return string.Equals(
+                   currentController,
+                   controller,
+                   StringComparison.OrdinalIgnoreCase)
+               &&
+               string.Equals(
+                   currentAction,
+                   action,
+                   StringComparison.OrdinalIgnoreCase);
+    }
+}
+
+<style>
+    .sidebar-link.active {
+        background: rgba(56, 189, 248, 0.12);
+        color: #38bdf8;
+        font-weight: 600;
+        border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+        .sidebar-link.active:hover {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+            transform: none;
+        }
+
+        .sidebar-link.active .sidebar-icon {
+            color: #38bdf8;
+        }
+</style>
+
+
+<aside class="admin-sidebar">
+
+    <!-- BRAND -->
+
+    <div class="sidebar-brand">
+
+        <div class="sidebar-logo">
+            🛡️
+        </div>
+
+        <div>
+
+            <div class="sidebar-brand-title">
+                SecurityMaster
+            </div>
+
+            <div class="sidebar-brand-subtitle">
+                Admin Center
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-navigation">
+
+
+        <!-- MANAGEMENT -->
+
+        <div class="sidebar-section-title">
+            YÖNETİM
+        </div>
+
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="sidebar-link @(IsActive("Admin", "Index") ? "active" : "")"
+           aria-current="@(IsActive("Admin", "Index") ? "page" : null)">
+
+            <span class="sidebar-icon">
+                ▦
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Admin"
+           asp-action="SecurityEvents"
+           class="sidebar-link @(IsActive("Admin", "SecurityEvents") ? "active" : "")"
+           aria-current="@(IsActive("Admin", "SecurityEvents") ? "page" : null)">
+
+            <span class="sidebar-icon">
+                🛡️
+            </span>
+
+            <span>
+                Security Events
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Admin"
+           asp-action="AuditLogs"
+           class="sidebar-link @(IsActive("Admin", "AuditLogs") ? "active" : "")"
+           aria-current="@(IsActive("Admin", "AuditLogs") ? "page" : null)">
+
+            <span class="sidebar-icon">
+                📋
+            </span>
+
+            <span>
+                Audit Logs
+            </span>
+
+        </a>
+
+
+        <!-- COMMUNICATION -->
+
+        <div class="sidebar-section-title mt-4">
+            İLETİŞİM
+        </div>
+
+
+        <a asp-controller="Message"
+           asp-action="Inbox"
+           class="sidebar-link @(IsActive("Message", "Inbox") ? "active" : "")"
+           aria-current="@(IsActive("Message", "Inbox") ? "page" : null)">
+
+            <span class="sidebar-icon">
+                ✉️
+            </span>
+
+            <span>
+                Gelen Kutusu
+            </span>
+
+        </a>
+
+
+        <a asp-controller="Message"
+           asp-action="Outbox"
+           class="sidebar-link @(IsActive("Message", "Outbox") ? "active" : "")"
+           aria-current="@(IsActive("Message", "Outbox") ? "page" : null)">
+
+            <span class="sidebar-icon">
+                ➜
+            </span>
+
+            <span>
+                Giden Kutusu
+            </span>
+
+        </a>
+
+
+        <!-- SYSTEM -->
+
+        <div class="sidebar-section-title mt-4">
+            SİSTEM
+        </div>
+
+
+        <a asp-controller="Admin"
+           asp-action="Users"
+           class="sidebar-link @(IsActive("Admin", "Users") ? "active" : "")"
+           aria-current="@(IsActive("Admin", "Users") ? "page" : null)">
+
+            <span class="sidebar-icon">
+                👥
+            </span>
+
+            <span>
+                Kullanıcı Yönetimi
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- FOOTER -->
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-status-dot"></div>
+
+        <div>
+
+            <div class="sidebar-footer-title">
+                Sistem Aktif
+            </div>
+
+            <div class="sidebar-footer-text">
+                Tüm servisler çalışıyor
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>

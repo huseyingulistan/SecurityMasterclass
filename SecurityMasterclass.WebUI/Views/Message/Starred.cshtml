@@ -1,0 +1,63 @@
+﻿@model List<SecurityMasterclass.WebUI.Models.StarredMessageViewModel>
+
+@{
+    ViewData["Title"] = "Yıldızlı Mesajlar";
+}
+
+<div class="container mt-5">
+    <h3 class="mb-4">Yıldızlı Mesajlar</h3>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Tür</th>
+                <th>Kullanıcı</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MessageType</td>
+                    <td>@item.OtherUserName</td>
+
+                    <td>
+                        @if (item.MessageType == "Gelen")
+                        {
+                            <a asp-controller="Message"
+                               asp-action="Detail"
+                               asp-route-id="@item.MessageId">
+                                @item.Subject
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Message"
+                               asp-action="OutboxDetail"
+                               asp-route-id="@item.MessageId">
+                                @item.Subject
+                            </a>
+                        }
+                    </td>
+
+                    <td>@item.SentDate</td>
+
+                    <td>
+                        @if (item.IsRead)
+                        {
+                            <span>Okundu</span>
+                        }
+                        else
+                        {
+                            <span>Okunmadı</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

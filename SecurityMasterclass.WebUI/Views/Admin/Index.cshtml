@@ -1,0 +1,1987 @@
+﻿@model SecurityMasterclass.WebUI.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .admin-dashboard {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        min-height: 100vh;
+        padding: 28px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        background: var(--dashboard-bg);
+        color: var(--text-primary);
+        transition: background-color .25s ease, color .25s ease;
+    }
+
+        /* =========================================
+                   DARK THEME
+                   ========================================= */
+
+        .admin-dashboard[data-theme="dark"] {
+            --dashboard-bg: #0f172a;
+            --surface: #111827;
+            --surface-secondary: #1e293b;
+            --surface-hover: #273449;
+            --border: #1f2937;
+            --border-hover: #475569;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --table-header: #94a3b8;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .15);
+        }
+
+        /* =========================================
+                   LIGHT THEME
+                   ========================================= */
+
+        .admin-dashboard[data-theme="light"] {
+            --dashboard-bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-secondary: #f8fafc;
+            --surface-hover: #eef2f7;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --table-header: #475569;
+            --shadow: 0 10px 30px rgba(15, 23, 42, .06);
+        }
+
+    /* =========================================
+                   MAIN ADMIN LAYOUT
+                   ========================================= */
+
+    .admin-layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+        width: 100%;
+    }
+
+    .admin-main-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* =========================================
+                   SIDEBAR
+                   ========================================= */
+
+    .admin-sidebar {
+        width: 260px;
+        min-width: 260px;
+        position: sticky;
+        top: 20px;
+        min-height: calc(100vh - 56px);
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px 16px;
+        box-shadow: var(--shadow);
+        transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 8px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: var(--surface-secondary);
+        font-size: 22px;
+    }
+
+    .sidebar-brand-title {
+        color: var(--text-primary);
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .sidebar-brand-subtitle {
+        color: var(--text-muted);
+        font-size: 11px;
+        margin-top: 2px;
+    }
+
+    .sidebar-navigation {
+        flex: 1;
+        margin-top: 22px;
+    }
+
+    .sidebar-section-title {
+        padding: 0 10px 8px;
+        color: var(--text-muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 11px 12px;
+        margin-bottom: 5px;
+        text-decoration: none;
+        color: var(--text-secondary);
+        border-radius: 10px;
+        transition: .2s ease;
+    }
+
+        .sidebar-link:hover {
+            color: var(--text-primary);
+            background: var(--surface-hover);
+            transform: translateX(2px);
+        }
+
+    .sidebar-icon {
+        width: 22px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .sidebar-link-disabled {
+        opacity: .55;
+        cursor: default;
+    }
+
+        .sidebar-link-disabled:hover {
+            transform: none;
+            background: transparent;
+        }
+
+    .sidebar-footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 25px;
+        padding: 16px 10px 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .sidebar-status-dot {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 10px rgba(34, 197, 94, .6);
+    }
+
+    .sidebar-footer-title {
+        color: var(--text-primary);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .sidebar-footer-text {
+        color: var(--text-muted);
+        font-size: 10px;
+    }
+
+    /* =========================================
+                   DASHBOARD HEADER
+                   ========================================= */
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+        .dashboard-header h2 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .dashboard-header p {
+            margin-bottom: 0;
+            color: var(--text-secondary);
+        }
+
+    .dashboard-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* =========================================
+                   THEME BUTTON
+                   ========================================= */
+
+    .theme-toggle {
+        padding: 8px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text-primary);
+        font-size: 14px;
+        font-weight: 500;
+        transition: .2s ease;
+    }
+
+        .theme-toggle:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+
+    /* =========================================
+           SECURITY HEALTH SCORE
+           ========================================= */
+
+    .security-health-card {
+        padding: 24px;
+        margin-bottom: 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .health-score-label {
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .health-score-number {
+        color: var(--text-primary);
+        font-size: 48px;
+        font-weight: 750;
+        line-height: 1;
+    }
+
+    .health-score-total {
+        color: var(--text-muted);
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .health-score-description {
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .health-progress {
+        height: 10px;
+        overflow: hidden;
+        background: var(--surface-secondary);
+        border-radius: 999px;
+    }
+
+    .health-factor {
+        height: 100%;
+        padding: 14px 10px;
+        text-align: center;
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    .health-factor-value {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .health-factor-label {
+        margin-top: 6px;
+        color: var(--text-muted);
+        font-size: 11px;
+    }
+
+    /* =========================================
+                   DASHBOARD CARDS
+                   ========================================= */
+
+    .dashboard-card {
+        height: 100%;
+        padding: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        transition: transform .2s ease, border-color .2s ease, background-color .25s ease;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+        }
+
+        .dashboard-card .card-title {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .dashboard-card .card-value {
+            color: var(--text-primary);
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .dashboard-card .card-description {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+    /* =========================================
+                   SECTION CARDS
+                   ========================================= */
+
+    .section-card {
+        padding: 22px;
+        margin-bottom: 25px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .section-title {
+        margin-bottom: 18px;
+        color: var(--text-primary);
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    /* =========================================
+                   TABLES
+                   ========================================= */
+
+    .dashboard-table {
+        margin-bottom: 0;
+        color: var(--text-primary);
+    }
+
+        .dashboard-table > :not(caption) > * > * {
+            background-color: transparent;
+            color: var(--text-primary);
+            border-color: var(--border);
+        }
+
+        .dashboard-table thead th {
+            color: var(--table-header);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dashboard-table tbody td {
+            vertical-align: middle;
+        }
+
+    /* =========================================
+                   QUICK ACTIONS
+                   ========================================= */
+
+    .quick-action {
+        display: block;
+        padding: 15px;
+        margin-bottom: 10px;
+        text-decoration: none;
+        color: var(--text-primary);
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        transition: .2s ease;
+    }
+
+        .quick-action:hover {
+            color: var(--text-primary);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            transform: translateX(2px);
+        }
+
+    /* =========================================
+                   DASHBOARD BUTTONS
+                   ========================================= */
+
+    .dashboard-outline-button {
+        color: var(--text-primary);
+        background: transparent;
+        border: 1px solid var(--border);
+    }
+
+        .dashboard-outline-button:hover {
+            color: var(--text-primary);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+    /* =========================================
+                   METRIC COLORS
+                   ========================================= */
+
+    .metric-danger {
+        color: #f87171 !important;
+    }
+
+    .metric-warning {
+        color: #fbbf24 !important;
+    }
+
+    .metric-success {
+        color: #4ade80 !important;
+    }
+
+    .metric-info {
+        color: #38bdf8 !important;
+    }
+
+    /* =========================================
+                   EMPTY STATE
+                   ========================================= */
+
+    .empty-state {
+        padding: 20px;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+    /* =========================================
+                   RESPONSIVE
+                   ========================================= */
+
+    @@media (max-width: 992px) {
+
+        .admin-layout {
+            flex-direction: column;
+        }
+
+        .admin-sidebar {
+            width: 100%;
+            min-width: 100%;
+            min-height: auto;
+            position: static;
+        }
+
+        .sidebar-navigation {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px 10px;
+        }
+
+        .sidebar-section-title {
+            grid-column: 1 / -1;
+        }
+
+        .sidebar-footer {
+            margin-top: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+
+        .admin-dashboard {
+            padding: 15px;
+        }
+
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 15px;
+        }
+
+        .dashboard-header-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .sidebar-navigation {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar-section-title {
+            grid-column: auto;
+        }
+    }
+</style>
+
+
+<div id="adminDashboard"
+     class="admin-dashboard"
+     data-theme="dark">
+
+    <div class="admin-layout">
+
+        <!-- =====================================
+             SIDEBAR
+             ===================================== -->
+        @await Html.PartialAsync("_AdminSidebar")
+
+
+        <!-- =====================================
+             MAIN CONTENT
+             ===================================== -->
+
+        <main class="admin-main-content">
+
+
+            <!-- HEADER -->
+
+            <div class="dashboard-header
+                        d-flex
+                        justify-content-between
+                        align-items-center">
+
+                <div>
+
+                    <h2>
+                        Security Operations Dashboard
+                    </h2>
+
+                    <p>
+                        Sistem aktiviteleri, güvenlik olayları ve kullanıcı hareketleri
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-header-actions">
+
+                    <span class="badge bg-success p-2">
+                        ● Sistem Aktif
+                    </span>
+
+
+                    <button id="themeToggle"
+                            type="button"
+                            class="theme-toggle">
+
+                        <span id="themeIcon">
+                            ☀️
+                        </span>
+
+                        <span id="themeText">
+                            Açık Tema
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 SECURITY HEALTH SCORE
+                 ===================================== -->
+            @{
+                var healthScore = Model.SecurityHealthScore;
+
+                var healthBadgeClass =
+                healthScore >= 85 ? "bg-success" :
+                healthScore >= 70 ? "bg-info text-dark" :
+                healthScore >= 50 ? "bg-warning text-dark" :
+                "bg-danger";
+
+                var healthBarClass =
+                healthScore >= 85 ? "bg-success" :
+                healthScore >= 70 ? "bg-info" :
+                healthScore >= 50 ? "bg-warning" :
+                "bg-danger";
+
+                var healthText =
+                healthScore >= 85 ? "Güçlü" :
+                healthScore >= 70 ? "İyi" :
+                healthScore >= 50 ? "Dikkat" :
+                "Riskli";
+            }
+
+            <div class="security-health-card">
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-xl-3 col-lg-4">
+
+                        <div class="health-score-label">
+                            Security Health Score
+                        </div>
+
+                        <div class="d-flex align-items-end gap-2">
+
+                            <div class="health-score-number">
+                                @Model.SecurityHealthScore
+                            </div>
+
+                            <div class="health-score-total">
+                                / 100
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3">
+
+                            <span class="badge @healthBadgeClass px-3 py-2">
+                                @healthText
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-5 col-lg-8">
+
+                        <div class="health-score-label">
+                            Genel Güvenlik Durumu
+                        </div>
+
+                        <div class="progress health-progress">
+
+                            <div class="progress-bar @healthBarClass"
+                                 role="progressbar"
+                                 style="width: @Model.SecurityHealthScore%;"
+                                 aria-valuenow="@Model.SecurityHealthScore"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                            </div>
+
+                        </div>
+
+                        <div class="health-score-description mt-3">
+                            Skor; çözülmemiş High/Critical güvenlik olayları,
+                            kilitli hesaplar ve son 24 saatteki başarısız giriş
+                            hareketlerine göre hesaplanır.
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-4">
+
+                        <div class="row g-2">
+
+                            <div class="col-4">
+
+                                <div class="health-factor">
+
+                                    <div class="health-factor-value metric-danger">
+                                        @Model.HighOrCriticalEvents
+                                    </div>
+
+                                    <div class="health-factor-label">
+                                        High / Critical
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-4">
+
+                                <div class="health-factor">
+
+                                    <div class="health-factor-value metric-warning">
+                                        @Model.LockedUsers
+                                    </div>
+
+                                    <div class="health-factor-label">
+                                        Kilitli Hesap
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-4">
+
+                                <div class="health-factor">
+
+                                    <div class="health-factor-value metric-danger">
+                                        @Model.FailedLoginsLast24Hours
+                                    </div>
+
+                                    <div class="health-factor-label">
+                                        Failed Login
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 ANA İSTATİSTİKLER
+                 ===================================== -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- TOTAL USERS -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Toplam Kullanıcı
+                        </div>
+
+                        <div class="card-value metric-info">
+                            @Model.TotalUsers
+                        </div>
+
+                        <div class="card-description">
+                            Sisteme kayıtlı kullanıcılar
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL MESSAGES -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Toplam Mesaj
+                        </div>
+
+                        <div class="card-value">
+                            @Model.TotalMessages
+                        </div>
+
+                        <div class="card-description">
+                            Sistem üzerinden gönderilen mesajlar
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AUDIT LOGS -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Audit Logs
+                        </div>
+
+                        <div class="card-value">
+                            @Model.TotalAuditLogs
+                        </div>
+
+                        <div class="card-description">
+                            Kaydedilmiş kullanıcı hareketleri
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY EVENTS -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Security Events
+                        </div>
+
+                        <div class="card-value metric-warning">
+                            @Model.TotalSecurityEvents
+                        </div>
+
+                        <div class="card-description">
+                            Toplam güvenlik olayı
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 GÜVENLİK DURUMU
+                 ===================================== -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- UNRESOLVED -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Çözülmemiş Olaylar
+                        </div>
+
+                        <div class="card-value metric-danger">
+                            @Model.UnresolvedSecurityEvents
+                        </div>
+
+                        <div class="card-description">
+                            Admin incelemesi bekleyen olaylar
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HIGH / CRITICAL -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            High / Critical
+                        </div>
+
+                        <div class="card-value metric-danger">
+                            @Model.HighOrCriticalEvents
+                        </div>
+
+                        <div class="card-description">
+                            Öncelikli güvenlik olayları
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOCKED USERS -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Kilitli Kullanıcı
+                        </div>
+
+                        <div class="card-value metric-warning">
+                            @Model.LockedUsers
+                        </div>
+
+                        <div class="card-description">
+                            Şu anda giriş yapamayan hesaplar
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FAILED LOGIN -->
+
+                <div class="col-xxl-3 col-xl-6 col-md-6">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-title">
+                            Son 24 Saat Başarısız Giriş
+                        </div>
+
+                        <div class="card-value metric-danger">
+                            @Model.FailedLoginsLast24Hours
+                        </div>
+
+                        <div class="card-description">
+                            Hatalı giriş denemeleri
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+            LOGIN ACTIVITY CHART
+            ===================================== -->
+
+            <div class="section-card mb-4">
+
+                <div class="d-flex
+                justify-content-between
+                align-items-center
+                mb-4">
+
+                    <div>
+
+                        <div class="section-title mb-1">
+                            Son 7 Gün Giriş Aktivitesi
+                        </div>
+
+                        <div class="card-description">
+                            Başarılı ve başarısız kullanıcı girişlerinin günlük dağılımı
+                        </div>
+
+                    </div>
+
+                    <span class="badge bg-secondary">
+                        Son 7 Gün
+                    </span>
+
+                </div>
+
+
+                <div style="height: 320px;">
+
+                    <canvas id="loginActivityChart"></canvas>
+
+                </div>
+
+            </div>
+            <!-- =====================================
+            SECURITY EVENT DISTRIBUTION CHART
+            ===================================== -->
+
+            <div class="section-card mb-4">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center
+                            mb-4">
+
+                    <div>
+
+                        <div class="section-title mb-1">
+                            Security Event Dağılımı
+                        </div>
+
+                        <div class="card-description">
+                            Güvenlik olaylarının önem seviyelerine göre dağılımı
+                        </div>
+
+                    </div>
+
+                    <span class="badge bg-secondary">
+                        Tüm Zamanlar
+                    </span>
+
+                </div>
+
+
+                <div style="height: 340px;
+                            display: flex;
+                            justify-content: center;">
+
+                    <canvas id="securityEventChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 SECURITY EVENTS + QUICK ACTIONS
+                 ===================================== -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- RECENT SECURITY EVENTS -->
+
+                <div class="col-xl-8">
+
+                    <div class="section-card">
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    mb-3">
+
+                            <div class="section-title mb-0">
+                                Son Güvenlik Olayları
+                            </div>
+
+
+                            <a asp-controller="Admin"
+                               asp-action="SecurityEvents"
+                               class="btn btn-sm dashboard-outline-button">
+
+                                Tümünü Gör
+
+                            </a>
+
+                        </div>
+
+
+                        @if (Model.RecentSecurityEvents.Any())
+                        {
+                            <div class="table-responsive">
+
+                                <table class="table dashboard-table">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Kullanıcı</th>
+                                            <th>Olay</th>
+                                            <th>Seviye</th>
+                                            <th>Tarih</th>
+                                            <th>Durum</th>
+                                        </tr>
+
+                                    </thead>
+
+
+                                    <tbody>
+
+                                        @foreach (var item in Model.RecentSecurityEvents)
+                                        {
+                                            <tr>
+
+                                                <td>
+                                                    @item.UserName
+                                                </td>
+
+                                                <td>
+                                                    @item.EventType
+                                                </td>
+
+                                                <td>
+
+                                                    @if (item.Severity == "Critical")
+                                                    {
+                                                        <span class="badge bg-danger">
+                                                            Critical
+                                                        </span>
+                                                    }
+                                                    else if (item.Severity == "High")
+                                                    {
+                                                        <span class="badge bg-warning text-dark">
+                                                            High
+                                                        </span>
+                                                    }
+                                                    else if (item.Severity == "Medium")
+                                                    {
+                                                        <span class="badge bg-info text-dark">
+                                                            Medium
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-secondary">
+                                                            Low
+                                                        </span>
+                                                    }
+
+                                                </td>
+
+                                                <td>
+                                                    @item.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+                                                </td>
+
+                                                <td>
+
+                                                    @if (item.IsResolved)
+                                                    {
+                                                        <span class="badge bg-success">
+                                                            Çözüldü
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-danger">
+                                                            İncelenmedi
+                                                        </span>
+                                                    }
+
+                                                </td>
+
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="empty-state">
+                                Henüz güvenlik olayı bulunmuyor.
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="col-xl-4">
+
+                    <div class="section-card">
+
+                        <div class="section-title">
+                            Hızlı İşlemler
+                        </div>
+
+
+                        <a asp-controller="Admin"
+                           asp-action="SecurityEvents"
+                           class="quick-action">
+
+                            🛡️ Security Events
+
+                            @if (Model.UnresolvedSecurityEvents > 0)
+                            {
+                                <span class="badge bg-danger float-end">
+                                    @Model.UnresolvedSecurityEvents
+                                </span>
+                            }
+
+                        </a>
+
+
+                        <a asp-controller="Admin"
+                           asp-action="AuditLogs"
+                           class="quick-action">
+
+                            📋 Audit Logs
+
+                            <span class="badge bg-secondary float-end">
+                                @Model.TotalAuditLogs
+                            </span>
+
+                        </a>
+
+
+                        <a asp-controller="Message"
+                           asp-action="Inbox"
+                           class="quick-action">
+
+                            ✉️ Mesajlar
+
+                            <span class="badge bg-secondary float-end">
+                                @Model.TotalMessages
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 RECENT AUDIT LOGS
+                 ===================================== -->
+
+            <div class="section-card">
+
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center
+                            mb-3">
+
+                    <div class="section-title mb-0">
+                        Son Sistem Hareketleri
+                    </div>
+
+
+                    <a asp-controller="Admin"
+                       asp-action="AuditLogs"
+                       class="btn btn-sm dashboard-outline-button">
+
+                        Tüm Audit Logs
+
+                    </a>
+
+                </div>
+
+
+                @if (Model.RecentAuditLogs.Any())
+                {
+                    <div class="table-responsive">
+
+                        <table class="table dashboard-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Kullanıcı</th>
+                                    <th>İşlem</th>
+                                    <th>Controller</th>
+                                    <th>IP</th>
+                                    <th>Tarih</th>
+                                    <th>Durum</th>
+                                    <th>Açıklama</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                @foreach (var item in Model.RecentAuditLogs)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            @item.UserName
+                                        </td>
+
+                                        <td>
+                                            @item.Action
+                                        </td>
+
+                                        <td>
+                                            @item.ControllerName
+                                        </td>
+
+                                        <td>
+                                            @item.IpAddress
+                                        </td>
+
+                                        <td>
+                                            @item.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+                                        </td>
+
+                                        <td>
+
+                                            @if (item.IsSuccess)
+                                            {
+                                                <span class="badge bg-success">
+                                                    Başarılı
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">
+                                                    Başarısız
+                                                </span>
+                                            }
+
+                                        </td>
+
+                                        <td>
+                                            @item.Description
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        Henüz Audit Log bulunmuyor.
+                    </div>
+                }
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const dashboard =
+                document.getElementById("adminDashboard");
+
+            const themeToggle =
+                document.getElementById("themeToggle");
+
+            const themeIcon =
+                document.getElementById("themeIcon");
+
+            const themeText =
+                document.getElementById("themeText");
+
+
+            let loginActivityChart = null;
+            let securityEventChart = null;
+
+
+            const savedTheme =
+                localStorage.getItem(
+                    "adminDashboardTheme"
+                );
+
+            const initialTheme =
+                savedTheme || "dark";
+
+
+            setTheme(initialTheme);
+
+
+            /* =====================================
+               LOGIN ACTIVITY CHART
+               ===================================== */
+
+            const loginChartElement =
+                document.getElementById(
+                    "loginActivityChart"
+                );
+
+
+            if (loginChartElement) {
+
+                const loginLabels =
+                    @Html.Raw(
+                        System.Text.Json.JsonSerializer.Serialize(
+                                        Model.LoginChartLabels
+                        )
+                                                                                );
+
+
+                const successfulLoginData =
+                    @Html.Raw(
+                                                                                                System.Text.Json.JsonSerializer.Serialize(
+                                                                                                                Model.SuccessfulLoginChartData
+                                                                                                )
+                                                                                );
+
+
+                const failedLoginData =
+                    @Html.Raw(
+                                                                                                System.Text.Json.JsonSerializer.Serialize(
+                                                                                                                Model.FailedLoginChartData
+                                                                                                )
+                                                                                );
+
+
+                const chartColors =
+                    getChartThemeColors();
+
+
+                loginActivityChart =
+                    new Chart(
+                        loginChartElement,
+                        {
+                            type: "line",
+
+                            data: {
+
+                                labels: loginLabels,
+
+                                datasets: [
+                                    {
+                                        label: "Başarılı Giriş",
+
+                                        data: successfulLoginData,
+
+                                        borderColor: "#22c55e",
+
+                                        backgroundColor:
+                                            "rgba(34, 197, 94, 0.10)",
+
+                                        pointBackgroundColor:
+                                            "#22c55e",
+
+                                        pointBorderColor:
+                                            "#22c55e",
+
+                                        pointRadius: 4,
+
+                                        pointHoverRadius: 6,
+
+                                        borderWidth: 3,
+
+                                        tension: 0.35,
+
+                                        fill: true
+                                    },
+
+                                    {
+                                        label: "Başarısız Giriş",
+
+                                        data: failedLoginData,
+
+                                        borderColor: "#ef4444",
+
+                                        backgroundColor:
+                                            "rgba(239, 68, 68, 0.08)",
+
+                                        pointBackgroundColor:
+                                            "#ef4444",
+
+                                        pointBorderColor:
+                                            "#ef4444",
+
+                                        pointRadius: 4,
+
+                                        pointHoverRadius: 6,
+
+                                        borderWidth: 3,
+
+                                        tension: 0.35,
+
+                                        fill: true
+                                    }
+                                ]
+                            },
+
+
+                            options: {
+
+                                responsive: true,
+
+                                maintainAspectRatio: false,
+
+                                interaction: {
+                                    mode: "index",
+                                    intersect: false
+                                },
+
+
+                                plugins: {
+
+                                    legend: {
+
+                                        position: "top",
+
+                                        align: "end",
+
+                                        labels: {
+
+                                            color:
+                                                chartColors.textColor,
+
+                                            usePointStyle: true,
+
+                                            pointStyle:
+                                                "circle",
+
+                                            boxWidth: 8,
+
+                                            padding: 20
+                                        }
+                                    },
+
+
+                                    tooltip: {
+
+                                        backgroundColor:
+                                            chartColors.tooltipBackground,
+
+                                        titleColor:
+                                            chartColors.tooltipText,
+
+                                        bodyColor:
+                                            chartColors.tooltipText,
+
+                                        borderColor:
+                                            chartColors.gridColor,
+
+                                        borderWidth: 1,
+
+                                        padding: 12,
+
+                                        displayColors: true
+                                    }
+                                },
+
+
+                                scales: {
+
+                                    x: {
+
+                                        ticks: {
+
+                                            color:
+                                                chartColors.textColor
+                                        },
+
+
+                                        grid: {
+
+                                            color:
+                                                chartColors.gridColor
+                                        },
+
+
+                                        border: {
+
+                                            color:
+                                                chartColors.gridColor
+                                        }
+                                    },
+
+
+                                    y: {
+
+                                        beginAtZero: true,
+
+
+                                        ticks: {
+
+                                            precision: 0,
+
+                                            color:
+                                                chartColors.textColor
+                                        },
+
+
+                                        grid: {
+
+                                            color:
+                                                chartColors.gridColor
+                                        },
+
+
+                                        border: {
+
+                                            color:
+                                                chartColors.gridColor
+                                        }
+                                    }
+
+                                }
+
+                            }
+
+                        }
+                    );
+            }
+
+
+            /* =====================================
+               SECURITY EVENT DISTRIBUTION CHART
+               ===================================== */
+
+            const securityEventChartElement =
+                document.getElementById("securityEventChart");
+
+
+            if (securityEventChartElement) {
+
+                const chartColors =
+                    getChartThemeColors();
+
+
+                securityEventChart =
+                    new Chart(
+                        securityEventChartElement,
+                        {
+                            type: "doughnut",
+
+                            data: {
+
+                                labels: [
+                                    "Critical",
+                                    "High",
+                                    "Medium",
+                                    "Low"
+                                ],
+
+                                datasets: [
+                                    {
+                                        data: [
+                                            @Model.CriticalSecurityEventCount,
+                                            @Model.HighSecurityEventCount,
+                                            @Model.MediumSecurityEventCount,
+                                            @Model.LowSecurityEventCount
+                                        ],
+
+                                        backgroundColor: [
+                                            "#dc2626",
+                                            "#f59e0b",
+                                            "#38bdf8",
+                                            "#64748b"
+                                        ],
+
+                                        borderWidth: 0,
+
+                                        hoverOffset: 8
+                                    }
+                                ]
+                            },
+
+                            options: {
+
+                                responsive: true,
+
+                                maintainAspectRatio: false,
+
+                                cutout: "70%",
+
+                                plugins: {
+
+                                    legend: {
+
+                                        position: "right",
+
+                                        labels: {
+
+                                            color:
+                                                chartColors.textColor,
+
+                                            usePointStyle: true,
+
+                                            pointStyle: "circle",
+
+                                            padding: 20
+                                        }
+                                    },
+
+                                    tooltip: {
+
+                                        backgroundColor:
+                                            chartColors.tooltipBackground,
+
+                                        titleColor:
+                                            chartColors.tooltipText,
+
+                                        bodyColor:
+                                            chartColors.tooltipText,
+
+                                        borderColor:
+                                            chartColors.gridColor,
+
+                                        borderWidth: 1,
+
+                                        padding: 12
+                                    }
+                                }
+                            }
+                        }
+                    );
+            }
+
+
+            /* =====================================
+               THEME BUTTON
+               ===================================== */
+
+            themeToggle.addEventListener(
+                "click",
+                function () {
+
+                    const currentTheme =
+                        dashboard.getAttribute(
+                            "data-theme"
+                        );
+
+
+                    const newTheme =
+                        currentTheme === "dark"
+                            ? "light"
+                            : "dark";
+
+
+                    setTheme(newTheme);
+
+
+                    localStorage.setItem(
+                        "adminDashboardTheme",
+                        newTheme
+                    );
+
+
+                    updateChartTheme();
+                }
+            );
+
+
+            /* =====================================
+               SET THEME
+               ===================================== */
+
+            function setTheme(theme) {
+
+                dashboard.setAttribute(
+                    "data-theme",
+                    theme
+                );
+
+
+                if (theme === "dark") {
+
+                    themeIcon.innerText =
+                        "☀️";
+
+                    themeText.innerText =
+                        "Açık Tema";
+
+                }
+                else {
+
+                    themeIcon.innerText =
+                        "🌙";
+
+                    themeText.innerText =
+                        "Koyu Tema";
+
+                }
+            }
+
+
+            /* =====================================
+               CHART THEME COLORS
+               ===================================== */
+
+            function getChartThemeColors() {
+
+                const theme =
+                    dashboard.getAttribute(
+                        "data-theme"
+                    );
+
+
+                if (theme === "dark") {
+
+                    return {
+
+                        textColor:
+                            "#94a3b8",
+
+                        gridColor:
+                            "rgba(148, 163, 184, 0.12)",
+
+                        tooltipBackground:
+                            "#111827",
+
+                        tooltipText:
+                            "#e2e8f0"
+                    };
+
+                }
+
+
+                return {
+
+                    textColor:
+                        "#64748b",
+
+                    gridColor:
+                        "rgba(100, 116, 139, 0.12)",
+
+                    tooltipBackground:
+                        "#ffffff",
+
+                    tooltipText:
+                        "#0f172a"
+                };
+            }
+
+
+            /* =====================================
+               UPDATE CHART THEME
+               ===================================== */
+
+            function updateChartTheme() {
+
+                const colors =
+                    getChartThemeColors();
+
+
+                /* LOGIN CHART */
+
+                if (loginActivityChart) {
+
+                    loginActivityChart
+                        .options
+                        .plugins
+                        .legend
+                        .labels
+                        .color =
+                            colors.textColor;
+
+
+                    loginActivityChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .backgroundColor =
+                            colors.tooltipBackground;
+
+
+                    loginActivityChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .titleColor =
+                            colors.tooltipText;
+
+
+                    loginActivityChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .bodyColor =
+                            colors.tooltipText;
+
+
+                    loginActivityChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .borderColor =
+                            colors.gridColor;
+
+
+                    loginActivityChart
+                        .options
+                        .scales
+                        .x
+                        .ticks
+                        .color =
+                            colors.textColor;
+
+
+                    loginActivityChart
+                        .options
+                        .scales
+                        .y
+                        .ticks
+                        .color =
+                            colors.textColor;
+
+
+                    loginActivityChart
+                        .options
+                        .scales
+                        .x
+                        .grid
+                        .color =
+                            colors.gridColor;
+
+
+                    loginActivityChart
+                        .options
+                        .scales
+                        .y
+                        .grid
+                        .color =
+                            colors.gridColor;
+
+
+                    loginActivityChart
+                        .options
+                        .scales
+                        .x
+                        .border
+                        .color =
+                            colors.gridColor;
+
+
+                    loginActivityChart
+                        .options
+                        .scales
+                        .y
+                        .border
+                        .color =
+                            colors.gridColor;
+
+
+                    loginActivityChart.update();
+                }
+
+
+                /* SECURITY EVENT CHART */
+
+                if (securityEventChart) {
+
+                    securityEventChart
+                        .options
+                        .plugins
+                        .legend
+                        .labels
+                        .color =
+                            colors.textColor;
+
+
+                    securityEventChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .backgroundColor =
+                            colors.tooltipBackground;
+
+
+                    securityEventChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .titleColor =
+                            colors.tooltipText;
+
+
+                    securityEventChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .bodyColor =
+                            colors.tooltipText;
+
+
+                    securityEventChart
+                        .options
+                        .plugins
+                        .tooltip
+                        .borderColor =
+                            colors.gridColor;
+
+
+                    securityEventChart.update();
+                }
+            }
+
+        }
+    );
+</script>

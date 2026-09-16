@@ -1,0 +1,104 @@
+﻿@model List<SecurityMasterclass.WebUI.Models.OutboxMessageViewModel>
+
+@{
+    ViewData["Title"] = "Giden Kutusu";
+}
+
+<div class="container mt-5">
+
+    <h3 class="mb-4">Giden Kutusu</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Alıcı</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ReceiverUserName</td>
+
+                    <td>
+                        <a asp-controller="Message"
+                           asp-action="OutboxDetail"
+                           asp-route-id="@item.MessageId">
+                            @item.Subject
+                        </a>
+                    </td>
+
+                    <td>@item.SentDate</td>
+
+                    <td>
+                        @if (item.IsRead)
+                        {
+                            <span>Okundu</span>
+                        }
+                        else
+                        {
+                            <span>Okunmadı</span>
+                        }
+                    </td>
+
+                    <td>
+                        <form asp-controller="Message"
+                              asp-action="ToggleStarOutbox"
+                              asp-route-id="@item.MessageId"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-warning me-1">
+
+                                @if (item.IsStarred)
+                                {
+                                    <span>★</span>
+                                }
+                                else
+                                {
+                                    <span>☆</span>
+                                }
+
+                            </button>
+                        </form>
+
+                        <form asp-controller="Message"
+                              asp-action="DeleteFromOutbox"
+                              asp-route-id="@item.MessageId"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Sil
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

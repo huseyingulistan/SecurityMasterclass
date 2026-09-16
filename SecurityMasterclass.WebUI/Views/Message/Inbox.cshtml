@@ -1,0 +1,160 @@
+﻿@model List<SecurityMasterclass.WebUI.Models.InboxMessageViewModel>
+
+@{
+    ViewData["Title"] = "Gelen Kutusu";
+}
+
+<div class="container mt-5">
+
+    <h3 class="mb-4">Gelen Kutusu</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <form asp-controller="Message"
+          asp-action="Inbox"
+          method="get"
+          class="mb-3">
+
+        <div class="input-group">
+
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Gönderen veya konu ara..."
+                   value="@Context.Request.Query["search"]" />
+
+            <button type="submit"
+                    class="btn btn-outline-primary">
+                Ara
+            </button>
+
+        </div>
+
+    </form>
+
+    <form asp-controller="Message"
+          asp-action="Inbox"
+          method="get"
+          class="mb-3">
+
+        <input type="hidden"
+               name="search"
+               value="@Context.Request.Query["search"]" />
+
+        <select name="filter"
+                class="form-select"
+                onchange="this.form.submit()">
+
+            <option value="all">Tümü</option>
+            <option value="unread">Okunmamış</option>
+            <option value="read">Okunmuş</option>
+            <option value="starred">Yıldızlı</option>
+
+        </select>
+
+    </form>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+            <tr>
+                <th>Gönderen</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.SenderUserName</td>
+
+                    <td>
+                        <a asp-controller="Message"
+                           asp-action="Detail"
+                           asp-route-id="@item.MessageId">
+
+                            @item.Subject
+
+                        </a>
+                    </td>
+
+                    <td>@item.SentDate</td>
+
+                    <td>
+                        @if (item.IsRead)
+                        {
+                            <span>Okundu</span>
+                        }
+                        else
+                        {
+                            <span>Okunmadı</span>
+                        }
+                    </td>
+
+                    <td>
+
+                        <a asp-controller="Message"
+                           asp-action="Reply"
+                           asp-route-id="@item.MessageId"
+                           class="btn btn-sm btn-primary me-1">
+
+                            Yanıtla
+
+                        </a>
+
+                        <form asp-controller="Message"
+                              asp-action="ToggleStarInbox"
+                              asp-route-id="@item.MessageId"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-warning me-1">
+
+                                @if (item.IsStarred)
+                                {
+                                    <span>★</span>
+                                }
+                                else
+                                {
+                                    <span>☆</span>
+                                }
+
+                            </button>
+
+                        </form>
+
+                        <form asp-controller="Message"
+                              asp-action="DeleteFromInbox"
+                              asp-route-id="@item.MessageId"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Sil
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

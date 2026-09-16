@@ -1,0 +1,83 @@
+﻿@model SecurityMasterclass.WebUI.Models.CreateMessageViewModel
+
+@{
+    ViewData["Title"] = "Yeni Mesaj";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-4">Yeni Mesaj</h3>
+
+                    <form asp-controller="Message"
+                          asp-action="Create"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReceiverUserName"
+                                   class="form-label">
+                                Alıcı Kullanıcı Adı
+                            </label>
+
+                            <input asp-for="ReceiverUserName"
+                                   class="form-control"
+                                   placeholder="Örn: roletest1" />
+
+                            <span asp-validation-for="ReceiverUserName"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Subject"
+                                   class="form-label">
+                                Konu
+                            </label>
+
+                            <input asp-for="Subject"
+                                   class="form-control"
+                                   placeholder="Mesaj konusu" />
+
+                            <span asp-validation-for="Subject"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Content"
+                                   class="form-label">
+                                Mesaj
+                            </label>
+
+                            <textarea asp-for="Content"
+                                      class="form-control"
+                                      rows="6"
+                                      placeholder="Mesajınızı yazın..."></textarea>
+
+                            <span asp-validation-for="Content"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Mesaj Gönder
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

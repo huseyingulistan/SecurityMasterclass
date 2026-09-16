@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>3b72f894-c59a-4df6-9576-9df34c0249ef</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SecurityMasterclass.BusinessLayer\SecurityMasterclass.BusinessLayer.csproj" />
+    <ProjectReference Include="..\SecurityMasterclass.DataAccessLayer\SecurityMasterclass.DataAccessLayer.csproj" />
+    <ProjectReference Include="..\SecurityMasterclass.EntityLayer\SecurityMasterclass.EntityLayer.csproj" />
+  </ItemGroup>
+
+</Project>

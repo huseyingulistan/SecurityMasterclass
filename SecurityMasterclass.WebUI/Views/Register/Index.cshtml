@@ -1,0 +1,48 @@
+﻿@model SecurityMasterclass.WebUI.Models.RegisterViewModel
+
+@{
+}
+
+<form method="post">
+
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label asp-for="Name">Ad</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label asp-for="Surname">Soyad</label>
+        <input asp-for="Surname" />
+    </div>
+
+    <div>
+        <label asp-for="UserName">Kullanıcı Adı</label>
+        <input asp-for="UserName" />
+    </div>
+
+    <div>
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label asp-for="Password">Şifre</label>
+        <input asp-for="Password" type="password" />
+    </div>
+
+    <div>
+        <label asp-for="ConfirmPassword">Şifre Tekrar</label>
+        <input asp-for="ConfirmPassword" type="password" />
+    </div>
+
+    <div>
+        <button type="submit">Kayıt Ol</button>
+    </div>
+
+
+
+
+
+</form>
