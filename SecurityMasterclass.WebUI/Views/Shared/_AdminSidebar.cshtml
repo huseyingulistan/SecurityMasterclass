@@ -17,6 +17,32 @@
                    action,
                    StringComparison.OrdinalIgnoreCase);
     }
+
+    bool IsCompanySection()
+    {
+        if (!string.Equals(
+                currentController,
+                "Admin",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var companyActions = new[]
+        {
+            "Companies",
+            "CompanyDetail",
+            "CreateCompany",
+            "CreateCompanyRole",
+            "CreateCompanyUser"
+        };
+
+        return companyActions.Any(x =>
+            string.Equals(
+                x,
+                currentAction,
+                StringComparison.OrdinalIgnoreCase));
+    }
 }
 
 <style>
@@ -168,6 +194,22 @@
         <div class="sidebar-section-title mt-4">
             SİSTEM
         </div>
+
+
+        <a asp-controller="Admin"
+           asp-action="Companies"
+           class="sidebar-link @(IsCompanySection() ? "active" : "")"
+           aria-current="@(IsCompanySection() ? "page" : null)">
+
+            <span class="sidebar-icon">
+                🏢
+            </span>
+
+            <span>
+                Firmalar
+            </span>
+
+        </a>
 
 
         <a asp-controller="Admin"

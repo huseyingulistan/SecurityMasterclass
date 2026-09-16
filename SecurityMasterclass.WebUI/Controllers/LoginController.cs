@@ -352,13 +352,15 @@ namespace SecurityMasterclass.WebUI.Controllers
 
         [HttpGet]
         public IActionResult ResetPassword(
-            string email,
-            string token)
+    string email,
+    string token,
+    bool isInvitation = false)
         {
             var model = new ResetPasswordViewModel
             {
                 Email = email,
-                Token = token
+                Token = token,
+                IsInvitation = isInvitation
             };
 
             return View(model);
@@ -369,8 +371,9 @@ namespace SecurityMasterclass.WebUI.Controllers
         // =========================
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(
-            ResetPasswordViewModel model)
+     ResetPasswordViewModel model)
         {
             if (model.NewPassword != model.ConfirmPassword)
             {
@@ -399,24 +402,52 @@ namespace SecurityMasterclass.WebUI.Controllers
                     model.NewPassword
                 );
 
-            if (result.Succeeded)
+            if (!result.Succeeded)
             {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        error.Description
+                    );
+                }
+
+                return View(model);
+            }
+
+
+            // Firma daveti üzerinden geldiyse
+            // e-posta adresini doğrulanmış kabul ediyoruz.
+            if (model.IsInvitation)
+            {
+                user.EmailConfirmed = true;
+
+                var updateResult =
+                    await _userManager.UpdateAsync(user);
+
+                if (!updateResult.Succeeded)
+                {
+                    foreach (var error in updateResult.Errors)
+                    {
+                        ModelState.AddModelError(
+                            "",
+                            error.Description
+                        );
+                    }
+
+                    return View(model);
+                }
+
                 return Content(
-                    "Şifreniz başarıyla güncellendi."
+                    "Davetiniz tamamlandı. Şifreniz oluşturuldu ve hesabınız aktif edildi."
                 );
             }
 
-            foreach (var error in result.Errors)
-            {
-                ModelState.AddModelError(
-                    "",
-                    error.Description
-                );
-            }
 
-            return View(model);
+            return Content(
+                "Şifreniz başarıyla güncellendi."
+            );
         }
-
         // =========================
         // ACCESS DENIED
         // =========================

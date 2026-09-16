@@ -554,6 +554,122 @@
             </div>
 
 
+            <!-- COMPANY MANAGEMENT -->
+
+            <div class="detail-card mt-4">
+
+                <div class="detail-section-title">
+                    Firma Yönetimi
+                </div>
+
+                @if (TempData["CompanySuccess"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["CompanySuccess"]
+                    </div>
+                }
+
+                @if (TempData["CompanyError"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["CompanyError"]
+                    </div>
+                }
+
+                <form asp-controller="Admin"
+                      asp-action="UpdateUserCompany"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="userId"
+                           value="@Model.Id" />
+
+                    <div class="mb-3">
+
+                        <label class="detail-label mb-2">
+                            Firma
+                        </label>
+
+                        <select id="companySelect"
+                                name="companyId"
+                                class="form-select role-form-select"
+                                required>
+
+                            <option value="">
+                                Firma seçiniz...
+                            </option>
+
+                            @foreach (var company in Model.AvailableCompanies)
+                            {
+                                if (company.CompanyId == Model.CompanyId)
+                                {
+                                    <option value="@company.CompanyId" selected>
+                                        @company.Name
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@company.CompanyId">
+                                        @company.Name
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="detail-label mb-2">
+                            Firma Rolü
+                        </label>
+
+                        <select id="companyRoleSelect"
+                                name="companyRoleId"
+                                class="form-select role-form-select">
+
+                            <option value="">
+                                Rol seçiniz...
+                            </option>
+
+                            @foreach (var role in Model.AvailableCompanyRoles)
+                            {
+                                if (role.CompanyRoleId == Model.CompanyRoleId)
+                                {
+                                    <option value="@role.CompanyRoleId"
+                                            data-company-id="@role.CompanyId"
+                                            selected>
+                                        @role.Name
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@role.CompanyRoleId"
+                                            data-company-id="@role.CompanyId">
+                                        @role.Name
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Firma Bilgilerini Güncelle
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
             <!-- ROLE MANAGEMENT -->
 
             <div class="detail-card mt-4">
@@ -638,6 +754,8 @@
         "DOMContentLoaded",
         function () {
 
+            /* THEME */
+
             const page =
                 document.getElementById(
                     "userDetailPage"
@@ -707,7 +825,6 @@
 
                     themeText.innerText =
                         "Açık Tema";
-
                 }
                 else {
 
@@ -718,6 +835,74 @@
                         "Koyu Tema";
                 }
             }
+
+
+            /* COMPANY ROLE FILTER */
+
+            const companySelect =
+                document.getElementById(
+                    "companySelect"
+                );
+
+            const companyRoleSelect =
+                document.getElementById(
+                    "companyRoleSelect"
+                );
+
+
+            function filterCompanyRoles() {
+
+                const selectedCompanyId =
+                    companySelect.value;
+
+                const options =
+                    companyRoleSelect.querySelectorAll(
+                        "option[data-company-id]"
+                    );
+
+
+                options.forEach(
+                    function (option) {
+
+                        const roleCompanyId =
+                            option.getAttribute(
+                                "data-company-id"
+                            );
+
+                        option.hidden =
+                            roleCompanyId !==
+                            selectedCompanyId;
+
+
+                        if (
+                            roleCompanyId !==
+                            selectedCompanyId &&
+                            option.selected
+                        ) {
+                            option.selected = false;
+                        }
+                    }
+                );
+
+
+                if (!selectedCompanyId) {
+                    companyRoleSelect.value = "";
+                }
+            }
+
+
+            companySelect.addEventListener(
+                "change",
+                function () {
+
+                    companyRoleSelect.value = "";
+
+                    filterCompanyRoles();
+                }
+            );
+
+
+            filterCompanyRoles();
 
         }
     );

@@ -1,0 +1,146 @@
+﻿@model List<SecurityMasterclass.WebUI.Models.AdminCompanyViewModel>
+
+@{
+    ViewData["Title"] = "Firma Yönetimi";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Firma Yönetimi</h2>
+            <p class="text-muted mb-0">
+                Sisteme kayıtlı firmaları ve kullanım durumlarını yönetin.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="CreateCompany"
+           class="btn btn-primary">
+
+            + Yeni Firma
+
+        </a>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Firma
+                                </th>
+
+                                <th>
+                                    Kullanıcı
+                                </th>
+
+                                <th>
+                                    Özel Rol
+                                </th>
+
+                                <th>
+                                    Durum
+                                </th>
+
+                                <th>
+                                    Oluşturulma
+                                </th>
+
+                                <th>
+                                    İşlem
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @foreach (var company in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @company.Name
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @company.UserCount
+                                    </td>
+
+                                    <td>
+                                        @company.RoleCount
+                                    </td>
+
+                                    <td>
+
+                                        @if (company.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Pasif
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        @company.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="CompanyDetail"
+                                           asp-route-id="@company.CompanyId"
+                                           class="btn btn-sm btn-outline-primary">
+
+                                            Detay
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted p-4">
+                    Henüz firma bulunmuyor.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

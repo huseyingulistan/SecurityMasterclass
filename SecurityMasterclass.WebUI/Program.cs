@@ -23,7 +23,7 @@ builder.Services.AddDbContext<Context>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
+builder.Services.AddIdentity<AppUser, AppRole>(options =>
 {
     options.SignIn.RequireConfirmedEmail = true;
     options.User.RequireUniqueEmail = true;
@@ -54,7 +54,8 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var roleManager =
-        scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+     scope.ServiceProvider
+         .GetRequiredService<RoleManager<AppRole>>();
 
     var userManager =
         scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
@@ -65,8 +66,11 @@ using (var scope = app.Services.CreateScope())
     {
         if (!await roleManager.RoleExistsAsync(role))
         {
-            await roleManager.CreateAsync(
-                new IdentityRole(role));
+            await roleManager.CreateAsync(new AppRole
+            {
+                Name = role,
+                IsSystemRole = true
+            });
         }
     }
 

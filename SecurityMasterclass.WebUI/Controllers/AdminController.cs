@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using SecurityMasterclass.DataAccessLayer.Concrete;
 using SecurityMasterclass.EntityLayer.Concrete;
 using SecurityMasterclass.WebUI.Models;
+using SecurityMasterclass.WebUI.Services;
 
 namespace SecurityMasterclass.WebUI.Controllers
 {
@@ -13,16 +14,18 @@ namespace SecurityMasterclass.WebUI.Controllers
     {
         private readonly Context _context;
         private readonly UserManager<AppUser> _userManager;
+        private readonly IEmailService _emailService;
 
 
         public AdminController(
-            Context context,
-            UserManager<AppUser> userManager)
+     Context context,
+     UserManager<AppUser> userManager,
+     IEmailService emailService)
         {
             _context = context;
             _userManager = userManager;
+            _emailService = emailService;
         }
-
 
         // =========================================
         // ADMIN DASHBOARD
@@ -318,15 +321,45 @@ namespace SecurityMasterclass.WebUI.Controllers
                 return NotFound();
             }
 
-            var roles =
-                await _userManager.GetRolesAsync(user);
+            var roles = await _userManager.GetRolesAsync(user);
 
-            var availableRoles =
-                await _context.Roles
-                    .Where(x => x.Name != null)
-                    .OrderBy(x => x.Name)
-                    .Select(x => x.Name!)
-                    .ToListAsync();
+            var availableRoles = await _context.Roles
+                .Where(x => x.Name != null)
+                .OrderBy(x => x.Name)
+                .Select(x => x.Name!)
+                .ToListAsync();
+
+            var availableCompanies = await _context.Companies
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.Name)
+                .ToListAsync();
+
+            var availableCompanyRoles = await _context.CompanyRoles
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.Name)
+                .ToListAsync();
+
+            var companyName = string.Empty;
+
+            if (!string.IsNullOrWhiteSpace(user.CompanyId))
+            {
+                companyName = await _context.Companies
+                    .Where(x => x.CompanyId == user.CompanyId)
+                    .Select(x => x.Name)
+                    .FirstOrDefaultAsync()
+                    ?? string.Empty;
+            }
+
+            var companyRoleName = string.Empty;
+
+            if (user.CompanyRoleId.HasValue)
+            {
+                companyRoleName = await _context.CompanyRoles
+                    .Where(x => x.CompanyRoleId == user.CompanyRoleId.Value)
+                    .Select(x => x.Name)
+                    .FirstOrDefaultAsync()
+                    ?? string.Empty;
+            }
 
             var isLocked =
                 user.LockoutEnd != null &&
@@ -364,7 +397,25 @@ namespace SecurityMasterclass.WebUI.Controllers
                     user.LockoutEnd,
 
                 AvailableRoles =
-                    availableRoles
+                    availableRoles,
+
+                CompanyId =
+                    user.CompanyId,
+
+                CompanyName =
+                    companyName,
+
+                CompanyRoleId =
+                    user.CompanyRoleId,
+
+                CompanyRoleName =
+                    companyRoleName,
+
+                AvailableCompanies =
+                    availableCompanies,
+
+                AvailableCompanyRoles =
+                    availableCompanyRoles
             };
 
             return View(model);
@@ -702,6 +753,577 @@ namespace SecurityMasterclass.WebUI.Controllers
 
             return RedirectToAction(
                 nameof(SecurityEvents)
+            );
+        }
+
+        [HttpGet]
+        public IActionResult CreateCompany()
+        {
+            return View(new CreateCompanyViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCompany(CreateCompanyViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var companyName = model.Name.Trim();
+
+            var companyExists = await _context.Companies
+                .AnyAsync(x => x.Name == companyName);
+
+            if (companyExists)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Name),
+                    "Bu isimde bir firma zaten mevcut."
+                );
+
+                return View(model);
+            }
+
+            var company = new Company
+            {
+                Name = companyName,
+                IsActive = true,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            _context.Companies.Add(company);
+
+            await _context.SaveChangesAsync();
+
+            TempData["CompanySuccess"] =
+                $"{company.Name} firması başarıyla oluşturuldu.";
+
+            return RedirectToAction("CreateCompany");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateCompanyRole(string companyId)
+        {
+            if (string.IsNullOrWhiteSpace(companyId))
+            {
+                return NotFound();
+            }
+
+            var companyExists = await _context.Companies
+                .AnyAsync(x => x.CompanyId == companyId);
+
+            if (!companyExists)
+            {
+                return NotFound();
+            }
+
+            var model = new CreateCompanyRoleViewModel
+            {
+                CompanyId = companyId
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCompanyRole(
+    CreateCompanyRoleViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var company = await _context.Companies
+                .FirstOrDefaultAsync(x =>
+                    x.CompanyId == model.CompanyId);
+
+            if (company == null)
+            {
+                return NotFound();
+            }
+
+            var roleName = model.Name.Trim();
+
+            var roleExists = await _context.CompanyRoles
+                .AnyAsync(x =>
+                    x.CompanyId == model.CompanyId &&
+                    x.Name == roleName);
+
+            if (roleExists)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Name),
+                    "Bu firmada aynı isimde bir rol zaten mevcut."
+                );
+
+                return View(model);
+            }
+
+            var companyRole = new CompanyRole
+            {
+                CompanyId = model.CompanyId,
+                Name = roleName,
+                Description = model.Description?.Trim(),
+                IsActive = true,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            _context.CompanyRoles.Add(companyRole);
+
+            await _context.SaveChangesAsync();
+
+            TempData["CompanyRoleSuccess"] =
+                $"{roleName} rolü başarıyla oluşturuldu.";
+
+            return RedirectToAction(
+                "CreateCompanyRole",
+                new
+                {
+                    companyId = model.CompanyId
+                }
+            );
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateUserCompany(
+    string userId,
+    string companyId,
+    int? companyRoleId)
+        {
+            if (string.IsNullOrWhiteSpace(userId) ||
+                string.IsNullOrWhiteSpace(companyId))
+            {
+                return BadRequest();
+            }
+
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            var company = await _context.Companies
+                .FirstOrDefaultAsync(x =>
+                    x.CompanyId == companyId &&
+                    x.IsActive);
+
+            if (company == null)
+            {
+                return NotFound();
+            }
+
+            CompanyRole? companyRole = null;
+
+            if (companyRoleId.HasValue)
+            {
+                companyRole = await _context.CompanyRoles
+                    .FirstOrDefaultAsync(x =>
+                        x.CompanyRoleId == companyRoleId.Value &&
+                        x.CompanyId == companyId &&
+                        x.IsActive);
+
+                if (companyRole == null)
+                {
+                    TempData["CompanyError"] =
+                        "Seçilen rol bu firmaya ait değil.";
+
+                    return RedirectToAction(
+                        "UserDetail",
+                        new { id = userId }
+                    );
+                }
+            }
+
+            user.CompanyId = companyId;
+            user.CompanyRoleId = companyRoleId;
+
+            var result = await _userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                TempData["CompanyError"] =
+                    "Kullanıcı firma bilgileri güncellenemedi.";
+
+                return RedirectToAction(
+                    "UserDetail",
+                    new { id = userId }
+                );
+            }
+
+            var adminUser = await _userManager.GetUserAsync(User);
+
+            if (adminUser != null)
+            {
+                var auditLog = new AuditLog
+                {
+                    UserId = adminUser.Id,
+
+                    UserName =
+                        adminUser.UserName ?? string.Empty,
+
+                    Action = "UpdateUserCompany",
+
+                    ControllerName = "Admin",
+
+                    IpAddress =
+                        HttpContext.Connection
+                            .RemoteIpAddress?
+                            .ToString()
+                        ?? "Unknown",
+
+                    CreatedDate = DateTime.Now,
+
+                    IsSuccess = true,
+
+                    Description =
+                        $"{user.UserName} kullanıcısı " +
+                        $"{company.Name} firmasına " +
+                        $"{companyRole?.Name ?? "rolsüz"} rolü ile bağlandı."
+                };
+
+                _context.AuditLogs.Add(auditLog);
+
+                await _context.SaveChangesAsync();
+            }
+
+            TempData["CompanySuccess"] =
+                $"{user.UserName} kullanıcısı {company.Name} firmasına bağlandı.";
+
+            return RedirectToAction(
+                "UserDetail",
+                new { id = userId }
+            );
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Companies()
+        {
+            var companies = await _context.Companies
+                .OrderBy(x => x.Name)
+                .Select(x => new AdminCompanyViewModel
+                {
+                    CompanyId = x.CompanyId,
+
+                    Name = x.Name,
+
+                    IsActive = x.IsActive,
+
+                    CreatedDate = x.CreatedDate,
+
+                    UserCount = x.Users.Count,
+
+                    RoleCount = x.CompanyRoles.Count
+                })
+                .ToListAsync();
+
+            return View(companies);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CompanyDetail(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return NotFound();
+            }
+
+            var company = await _context.Companies
+                .FirstOrDefaultAsync(x => x.CompanyId == id);
+
+            if (company == null)
+            {
+                return NotFound();
+            }
+
+            var users = await _context.Users
+                .Where(x => x.CompanyId == id)
+                .OrderBy(x => x.UserName)
+                .ToListAsync();
+
+            var roles = await _context.CompanyRoles
+                .Where(x => x.CompanyId == id)
+                .OrderBy(x => x.Name)
+                .ToListAsync();
+
+            var model = new AdminCompanyDetailViewModel
+            {
+                CompanyId = company.CompanyId,
+                Name = company.Name,
+                IsActive = company.IsActive,
+                CreatedDate = company.CreatedDate,
+                Users = users,
+                Roles = roles
+            };
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateCompanyUser(string companyId)
+        {
+            if (string.IsNullOrWhiteSpace(companyId))
+            {
+                return NotFound();
+            }
+
+            var companyExists = await _context.Companies
+                .AnyAsync(x =>
+                    x.CompanyId == companyId &&
+                    x.IsActive);
+
+            if (!companyExists)
+            {
+                return NotFound();
+            }
+
+            var model = new CreateCompanyUserViewModel
+            {
+                CompanyId = companyId
+            };
+
+            ViewBag.CompanyRoles = await _context.CompanyRoles
+                .Where(x =>
+                    x.CompanyId == companyId &&
+                    x.IsActive)
+                .OrderBy(x => x.Name)
+                .ToListAsync();
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCompanyUser(
+    CreateCompanyUserViewModel model)
+        {
+            async Task LoadCompanyRoles()
+            {
+                ViewBag.CompanyRoles = await _context.CompanyRoles
+                    .Where(x =>
+                        x.CompanyId == model.CompanyId &&
+                        x.IsActive)
+                    .OrderBy(x => x.Name)
+                    .ToListAsync();
+            }
+
+
+            if (!ModelState.IsValid)
+            {
+                await LoadCompanyRoles();
+
+                return View(model);
+            }
+
+
+            var company = await _context.Companies
+                .FirstOrDefaultAsync(x =>
+                    x.CompanyId == model.CompanyId &&
+                    x.IsActive);
+
+            if (company == null)
+            {
+                return NotFound();
+            }
+
+
+            CompanyRole? companyRole = null;
+
+            if (model.CompanyRoleId.HasValue)
+            {
+                companyRole = await _context.CompanyRoles
+                    .FirstOrDefaultAsync(x =>
+                        x.CompanyRoleId == model.CompanyRoleId.Value &&
+                        x.CompanyId == model.CompanyId &&
+                        x.IsActive);
+
+                if (companyRole == null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.CompanyRoleId),
+                        "Seçilen rol bu firmaya ait değil."
+                    );
+
+                    await LoadCompanyRoles();
+
+                    return View(model);
+                }
+            }
+
+
+            var existingUserName =
+                await _userManager.FindByNameAsync(
+                    model.UserName.Trim()
+                );
+
+            if (existingUserName != null)
+            {
+                ModelState.AddModelError(
+                    nameof(model.UserName),
+                    "Bu kullanıcı adı zaten kullanılıyor."
+                );
+
+                await LoadCompanyRoles();
+
+                return View(model);
+            }
+
+
+            var existingEmail =
+                await _userManager.FindByEmailAsync(
+                    model.Email.Trim()
+                );
+
+            if (existingEmail != null)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Email),
+                    "Bu e-posta adresi zaten kullanılıyor."
+                );
+
+                await LoadCompanyRoles();
+
+                return View(model);
+            }
+
+
+            var user = new AppUser
+            {
+                Name = model.Name.Trim(),
+
+                Surname = model.Surname.Trim(),
+
+                UserName = model.UserName.Trim(),
+
+                Email = model.Email.Trim(),
+
+                EmailConfirmed = false,
+
+                CompanyId = model.CompanyId,
+
+                CompanyRoleId = model.CompanyRoleId
+            };
+
+
+            var createResult =
+                await _userManager.CreateAsync(user);
+
+
+            if (!createResult.Succeeded)
+            {
+                foreach (var error in createResult.Errors)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        error.Description
+                    );
+                }
+
+                await LoadCompanyRoles();
+
+                return View(model);
+            }
+
+
+            var roleResult =
+                await _userManager.AddToRoleAsync(
+                    user,
+                    "User"
+                );
+
+
+            if (!roleResult.Succeeded)
+            {
+                await _userManager.DeleteAsync(user);
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Kullanıcının sistem rolü atanamadı."
+                );
+
+                await LoadCompanyRoles();
+
+                return View(model);
+            }
+
+            var invitationToken =
+    await _userManager.GeneratePasswordResetTokenAsync(user);
+
+            var invitationLink = Url.Action(
+                "ResetPassword",
+                "Login",
+                new
+                {
+                    email = user.Email,
+                    token = invitationToken,
+                    isInvitation = true
+                },
+                Request.Scheme
+            );
+
+            if (string.IsNullOrWhiteSpace(invitationLink))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Davet bağlantısı oluşturulamadı."
+                );
+
+                await LoadCompanyRoles();
+
+                return View(model);
+            }
+
+            await _emailService.SendEmailAsync(
+                user.Email!,
+                $"{company.Name} - Hesap Daveti",
+                $@"
+        <h2>Hesabınız Oluşturuldu</h2>
+
+        <p>
+            Merhaba {user.Name} {user.Surname},
+        </p>
+
+        <p>
+            <strong>{company.Name}</strong>
+            için kullanıcı hesabınız oluşturuldu.
+        </p>
+
+        <p>
+            Kullanıcı adınız:
+            <strong>{user.UserName}</strong>
+        </p>
+
+        <p>
+            Hesabınızı aktif etmek ve şifrenizi belirlemek için
+            aşağıdaki bağlantıya tıklayın:
+        </p>
+
+        <p>
+            <a href='{invitationLink}'>
+                Hesabımı Aktif Et ve Şifremi Oluştur
+            </a>
+        </p>
+
+        <p>
+            Bu bağlantıyı yalnızca siz kullanmalısınız.
+        </p>"
+            );
+
+
+
+
+            TempData["CompanyUserSuccess"] =
+                $"{user.UserName} kullanıcısı {company.Name} firmasına oluşturuldu.";
+
+
+            return RedirectToAction(
+                "CompanyDetail",
+                new { id = model.CompanyId }
             );
         }
     }
