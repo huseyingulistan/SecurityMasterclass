@@ -18,5 +18,7 @@ namespace SecurityMasterclass.EntityLayer.Concrete
         public int? CompanyRoleId { get; set; }
 
         public CompanyRole? CompanyRole { get; set; }
+
+        public bool IsActive { get; set; } = true;
     }
 }

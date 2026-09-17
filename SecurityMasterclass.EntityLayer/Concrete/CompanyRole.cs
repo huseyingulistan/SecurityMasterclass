@@ -18,5 +18,7 @@ namespace SecurityMasterclass.EntityLayer.Concrete
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
 
         public Company? Company { get; set; }
+
+        public bool CanManageCompany { get; set; }
     }
 }

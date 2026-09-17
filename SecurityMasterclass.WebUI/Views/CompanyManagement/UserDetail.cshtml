@@ -1,0 +1,140 @@
+﻿@model SecurityMasterclass.WebUI.Models.CompanyUserDetailViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Detayı";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h3 class="mb-1">
+                            Kullanıcı Detayı
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Firma kullanıcısının rolünü yönetin.
+                        </p>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Kullanıcı
+                        </label>
+
+                        <input class="form-control"
+                               value="@Model.UserName"
+                               disabled />
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Ad Soyad
+                        </label>
+
+                        <input class="form-control"
+                               value="@Model.Name @Model.Surname"
+                               disabled />
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            E-posta
+                        </label>
+
+                        <input class="form-control"
+                               value="@Model.Email"
+                               disabled />
+
+                    </div>
+
+
+                    <form asp-controller="CompanyManagement"
+                          asp-action="UpdateUserRole"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="userId"
+                               value="@Model.UserId" />
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Firma Rolü
+                            </label>
+
+                            <select name="companyRoleId"
+                                    class="form-select">
+
+                                <option value="">
+                                    Rol seçiniz...
+                                </option>
+
+                                @foreach (var role in Model.AvailableRoles)
+                                {
+                                    if (Model.CompanyRoleId == role.CompanyRoleId)
+                                    {
+                                        <option value="@role.CompanyRoleId"
+                                                selected>
+                                            @role.Name
+                                        </option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@role.CompanyRoleId">
+                                            @role.Name
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Rolü Güncelle
+                            </button>
+
+                            <a asp-controller="CompanyManagement"
+                               asp-action="MyCompany"
+                               class="btn btn-outline-secondary">
+                                Vazgeç
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

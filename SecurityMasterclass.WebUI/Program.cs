@@ -5,6 +5,8 @@ using SecurityMasterclass.EntityLayer.Concrete;
 using SecurityMasterclass.WebUI.Hubs;
 using SecurityMasterclass.WebUI.Services;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using SecurityMasterclass.WebUI.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +49,19 @@ builder.Services.AddAuthorization(options =>
     {
         policy.RequireClaim("Department", "IT");
     });
+
+    options.AddPolicy("CompanyManager", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.AddRequirements(
+            new CompanyManagerRequirement()
+        );
+    });
 });
+
+builder.Services.AddScoped<
+    IAuthorizationHandler,
+    CompanyManagerHandler>();
 
 var app = builder.Build();
 

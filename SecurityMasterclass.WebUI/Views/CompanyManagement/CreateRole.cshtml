@@ -1,0 +1,121 @@
+﻿@model SecurityMasterclass.WebUI.Models.CreateCompanyRoleViewModel
+
+@{
+    ViewData["Title"] = "Yeni Firma Rolü";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h3 class="mb-1">
+                            Yeni Firma Rolü
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Firmanız için yeni bir kullanıcı rolü oluşturun.
+                        </p>
+
+                    </div>
+
+
+                    <form asp-controller="CompanyManagement"
+                          asp-action="CreateRole"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input asp-for="CompanyId"
+                               type="hidden" />
+
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label asp-for="Name"
+                                   class="form-label">
+                                Rol Adı
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Örn: İnsan Kaynakları" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label asp-for="Description"
+                                   class="form-label">
+                                Açıklama
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Rolün görev ve sorumluluklarını yazın..."></textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-check mb-4">
+
+                            <input asp-for="CanManageCompany"
+                                   class="form-check-input"
+                                   type="checkbox" />
+
+                            <label asp-for="CanManageCompany"
+                                   class="form-check-label">
+                                Bu rol firma kullanıcılarını ve rollerini yönetebilsin
+                            </label>
+
+                        </div>
+
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Rol Oluştur
+                            </button>
+
+                            <a asp-controller="CompanyManagement"
+                               asp-action="MyCompany"
+                               class="btn btn-outline-secondary">
+                                Vazgeç
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

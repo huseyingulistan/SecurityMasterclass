@@ -13,5 +13,7 @@ namespace SecurityMasterclass.WebUI.Models
 
         [MaxLength(500, ErrorMessage = "Açıklama en fazla 500 karakter olabilir.")]
         public string? Description { get; set; }
+
+        public bool CanManageCompany { get; set; }
     }
 }

@@ -1,0 +1,338 @@
+﻿@model SecurityMasterclass.WebUI.Models.CompanyManagementViewModel
+
+@{
+    ViewData["Title"] = "Firma Yönetimi";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                @Model.CompanyName
+            </h2>
+
+            <p class="text-muted mb-0">
+                Firmanızın kullanıcılarını ve rollerini yönetin.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="CompanyManagement"
+               asp-action="CreateUser"
+               class="btn btn-success">
+                + Yeni Kullanıcı
+            </a>
+
+            <a asp-controller="CompanyManagement"
+               asp-action="CreateRole"
+               class="btn btn-primary">
+                + Yeni Rol
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted small">
+                        Firma Durumu
+                    </div>
+
+                    <div class="mt-2">
+
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">
+                                Aktif
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                Pasif
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted small">
+                        Kullanıcı Sayısı
+                    </div>
+
+                    <h3 class="mt-2 mb-0">
+                        @Model.Users.Count
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted small">
+                        Firma Rolü Sayısı
+                    </div>
+
+                    <h3 class="mt-2 mb-0">
+                        @Model.Roles.Count
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- USERS -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h5 class="mb-3">
+                Firma Kullanıcıları
+            </h5>
+
+            @if (Model.Users.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Kullanıcı</th>
+                                <th>Ad Soyad</th>
+                                <th>E-posta</th>
+                                <th>Firma Rolü</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var user in Model.Users)
+                            {
+                                var companyRole =
+                                Model.Roles.FirstOrDefault(x =>
+                                x.CompanyRoleId == user.CompanyRoleId);
+
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @user.UserName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @user.Name @user.Surname
+                                    </td>
+
+                                    <td>
+                                        @user.Email
+                                    </td>
+
+                                    <td>
+
+                                        @if (companyRole != null)
+                                        {
+                                            <span class="badge bg-info text-dark">
+                                                @companyRole.Name
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Rol Yok
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (user.EmailConfirmed)
+                                        {
+                                            <span class="badge bg-success">
+                                                Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Davet Bekliyor
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-controller="CompanyManagement"
+                                           asp-action="UserDetail"
+                                           asp-route-id="@user.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Detay
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-muted">
+                    Firmanızda henüz kullanıcı bulunmuyor.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- ROLES -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <h5 class="mb-3">
+                Firma Rolleri
+            </h5>
+
+            @if (Model.Roles.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Rol</th>
+                                <th>Açıklama</th>
+                                <th>Firma Yönetimi</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var role in Model.Roles)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @role.Name
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(role.Description)
+                                                                        ? "-"
+                                                                        : role.Description)
+                            </td>
+
+                                    <td>
+
+                                @if (role.CanManageCompany)
+                                        {
+                                            <span class="badge bg-primary">
+                                                Yetkili
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Yetkisiz
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (role.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Pasif
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-muted">
+                    Firmanız için henüz rol oluşturulmamış.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

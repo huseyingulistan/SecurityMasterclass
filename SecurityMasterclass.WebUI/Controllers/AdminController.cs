@@ -868,6 +868,9 @@ namespace SecurityMasterclass.WebUI.Controllers
                 CompanyId = model.CompanyId,
                 Name = roleName,
                 Description = model.Description?.Trim(),
+
+                CanManageCompany = model.CanManageCompany,
+
                 IsActive = true,
                 CreatedDate = DateTime.UtcNow
             };

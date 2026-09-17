@@ -187,6 +187,9 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -314,6 +317,9 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CompanyRoleId"));
+
+                    b.Property<bool>("CanManageCompany")
+                        .HasColumnType("bit");
 
                     b.Property<string>("CompanyId")
                         .IsRequired()
