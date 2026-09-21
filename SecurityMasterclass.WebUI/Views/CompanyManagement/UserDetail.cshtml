@@ -14,18 +14,43 @@
 
                 <div class="card-body p-4">
 
-                    <div class="mb-4">
+                    <!-- HEADER -->
 
-                        <h3 class="mb-1">
-                            Kullanıcı Detayı
-                        </h3>
+                    <div class="d-flex justify-content-between align-items-start mb-4">
 
-                        <p class="text-muted mb-0">
-                            Firma kullanıcısının rolünü yönetin.
-                        </p>
+                        <div>
+
+                            <h3 class="mb-1">
+                                Kullanıcı Detayı
+                            </h3>
+
+                            <p class="text-muted mb-0">
+                                Firma kullanıcısının rolünü ve hesap durumunu yönetin.
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">
+                                    Aktif
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Pasif
+                                </span>
+                            }
+
+                        </div>
 
                     </div>
 
+
+                    <!-- USER INFO -->
 
                     <div class="mb-3">
 
@@ -53,7 +78,7 @@
                     </div>
 
 
-                    <div class="mb-3">
+                    <div class="mb-4">
 
                         <label class="form-label">
                             E-posta
@@ -66,6 +91,15 @@
                     </div>
 
 
+                    <hr class="my-4" />
+
+
+                    <!-- ROLE MANAGEMENT -->
+
+                    <h5 class="mb-3">
+                        Firma Rolü
+                    </h5>
+
                     <form asp-controller="CompanyManagement"
                           asp-action="UpdateUserRole"
                           method="post">
@@ -77,11 +111,7 @@
                                value="@Model.UserId" />
 
 
-                        <div class="mb-4">
-
-                            <label class="form-label">
-                                Firma Rolü
-                            </label>
+                        <div class="mb-3">
 
                             <select name="companyRoleId"
                                     class="form-select">
@@ -112,22 +142,76 @@
                         </div>
 
 
-                        <div class="d-flex gap-2">
+                        <button type="submit"
+                                class="btn btn-primary">
 
-                            <button type="submit"
-                                    class="btn btn-primary">
-                                Rolü Güncelle
-                            </button>
+                            Rolü Güncelle
 
-                            <a asp-controller="CompanyManagement"
-                               asp-action="MyCompany"
-                               class="btn btn-outline-secondary">
-                                Vazgeç
-                            </a>
-
-                        </div>
+                        </button>
 
                     </form>
+
+
+                    <hr class="my-4" />
+
+
+                    <!-- ACCOUNT STATUS -->
+
+                    <h5 class="mb-2">
+                        Hesap Durumu
+                    </h5>
+
+                    <p class="text-muted">
+                        Pasif kullanıcılar sisteme giriş yapamaz.
+                        Kullanıcının geçmiş verileri silinmez.
+                    </p>
+
+
+                    <form asp-controller="CompanyManagement"
+                          asp-action="ToggleUserActive"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="userId"
+                               value="@Model.UserId" />
+
+
+                        @if (Model.IsActive)
+                        {
+                            <button type="submit"
+                                    class="btn btn-outline-danger">
+
+                                Kullanıcıyı Pasif Yap
+
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="submit"
+                                    class="btn btn-outline-success">
+
+                                Kullanıcıyı Aktif Yap
+
+                            </button>
+                        }
+
+                    </form>
+
+
+                    <hr class="my-4" />
+
+
+                    <!-- BACK -->
+
+                    <a asp-controller="CompanyManagement"
+                       asp-action="MyCompany"
+                       class="btn btn-outline-secondary">
+
+                        ← Firma Yönetimine Dön
+
+                    </a>
 
                 </div>
 

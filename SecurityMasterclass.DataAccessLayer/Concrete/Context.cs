@@ -15,6 +15,10 @@ namespace SecurityMasterclass.DataAccessLayer.Concrete
         {
             base.OnModelCreating(builder);
 
+            // =========================================
+            // APP USER -> COMPANY
+            // =========================================
+
             builder.Entity<AppUser>()
                 .HasOne(x => x.Company)
                 .WithMany(x => x.Users)
@@ -22,26 +26,65 @@ namespace SecurityMasterclass.DataAccessLayer.Concrete
                 .OnDelete(DeleteBehavior.Restrict);
 
 
-            builder.Entity<CompanyRole>()
-    .HasOne(x => x.Company)
-    .WithMany(x => x.CompanyRoles)
-    .HasForeignKey(x => x.CompanyId)
-    .OnDelete(DeleteBehavior.Restrict);
+            // =========================================
+            // COMPANY ROLE -> COMPANY
+            // =========================================
 
             builder.Entity<CompanyRole>()
-    .HasIndex(x => new { x.CompanyId, x.Name })
-    .IsUnique();
+                .HasOne(x => x.Company)
+                .WithMany(x => x.CompanyRoles)
+                .HasForeignKey(x => x.CompanyId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+            // =========================================
+            // COMPANY ROLE UNIQUE INDEX
+            // Aynı firmada aynı isimde iki rol olmasın.
+            // =========================================
+
+            builder.Entity<CompanyRole>()
+                .HasIndex(x => new
+                {
+                    x.CompanyId,
+                    x.Name
+                })
+                .IsUnique();
+
+
+            // =========================================
+            // APP USER -> COMPANY ROLE
+            // =========================================
 
             builder.Entity<AppUser>()
-    .HasOne(x => x.CompanyRole)
-    .WithMany()
-    .HasForeignKey(x => x.CompanyRoleId)
-    .OnDelete(DeleteBehavior.Restrict);
+                .HasOne(x => x.CompanyRole)
+                .WithMany()
+                .HasForeignKey(x => x.CompanyRoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+            // =========================================
+            // MESSAGE -> COMPANY
+            // Mesaj hangi tenant'a ait kalıcı olarak tutulur.
+            // =========================================
+
+            builder.Entity<Message>()
+                .HasOne(x => x.Company)
+                .WithMany()
+                .HasForeignKey(x => x.CompanyId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
 
+
+        // =========================================
+        // DB SETS
+        // =========================================
+
         public DbSet<Message> Messages { get; set; }
+
         public DbSet<AuditLog> AuditLogs { get; set; }
+
         public DbSet<SecurityEvent> SecurityEvents { get; set; }
+
         public DbSet<Company> Companies { get; set; }
 
         public DbSet<CompanyRole> CompanyRoles { get; set; }

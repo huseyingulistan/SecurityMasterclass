@@ -41,7 +41,9 @@ namespace SecurityMasterclass.WebUI.Controllers
         // LOGIN - POST
         // =========================
 
+        
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(LoginViewModel model)
         {
             if (string.IsNullOrWhiteSpace(model.UserName) ||
@@ -54,6 +56,57 @@ namespace SecurityMasterclass.WebUI.Controllers
 
                 return View(model);
             }
+
+            // =========================
+            // KULLANICI AKTİF Mİ?
+            // =========================
+
+            var loginUser =
+                await _userManager.FindByNameAsync(model.UserName);
+
+            if (loginUser != null && !loginUser.IsActive)
+            {
+                var inactiveAuditLog = new AuditLog
+                {
+                    UserId = loginUser.Id,
+
+                    UserName =
+                        loginUser.UserName ?? string.Empty,
+
+                    Action =
+                        "LoginBlockedInactive",
+
+                    ControllerName =
+                        "Login",
+
+                    IpAddress =
+                        HttpContext.Connection
+                            .RemoteIpAddress?
+                            .ToString()
+                        ?? "Unknown",
+
+                    CreatedDate =
+                        DateTime.Now,
+
+                    IsSuccess =
+                        false,
+
+                    Description =
+                        "Pasif kullanıcı hesabı ile giriş denemesi engellendi."
+                };
+
+                _context.AuditLogs.Add(inactiveAuditLog);
+
+                await _context.SaveChangesAsync();
+
+                ModelState.AddModelError(
+                    "",
+                    "Bu kullanıcı hesabı pasif durumdadır. Sistem yöneticinizle iletişime geçin."
+                );
+
+                return View(model);
+            }
+
 
             var result = await _signInManager.PasswordSignInAsync(
                 model.UserName,
@@ -69,6 +122,7 @@ namespace SecurityMasterclass.WebUI.Controllers
             if (result.Succeeded)
             {
                 var user =
+                    loginUser ??
                     await _userManager.FindByNameAsync(model.UserName);
 
                 if (user != null)
@@ -77,26 +131,40 @@ namespace SecurityMasterclass.WebUI.Controllers
                     {
                         UserId = user.Id,
                         UserName = user.UserName!,
-                        Action = "LoginSuccess",
-                        ControllerName = "Login",
+
+                        Action =
+                            "LoginSuccess",
+
+                        ControllerName =
+                            "Login",
 
                         IpAddress =
-                            HttpContext.Connection.RemoteIpAddress?.ToString()
+                            HttpContext.Connection
+                                .RemoteIpAddress?
+                                .ToString()
                             ?? "Unknown",
 
-                        CreatedDate = DateTime.Now,
-                        IsSuccess = true,
+                        CreatedDate =
+                            DateTime.Now,
+
+                        IsSuccess =
+                            true,
 
                         Description =
                             "Kullanıcı sisteme başarıyla giriş yaptı."
                     };
 
                     _context.AuditLogs.Add(auditLog);
+
                     await _context.SaveChangesAsync();
                 }
 
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction(
+                    "Index",
+                    "Home"
+                );
             }
+
 
             // =========================
             // EMAIL DOĞRULANMAMIŞ
@@ -112,31 +180,53 @@ namespace SecurityMasterclass.WebUI.Controllers
                 return View(model);
             }
 
+
             // =========================
             // BAŞARISIZ GİRİŞ
             // =========================
 
             var failedUser =
+                loginUser ??
                 await _userManager.FindByNameAsync(model.UserName);
 
             var ipAddress =
-                HttpContext.Connection.RemoteIpAddress?.ToString()
+                HttpContext.Connection
+                    .RemoteIpAddress?
+                    .ToString()
                 ?? "Unknown";
+
 
             var failedAuditLog = new AuditLog
             {
-                UserId = failedUser?.Id ?? string.Empty,
-                UserName = model.UserName,
-                Action = "LoginFailed",
-                ControllerName = "Login",
-                IpAddress = ipAddress,
-                CreatedDate = DateTime.Now,
-                IsSuccess = false,
-                Description = "Başarısız giriş denemesi."
+                UserId =
+                    failedUser?.Id ?? string.Empty,
+
+                UserName =
+                    model.UserName,
+
+                Action =
+                    "LoginFailed",
+
+                ControllerName =
+                    "Login",
+
+                IpAddress =
+                    ipAddress,
+
+                CreatedDate =
+                    DateTime.Now,
+
+                IsSuccess =
+                    false,
+
+                Description =
+                    "Başarısız giriş denemesi."
             };
 
             _context.AuditLogs.Add(failedAuditLog);
+
             await _context.SaveChangesAsync();
+
 
             // =========================
             // SON 10 DAKİKADAKİ
@@ -152,6 +242,7 @@ namespace SecurityMasterclass.WebUI.Controllers
                     x.UserName == model.UserName &&
                     x.IpAddress == ipAddress &&
                     x.CreatedDate >= tenMinutesAgo);
+
 
             // =========================
             // 5+ BAŞARISIZ GİRİŞ
@@ -172,15 +263,20 @@ namespace SecurityMasterclass.WebUI.Controllers
                 {
                     var securityEvent = new SecurityEvent
                     {
-                        UserId = failedUser?.Id,
-                        UserName = model.UserName,
+                        UserId =
+                            failedUser?.Id,
+
+                        UserName =
+                            model.UserName,
 
                         EventType =
                             "RepeatedFailedLogin",
 
-                        Severity = "High",
+                        Severity =
+                            "High",
 
-                        IpAddress = ipAddress,
+                        IpAddress =
+                            ipAddress,
 
                         RequestPath =
                             "/Login/Index",
@@ -188,14 +284,20 @@ namespace SecurityMasterclass.WebUI.Controllers
                         Description =
                             $"Son 10 dakika içerisinde {failedAttemptCount} başarısız giriş denemesi tespit edildi.",
 
-                        CreatedDate = DateTime.Now,
+                        CreatedDate =
+                            DateTime.Now,
 
-                        IsResolved = false,
-                        ResolvedDate = null
+                        IsResolved =
+                            false,
+
+                        ResolvedDate =
+                            null
                     };
 
                     _context.SecurityEvents.Add(securityEvent);
+
                     await _context.SaveChangesAsync();
+
 
                     // =========================
                     // ADMINLERE EMAIL
@@ -216,46 +318,47 @@ namespace SecurityMasterclass.WebUI.Controllers
                             admin.Email,
                             "⚠ Security Alert - Tekrarlanan Başarısız Giriş",
                             $@"
-                                <h2>⚠ Güvenlik Uyarısı</h2>
+                        <h2>⚠ Güvenlik Uyarısı</h2>
 
-                                <p>
-                                    <strong>Kullanıcı:</strong>
-                                    {model.UserName}
-                                </p>
+                        <p>
+                            <strong>Kullanıcı:</strong>
+                            {model.UserName}
+                        </p>
 
-                                <p>
-                                    <strong>Olay:</strong>
-                                    Tekrarlanan başarısız giriş denemesi
-                                </p>
+                        <p>
+                            <strong>Olay:</strong>
+                            Tekrarlanan başarısız giriş denemesi
+                        </p>
 
-                                <p>
-                                    <strong>Deneme Sayısı:</strong>
-                                    {failedAttemptCount}
-                                </p>
+                        <p>
+                            <strong>Deneme Sayısı:</strong>
+                            {failedAttemptCount}
+                        </p>
 
-                                <p>
-                                    <strong>IP:</strong>
-                                    {ipAddress}
-                                </p>
+                        <p>
+                            <strong>IP:</strong>
+                            {ipAddress}
+                        </p>
 
-                                <p>
-                                    <strong>Seviye:</strong>
-                                    High
-                                </p>
+                        <p>
+                            <strong>Seviye:</strong>
+                            High
+                        </p>
 
-                                <p>
-                                    <strong>Zaman Aralığı:</strong>
-                                    Son 10 dakika
-                                </p>
+                        <p>
+                            <strong>Zaman Aralığı:</strong>
+                            Son 10 dakika
+                        </p>
 
-                                <p>
-                                    <strong>Tarih:</strong>
-                                    {securityEvent.CreatedDate}
-                                </p>"
+                        <p>
+                            <strong>Tarih:</strong>
+                            {securityEvent.CreatedDate}
+                        </p>"
                         );
                     }
                 }
             }
+
 
             // =========================
             // HESAP KİLİTLENDİ
@@ -271,6 +374,7 @@ namespace SecurityMasterclass.WebUI.Controllers
                 return View(model);
             }
 
+
             ModelState.AddModelError(
                 "",
                 "Kullanıcı adı veya şifre hatalı."
@@ -278,7 +382,6 @@ namespace SecurityMasterclass.WebUI.Controllers
 
             return View(model);
         }
-
         // =========================
         // LOGOUT
         // =========================

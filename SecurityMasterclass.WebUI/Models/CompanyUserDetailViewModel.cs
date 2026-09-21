@@ -16,6 +16,8 @@ namespace SecurityMasterclass.WebUI.Models
 
         public int? CompanyRoleId { get; set; }
 
+        public bool IsActive { get; set; }
+
         public List<CompanyRole> AvailableRoles { get; set; } = new();
     }
 }

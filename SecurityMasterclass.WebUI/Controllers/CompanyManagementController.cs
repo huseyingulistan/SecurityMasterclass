@@ -603,12 +603,27 @@ namespace SecurityMasterclass.WebUI.Controllers
             var model = new CompanyUserDetailViewModel
             {
                 UserId = targetUser.Id,
-                UserName = targetUser.UserName ?? string.Empty,
-                Email = targetUser.Email ?? string.Empty,
-                Name = targetUser.Name,
-                Surname = targetUser.Surname,
-                CompanyRoleId = targetUser.CompanyRoleId,
-                AvailableRoles = availableRoles
+
+                UserName =
+                    targetUser.UserName ?? string.Empty,
+
+                Email =
+                    targetUser.Email ?? string.Empty,
+
+                Name =
+                    targetUser.Name,
+
+                Surname =
+                    targetUser.Surname,
+
+                CompanyRoleId =
+                    targetUser.CompanyRoleId,
+
+                IsActive =
+                    targetUser.IsActive,
+
+                AvailableRoles =
+                    availableRoles
             };
 
             return View(model);
@@ -710,6 +725,138 @@ namespace SecurityMasterclass.WebUI.Controllers
 
             return RedirectToAction(
                 nameof(MyCompany)
+            );
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleUserActive(string userId)
+        {
+            var currentUser =
+                await _userManager.GetUserAsync(User);
+
+            if (currentUser == null)
+            {
+                return Unauthorized();
+            }
+
+            if (string.IsNullOrWhiteSpace(currentUser.CompanyId))
+            {
+                return Forbid();
+            }
+
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return BadRequest();
+            }
+
+            // Firma Admin kendisini pasif yapamasın.
+            if (currentUser.Id == userId)
+            {
+                TempData["CompanyUserError"] =
+                    "Kendi hesabınızı pasif duruma getiremezsiniz.";
+
+                return RedirectToAction(
+                    nameof(UserDetail),
+                    new { id = userId }
+                );
+            }
+
+            // Kullanıcı yalnızca aynı firmaya ait olmalı.
+            var targetUser = await _context.Users
+                .FirstOrDefaultAsync(x =>
+                    x.Id == userId &&
+                    x.CompanyId == currentUser.CompanyId);
+
+            if (targetUser == null)
+            {
+                return NotFound();
+            }
+
+            // Mevcut durumun tersine çevir.
+            targetUser.IsActive =
+                !targetUser.IsActive;
+
+            // Aktif / pasif bilgisini kaydet.
+            var updateResult =
+                await _userManager.UpdateAsync(targetUser);
+
+            if (!updateResult.Succeeded)
+            {
+                TempData["CompanyUserError"] =
+                    "Kullanıcının hesap durumu güncellenemedi.";
+
+                return RedirectToAction(
+                    nameof(UserDetail),
+                    new { id = userId }
+                );
+            }
+
+            // Kullanıcının mevcut oturumlarını geçersiz hale getir.
+            var securityStampResult =
+                await _userManager.UpdateSecurityStampAsync(targetUser);
+
+            if (!securityStampResult.Succeeded)
+            {
+                TempData["CompanyUserError"] =
+                    "Kullanıcının oturum bilgileri güncellenemedi.";
+
+                return RedirectToAction(
+                    nameof(UserDetail),
+                    new { id = userId }
+                );
+            }
+
+            // =========================================
+            // AUDIT LOG
+            // =========================================
+
+            var auditLog = new AuditLog
+            {
+                UserId =
+                    currentUser.Id,
+
+                UserName =
+                    currentUser.UserName ?? string.Empty,
+
+                Action =
+                    targetUser.IsActive
+                        ? "CompanyUserActivated"
+                        : "CompanyUserDeactivated",
+
+                ControllerName =
+                    "CompanyManagement",
+
+                IpAddress =
+                    HttpContext.Connection
+                        .RemoteIpAddress?
+                        .ToString()
+                    ?? "Unknown",
+
+                CreatedDate =
+                    DateTime.Now,
+
+                IsSuccess =
+                    true,
+
+                Description =
+                    targetUser.IsActive
+                        ? $"{targetUser.UserName} kullanıcısı aktif hale getirildi."
+                        : $"{targetUser.UserName} kullanıcısı pasif hale getirildi."
+            };
+
+            _context.AuditLogs.Add(auditLog);
+
+            await _context.SaveChangesAsync();
+
+            TempData["CompanyUserSuccess"] =
+                targetUser.IsActive
+                    ? $"{targetUser.UserName} kullanıcısı aktif hale getirildi."
+                    : $"{targetUser.UserName} kullanıcısı pasif hale getirildi.";
+
+            return RedirectToAction(
+                nameof(UserDetail),
+                new { id = userId }
             );
         }
 

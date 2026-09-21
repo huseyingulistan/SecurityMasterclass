@@ -26,18 +26,23 @@
                         </h3>
 
                         <p class="text-muted mb-0">
-                            Firmanıza yeni bir kullanıcı ekleyin.
+                            Seçili firmaya yeni bir kullanıcı ekleyin.
                         </p>
 
                     </div>
 
 
-                    <form asp-controller="CompanyManagement"
-                          asp-action="CreateUser"
+                    <form asp-controller="Admin"
+                          asp-action="CreateCompanyUser"
                           method="post">
 
                         @Html.AntiForgeryToken()
 
+
+                        <!--
+                            Hangi firmaya kullanıcı ekleneceğini
+                            POST sırasında koruyoruz.
+                        -->
                         <input asp-for="CompanyId"
                                type="hidden" />
 
@@ -162,8 +167,10 @@
 
                             </button>
 
-                            <a asp-controller="CompanyManagement"
-                               asp-action="MyCompany"
+
+                            <a asp-controller="Admin"
+                               asp-action="CompanyDetail"
+                               asp-route-id="@Model.CompanyId"
                                class="btn btn-outline-secondary">
 
                                 Vazgeç

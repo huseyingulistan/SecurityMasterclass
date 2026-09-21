@@ -355,6 +355,10 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MessageId"));
 
+                    b.Property<string>("CompanyId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -390,6 +394,8 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("MessageId");
+
+                    b.HasIndex("CompanyId");
 
                     b.ToTable("Messages");
                 });
@@ -514,6 +520,17 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
                 {
                     b.HasOne("SecurityMasterclass.EntityLayer.Concrete.Company", "Company")
                         .WithMany("CompanyRoles")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("SecurityMasterclass.EntityLayer.Concrete.Message", b =>
+                {
+                    b.HasOne("SecurityMasterclass.EntityLayer.Concrete.Company", "Company")
+                        .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();

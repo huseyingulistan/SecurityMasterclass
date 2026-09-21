@@ -4,6 +4,11 @@
     {
         public int MessageId { get; set; }
 
+        // Mesajın ait olduğu firma / tenant
+        public string CompanyId { get; set; } = string.Empty;
+
+        public Company Company { get; set; } = null!;
+
         public string SenderId { get; set; }
 
         public string ReceiverId { get; set; }
