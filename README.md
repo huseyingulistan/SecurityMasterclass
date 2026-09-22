@@ -1,26 +1,67 @@
 # 🛡️ SecurityMasterclass
 
-SecurityMasterclass, ASP.NET Core 9.0 ile geliştirilen; güvenli kimlik doğrulama, şirket bazlı kullanıcı yönetimi, rol yönetimi, gerçek zamanlı mesajlaşma, güvenlik olayları ve audit log özelliklerini bir araya getiren modern bir kurumsal yönetim platformudur.
+SecurityMasterclass, **ASP.NET Core 9** ile geliştirilen; güvenli kimlik doğrulama, şirket bazlı kullanıcı yönetimi, rol ve yetkilendirme, gerçek zamanlı mesajlaşma, güvenlik olayları ve audit log özelliklerini bir araya getiren kurumsal bir yönetim platformudur.
 
-Proje başlangıçta ASP.NET Core Identity ve güvenlik mekanizmalarını öğrenmek amacıyla geliştirilmiş, zamanla **multi-tenant SaaS mimarisine uygun bir kurumsal güvenlik ve iletişim platformuna** dönüştürülmeye başlanmıştır.
+Proje başlangıçta ASP.NET Core Identity ve güvenlik mekanizmalarını öğrenmek amacıyla geliştirilmiş, zaman içerisinde **multi-tenant SaaS mimarisine uygun güvenlik ve şirket içi iletişim platformuna** dönüştürülmüştür.
 
 ---
 
-## 🚀 Projenin Amacı
+# 🚀 Projenin Amacı
 
 SecurityMasterclass'ın temel amacı şirketlerin;
 
 - Kullanıcılarını yönetebilmesi
 - Firma bazlı roller oluşturabilmesi
 - Kullanıcıları e-posta daveti ile sisteme dahil edebilmesi
-- Güvenli şekilde mesajlaşabilmesi
-- Yetkisiz erişimleri takip edebilmesi
+- Firma kullanıcılarının güvenli şekilde mesajlaşabilmesi
+- Yetkisiz erişim girişimlerini takip edebilmesi
 - Güvenlik olaylarını görüntüleyebilmesi
-- Sistem aktivitelerini audit log üzerinden inceleyebilmesi
+- Kritik sistem hareketlerini Audit Log üzerinden inceleyebilmesi
+- Firma yöneticilerinin yalnızca kendi şirketlerini yönetebilmesi
 
-için merkezi bir platform sağlamaktır.
+için merkezi bir platform oluşturmaktır.
 
-Uzun vadeli hedef, sistemi merkezi olarak barındırılan **multi-tenant SaaS ürünü** haline getirmektir.
+Uzun vadeli hedef, sistemi merkezi olarak barındırılan ve farklı firmaların birbirinden izole çalıştığı bir **Multi-Tenant SaaS ürünü** haline getirmektir.
+
+---
+
+# 📌 Güncel Proje Durumu
+
+🚧 **Active Development / Working MVP**
+
+Projenin temel fonksiyonları çalışır durumdadır.
+
+Şu anda;
+
+- Authentication
+- Authorization
+- Company Management
+- Company Roles
+- Company User Management
+- Tenant-aware Messaging
+- SignalR Notifications
+- Audit Logging
+- Security Events
+- Rate Limiting
+- Security Headers
+- Strict Content Security Policy
+- Production Error Handling
+
+gibi ana altyapılar tamamlanmıştır.
+
+Strict CSP sonrasında Admin ve firma yönetim ekranlarında manuel regresyon testleri yapılmıştır.
+
+Production ortamına geçmeden önce özellikle;
+
+- Automated Tests
+- Integration Tests
+- Tenant Isolation Test Suite
+- Monitoring
+- Backup
+- CI/CD
+- Deployment
+
+çalışmaları tamamlanacaktır.
 
 ---
 
@@ -28,170 +69,334 @@ Uzun vadeli hedef, sistemi merkezi olarak barındırılan **multi-tenant SaaS ü
 
 ## 🔐 Authentication & Identity
 
-- ASP.NET Core Identity
+ASP.NET Core Identity tabanlı kullanıcı yönetim sistemi bulunmaktadır.
+
+### Özellikler
+
 - Kullanıcı kayıt sistemi
-- Giriş / çıkış işlemleri
-- Benzersiz e-posta kontrolü
+- Login / Logout
 - E-posta doğrulama
+- Benzersiz e-posta kontrolü
 - Şifremi unuttum
 - Şifre sıfırlama
 - Kullanıcı profil yönetimi
-- Account lockout
+- Security Stamp doğrulaması
+- Account Lockout
 - Başarısız giriş denemesi takibi
 - Admin tarafından kullanıcı kilidi kaldırma
 
+### Password Policy
+
+Parolalar için:
+
+- Minimum 8 karakter
+- Büyük harf
+- Küçük harf
+- Rakam
+- Özel karakter
+
+gereksinimleri uygulanmaktadır.
+
 ---
 
-## 👮 Authorization
+# 👮 Authorization
 
-- Identity Role sistemi
-- `Admin` ve `User` sistem rolleri
-- Role-based authorization
-- Claims
-- Policy-based authorization
-- Özel Access Denied ekranı
-- Department bazlı policy örneği
+Sistemde birden fazla authorization yaklaşımı birlikte kullanılmaktadır.
+
+### Global Roller
+
+ASP.NET Core Identity tarafından yönetilir.
+
+```text
+Admin
+User
+```
+
+### Claims
+
+Örnek:
+
+```text
+Department = IT
+```
+
+### Policy-Based Authorization
+
+Örnek policy:
+
+```text
+ITDepartment
+```
+
+### Company Manager Policy
+
+Firma yönetim işlemleri için özel:
+
+```text
+CompanyManager
+```
+
+authorization policy'si bulunmaktadır.
+
+Bu policy yalnızca yetkili firma yöneticilerinin kendi şirketlerine ait yönetim ekranlarına erişmesine izin verir.
 
 ---
 
-## 🏢 Company Management
+# 🏢 Multi-Tenant Company Management
 
-Sistem içerisinde şirketler ayrı olarak yönetilebilmektedir.
+Sistem içerisinde firmalar ayrı tenant yapıları olarak yönetilmektedir.
 
-Mevcut özellikler:
+Her kullanıcı isteğe bağlı olarak bir firmaya bağlıdır:
+
+```text
+AppUser
+   ↓
+CompanyId
+   ↓
+Company
+```
+
+Kullanıcı ayrıca firma içerisinde özel bir role sahip olabilir:
+
+```text
+AppUser
+   ↓
+CompanyRoleId
+   ↓
+CompanyRole
+```
+
+### Mevcut Firma Özellikleri
 
 - Firma oluşturma
 - Firma listeleme
 - Firma detay ekranı
-- Kullanıcıları firmaya bağlama
 - Firma kullanıcılarını görüntüleme
-- Firma bazlı özel roller
+- Firmaya kullanıcı ekleme
+- Kullanıcıyı aktif / pasif yapma
 - Firma rolü oluşturma
 - Firma rolü atama
+- Firma yöneticisi yetkisi
 - Firma kullanıcı sayısı
 - Firma rol sayısı
 
-Örnek yapı:
+---
+
+# 🔄 Sistem Rolü ve Firma Rolü Ayrımı
+
+SecurityMasterclass içerisinde iki farklı rol sistemi bulunmaktadır.
+
+## Sistem Rolleri
+
+ASP.NET Core Identity tarafından yönetilir.
+
+```text
+Admin
+User
+```
+
+Bu roller platform seviyesindeki yetkileri belirler.
+
+---
+
+## Firma Rolleri
+
+Her firmaya özeldir.
+
+Örneğin:
 
 ```text
 ABC Hukuk Bürosu
 │
-├── Muhasebe
+├── Firma Yöneticisi
 ├── Avukat
-├── Sekreter
-└── Firma Admin
+├── Muhasebe
+└── Sekreter
 ```
 
-Firma rolleri global Identity rollerinden ayrı tutulmaktadır.
+Başka bir firma tamamen farklı roller oluşturabilir.
 
-Bu sayede farklı firmalar kendi organizasyon yapılarına uygun roller oluşturabilir.
+Örneğin:
+
+```text
+XYZ Teknoloji
+│
+├── IT Manager
+├── Developer
+├── Finance
+└── Human Resources
+```
+
+Firma rolleri global Identity rollerinden bağımsız tutulmaktadır.
 
 ---
 
-## ✉️ Kullanıcı Davet Sistemi
+# 🛡️ Tenant Isolation
 
-Firma yöneticisi tarafından yeni kullanıcı oluşturulduğunda kullanıcıya e-posta üzerinden davet gönderilebilir.
+Firma bazlı işlemlerde kullanıcıların başka firmaların verilerine erişmesini engellemek için tenant kontrolleri uygulanmaktadır.
+
+Özellikle:
+
+- Firma yönetimi
+- Firma kullanıcı yönetimi
+- Firma rol yönetimi
+- Kullanıcı detay işlemleri
+- Mesaj gönderme
+- Gelen kutusu
+- Giden kutusu
+- Mesaj detayları
+- Mesaj cevaplama
+- Mesaj silme
+- Yıldızlı mesajlar
+
+tenant bilgisine göre filtrelenmektedir.
+
+Firma yöneticileri yalnızca bağlı oldukları firmanın kullanıcılarını ve rollerini yönetebilir.
+
+Platform Admin yetkisi ise sistem genelinde çalışabilir.
+
+---
+
+# 👥 Firma Kullanıcı Yönetimi
+
+Firma yöneticileri kendi firmalarındaki kullanıcıları yönetebilir.
+
+### Özellikler
+
+- Kullanıcı listeleme
+- Kullanıcı detay ekranı
+- Firma rolü değiştirme
+- Kullanıcıyı aktif yapma
+- Kullanıcıyı pasif yapma
+- Son aktif firma yöneticisini koruma
+- Başka tenant kullanıcısına erişimi engelleme
+
+Pasif hale getirilen kullanıcıların geçmiş verileri silinmez.
+
+---
+
+# ✉️ Kullanıcı Davet Sistemi
+
+Firma yöneticisi veya Platform Admin yeni kullanıcı oluşturduğunda kullanıcıya e-posta üzerinden davet gönderilebilir.
 
 Akış:
 
 ```text
-Admin
-   ↓
+Admin / Company Manager
+        ↓
 Firma seçimi
-   ↓
+        ↓
 Yeni kullanıcı oluşturma
-   ↓
+        ↓
 Firma rolü atama
-   ↓
+        ↓
 Davet e-postası
-   ↓
-Kullanıcı kendi şifresini oluşturur
-   ↓
+        ↓
+Kullanıcı güvenli bağlantıyı açar
+        ↓
+Kendi şifresini belirler
+        ↓
 Hesap aktif edilir
-   ↓
+        ↓
 Kullanıcı giriş yapabilir
 ```
 
-Kullanıcı parolası yönetici tarafından belirlenmez.
-
-Kullanıcı kendi e-posta adresine gönderilen güvenli bağlantı üzerinden şifresini oluşturur.
+Kullanıcının parolası yönetici tarafından belirlenmez.
 
 ---
 
-## 💬 Internal Messaging
+# 💬 Internal Messaging
 
-Platform içerisinde kullanıcıların birbirleriyle mesajlaşabilmesini sağlayan dahili mesajlaşma sistemi bulunmaktadır.
+Platform içerisinde aynı firmaya bağlı kullanıcıların birbirleriyle mesajlaşmasını sağlayan dahili mesajlaşma sistemi bulunmaktadır.
 
-Özellikler:
+### Özellikler
 
 - Yeni mesaj gönderme
 - Gelen kutusu
 - Giden kutusu
-- Mesaj detayları
+- Mesaj detay ekranı
 - Mesaj yanıtlama
 - Okundu / okunmadı takibi
 - Yıldızlı mesajlar
-- Gönderen ve alıcı için bağımsız silme
-- Soft delete
-- Gelen kutusu filtreleme
-- Okunmamış mesaj sayısı
+- Mesaj arama
+- Mesaj filtreleme
+- Gönderen için bağımsız silme
+- Alıcı için bağımsız silme
+- Soft Delete
+- Okunmamış mesaj sayacı
+- Tenant-aware receiver validation
+
+Mesaj kayıtlarında `CompanyId` tutulmaktadır.
+
+Bu sayede farklı firmaların mesajları birbirinden izole edilmektedir.
 
 ---
 
-## ⚡ Real-Time Notifications
+# ⚡ Real-Time Notifications
 
-SignalR kullanılarak gerçek zamanlı bildirim sistemi geliştirilmiştir.
+SignalR kullanılarak gerçek zamanlı mesaj bildirim sistemi geliştirilmiştir.
 
 Yeni mesaj geldiğinde:
 
-- Bildirim gösterilir
+- Gerçek zamanlı bildirim alınır
 - Okunmamış mesaj sayısı güncellenir
-- Toast notification görüntülenir
-- Bildirim üzerinden mesaj detayına erişilebilir
+- Toast notification gösterilir
+- Bildirim üzerinden mesaj detayına gidilebilir
+
+SignalR Hub:
+
+```text
+/messageHub
+```
 
 ---
 
-## 🛡️ Security Events
+# 🛡️ Security Events
 
-Sistem içerisinde oluşan önemli güvenlik olayları kayıt altına alınmaktadır.
+Sistem içerisinde önemli güvenlik olayları kayıt altına alınmaktadır.
 
-Örnek olaylar:
+### Örnek Security Events
 
-- Başarısız giriş denemeleri
-- Tekrarlanan başarısız girişler
-- Hesap kilitlenmesi
-- Yetkisiz sayfa erişimi
-- Access Denied olayları
-- Admin tarafından hesap kilidi kaldırılması
+- Failed Login
+- Repeated Failed Login
+- Account Lockout
+- Unauthorized Access
+- Access Denied
+- Admin tarafından kullanıcı kilidinin kaldırılması
 
 Security Event kayıtlarında:
 
-- Kullanıcı
-- Event Type
-- Severity
-- IP Address
-- Request Path
-- Açıklama
-- Tarih
-- Resolve durumu
+```text
+User
+Event Type
+Severity
+IP Address
+Request Path
+Description
+Created Date
+Resolve Status
+```
 
-tutulmaktadır.
+bilgileri tutulmaktadır.
+
+Admin güvenlik olaylarını görüntüleyebilir ve çözüldü olarak işaretleyebilir.
 
 ---
 
-## 📋 Audit Logging
+# 📋 Audit Logging
 
-Sistem üzerinde yapılan kritik işlemler Audit Log üzerinden takip edilmektedir.
+Kritik kullanıcı ve yönetim işlemleri Audit Log sistemi üzerinden kayıt altına alınmaktadır.
 
-Örnek kayıtlar:
+### Örnek Audit Kayıtları
 
 - Login
 - Failed Login
-- Kullanıcı rolü değiştirme
-- Kullanıcı kilidi kaldırma
-- Firma değiştirme
-- Firma rolü atama
-- Mesaj işlemleri
+- Role Change
+- User Unlock
+- Company Change
+- Company Role Assignment
+- Messaging Operations
+- Authorization Operations
 
 Audit Log kayıtlarında:
 
@@ -207,25 +412,219 @@ Description
 
 bilgileri tutulmaktadır.
 
+Admin panelinde Audit Log kayıtları aranabilir ve filtrelenebilir.
+
 ---
 
-## 📊 Admin Dashboard
+# 📊 Admin Dashboard
 
-Admin panelinde sistemin genel durumunu gösteren dashboard bulunmaktadır.
+Platform Admin için merkezi bir Dashboard bulunmaktadır.
 
 Dashboard içerisinde:
 
 - Kullanıcı istatistikleri
 - Güvenlik olayları
 - Audit aktiviteleri
-- Grafikler
-- Sistem sağlık skoru
 - Son aktiviteler
+- Login grafikleri
+- Security Event grafikleri
+- Sistem sağlık skoru
 - Güvenlik özetleri
+- Kullanıcı yönetimi
+- Firma yönetimi
 
 görüntülenmektedir.
 
-Arayüz dark/light dashboard tasarımına uygun şekilde geliştirilmektedir.
+Dashboard:
+
+- Dark Mode
+- Light Mode
+
+desteklemektedir.
+
+Grafikler **Chart.js** kullanılarak oluşturulmaktadır.
+
+---
+
+# 🔒 Security Hardening
+
+Projede yalnızca Identity kullanmakla kalmayıp ek web güvenlik katmanları da uygulanmaktadır.
+
+## Content Security Policy
+
+Strict Content Security Policy kullanılmaktadır.
+
+Inline JavaScript ve CSS kullanımı kaldırılmıştır.
+
+Temel CSP yaklaşımı:
+
+```text
+default-src 'self'
+script-src 'self'
+style-src 'self'
+img-src 'self' data:
+font-src 'self'
+object-src 'none'
+base-uri 'self'
+frame-ancestors 'none'
+form-action 'self'
+```
+
+Chart.js CDN kullanımı için gerekli kaynak ayrıca izinli tutulmaktadır.
+
+---
+
+## Security Headers
+
+Aşağıdaki güvenlik header'ları kullanılmaktadır:
+
+```text
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy
+Content-Security-Policy
+```
+
+---
+
+## Anti-Forgery Protection
+
+State-changing POST işlemlerinde Anti-Forgery Token kullanılmaktadır.
+
+Örnek:
+
+```text
+Role Update
+User Activation
+Message Delete
+Message Star
+Security Event Resolve
+User Unlock
+Company Management
+```
+
+---
+
+## Authentication Cookie Security
+
+Authentication cookie için:
+
+- HttpOnly
+- SameSite
+- Secure Policy
+- Sliding Expiration
+
+ayarları uygulanmaktadır.
+
+Production ortamında authentication cookie yalnızca HTTPS üzerinden gönderilir.
+
+---
+
+# 🚦 Rate Limiting
+
+ASP.NET Core Rate Limiting Middleware kullanılmaktadır.
+
+İki temel rate limit katmanı vardır.
+
+## Global Rate Limit
+
+Normal uygulama trafiği için IP bazlı global limit uygulanmaktadır.
+
+Development ortamında geliştirme araçlarının ve Browser Link'in oluşturduğu ek trafik nedeniyle daha yüksek limit kullanılmaktadır.
+
+---
+
+## Authentication Rate Limit
+
+Aşağıdaki hassas endpoint'ler için daha düşük rate limit uygulanmaktadır:
+
+```text
+Login
+Forgot Password
+Reset Password
+```
+
+Amaç brute-force ve otomatik deneme saldırılarını azaltmaktır.
+
+Limit aşıldığında:
+
+```text
+HTTP 429 Too Many Requests
+```
+
+döndürülür.
+
+---
+
+# 🧯 Production Error Handling
+
+Production ortamında kullanıcıya:
+
+- Exception mesajı
+- Stack Trace
+- İç sistem detayları
+
+gösterilmez.
+
+Beklenmeyen hata durumunda kullanıcı güvenli hata ekranına yönlendirilir.
+
+Kullanıcı yalnızca:
+
+```text
+Hata Referans No
+```
+
+görebilir.
+
+Bu referans daha sonra log kayıtlarıyla eşleştirilebilir.
+
+---
+
+# 🔐 HTTPS / HSTS
+
+Production ortamında:
+
+```text
+HTTP → HTTPS
+```
+
+yönlendirmesi uygulanmaktadır.
+
+Ayrıca:
+
+```text
+HSTS
+```
+
+aktif edilmektedir.
+
+Development ortamında LAN testlerini engellememek için HTTPS davranışı farklı yapılandırılmaktadır.
+
+---
+
+# 🧪 Güvenlik Testleri
+
+Geliştirme sırasında çeşitli manuel güvenlik testleri gerçekleştirilmiştir.
+
+### Test edilen senaryolar
+
+- Role Based Authorization
+- Claims Authorization
+- Policy Authorization
+- Access Denied
+- Account Lockout
+- Rate Limiting
+- Production Error Handling
+- Tenant IDOR kontrolleri
+- Message Tenant Isolation
+- XSS Output Encoding
+- Anti-Forgery
+- Strict CSP
+- Admin ekranları
+- Company Management ekranları
+
+Automated ve Integration Test altyapısı roadmap içerisinde devam etmektedir.
 
 ---
 
@@ -245,11 +644,13 @@ SecurityMasterclass
 └── SecurityMasterclass.WebUI
 ```
 
-### EntityLayer
+---
+
+## EntityLayer
 
 Domain entity'lerini içerir.
 
-Örnek:
+Örnek entity'ler:
 
 ```text
 AppUser
@@ -261,32 +662,55 @@ AuditLog
 SecurityEvent
 ```
 
-### DataAccessLayer
+---
+
+## DataAccessLayer
+
+Veri erişim katmanıdır.
+
+Kullanılan yapılar:
 
 - Entity Framework Core
 - DbContext
-- SQL Server bağlantısı
-- Migration yönetimi
+- SQL Server
+- Code First
+- EF Core Migrations
 
-### BusinessLayer
+---
 
-İş kurallarının ve servislerin konumlandırılması için ayrılmış business katmanıdır.
+## BusinessLayer
 
-### WebUI
+İş kurallarının ve servislerin konumlandırılması amacıyla oluşturulan business katmanıdır.
+
+Proje geliştikçe controller içerisindeki domain kurallarının bu katmana taşınması planlanmaktadır.
+
+---
+
+## WebUI
+
+Presentation ve web application katmanıdır.
+
+İçerisinde:
 
 - ASP.NET Core MVC
 - Controllers
-- Views
+- Razor Views
 - ViewModels
 - Identity
+- Authorization
 - SignalR
-- E-mail services
+- E-mail Services
+- JavaScript
+- CSS
+- Security Middleware
+
+bulunmaktadır.
 
 ---
 
 # 🧰 Kullanılan Teknolojiler
 
-### Backend
+## Backend
 
 - C#
 - .NET 9
@@ -295,17 +719,23 @@ SecurityEvent
 - Entity Framework Core 9
 - LINQ
 
-### Database
+---
+
+## Database
 
 - Microsoft SQL Server 2022
 - Entity Framework Core Code First
 - EF Core Migrations
 
-### Real-Time
+---
 
-- SignalR
+## Real-Time
 
-### Frontend
+- ASP.NET Core SignalR
+
+---
+
+## Frontend
 
 - Razor Views
 - HTML
@@ -314,18 +744,30 @@ SecurityEvent
 - Bootstrap
 - Chart.js
 
-### Security
+---
+
+## Security
 
 - ASP.NET Core Identity
 - Role Based Authorization
 - Claims
 - Policy Based Authorization
+- Custom Authorization Handler
 - Anti-Forgery Token
 - Account Lockout
+- Rate Limiting
+- Content Security Policy
+- Security Headers
 - Audit Logging
 - Security Event Tracking
+- Tenant Isolation
+- Secure Cookie Configuration
+- HSTS
+- HTTPS Redirection
 
-### E-Mail
+---
+
+## E-Mail
 
 - SMTP
 - Gmail App Password
@@ -333,10 +775,13 @@ SecurityEvent
 - Password Reset
 - User Invitation
 
-### Version Control
+---
+
+## Version Control
 
 - Git
 - GitHub
+- GitHub Desktop
 
 ---
 
@@ -360,63 +805,45 @@ AuditLogs
 SecurityEvents
 ```
 
-Kullanıcılar bir firmaya bağlı olabilir:
-
-```text
-AppUser
-   ↓
-CompanyId
-   ↓
-Company
-```
-
-ve firma içerisinde özel bir role sahip olabilir:
-
-```text
-AppUser
-   ↓
-CompanyRoleId
-   ↓
-CompanyRole
-```
-
 ---
 
-# 🔄 Firma Rolü ve Sistem Rolü Ayrımı
+# 🧱 Tenant Veri Modeli
 
-Sistemde iki farklı rol sistemi kullanılmaktadır.
-
-### Sistem Rolleri
-
-ASP.NET Identity tarafından yönetilir.
+Temel tenant ilişkisi:
 
 ```text
-Admin
-User
+Company
+│
+├── Users
+│
+└── CompanyRoles
 ```
 
-### Firma Rolleri
-
-Firmaya özgüdür.
-
-Örneğin:
+Kullanıcı ilişkisi:
 
 ```text
-ABC Hukuk
-├── Muhasebe
-├── Avukat
-└── Sekreter
+AppUser
+│
+├── CompanyId
+│
+└── CompanyRoleId
 ```
 
-Başka bir şirket aynı veya tamamen farklı rollere sahip olabilir.
+Mesaj ilişkisi:
 
-Bu yapı tenant bazlı organizasyon yönetiminin temelini oluşturmaktadır.
+```text
+Message
+│
+└── CompanyId
+```
+
+Bu yapı şirket verilerinin birbirinden ayrılması için temel tenant sınırını oluşturur.
 
 ---
 
 # ⚙️ Kurulum
 
-Projeyi klonlayın:
+Repository'yi klonlayın:
 
 ```bash
 git clone https://github.com/huseyingulistan/SecurityMasterclass.git
@@ -428,13 +855,27 @@ Proje dizinine geçin:
 cd SecurityMasterclass
 ```
 
-`appsettings.json` içerisinde SQL Server bağlantınızı tanımlayın:
+---
+
+# 🗄️ SQL Server Ayarı
+
+`appsettings.json` içerisinde SQL Server connection string tanımlayın.
+
+Örnek:
 
 ```json
-"ConnectionStrings": {
-  "DefaultConnection": "Server=YOUR_SERVER;Database=SecurityMasterclassDb;Trusted_Connection=True;TrustServerCertificate=True;"
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=SecurityMasterclassDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
 }
 ```
+
+Gerçek production bağlantı bilgileri repository içerisinde tutulmamalıdır.
+
+---
+
+# 📦 Migration
 
 Migration'ları veritabanına uygulayın:
 
@@ -442,7 +883,11 @@ Migration'ları veritabanına uygulayın:
 EntityFrameworkCore\Update-Database -Project SecurityMasterclass.DataAccessLayer -StartupProject SecurityMasterclass.WebUI
 ```
 
-Ardından projeyi çalıştırın.
+Yeni migration oluşturmak için:
+
+```powershell
+EntityFrameworkCore\Add-Migration MigrationName -Project SecurityMasterclass.DataAccessLayer -StartupProject SecurityMasterclass.WebUI
+```
 
 ---
 
@@ -450,9 +895,9 @@ Ardından projeyi çalıştırın.
 
 SMTP bilgileri kaynak kod içerisinde tutulmamalıdır.
 
-Development ortamında **User Secrets** kullanılması önerilmektedir.
+Development ortamında **User Secrets** kullanılmalıdır.
 
-Örnek yapı:
+Örnek configuration yapısı:
 
 ```json
 {
@@ -465,101 +910,215 @@ Development ortamında **User Secrets** kullanılması önerilmektedir.
 }
 ```
 
-> ⚠️ Gerçek e-posta şifresi veya App Password hiçbir zaman GitHub repository içerisinde paylaşılmamalıdır.
+> ⚠️ Gerçek e-posta adresi şifresi veya Gmail App Password hiçbir zaman GitHub repository içerisinde paylaşılmamalıdır.
+
+---
+
+# ▶️ Uygulamayı Çalıştırma
+
+Migration tamamlandıktan sonra:
+
+```bash
+dotnet run --project SecurityMasterclass.WebUI
+```
+
+veya Visual Studio üzerinden:
+
+```text
+SecurityMasterclass.WebUI
+```
+
+startup project olarak seçilerek uygulama çalıştırılabilir.
+
+---
+
+# 🌐 Development ve Production Ayrımı
+
+Uygulama Development ve Production ortamlarında farklı güvenlik davranışları kullanmaktadır.
+
+## Development
+
+- LAN üzerinden HTTP testleri yapılabilir
+- Development araçlarına uygun CSP bağlantı izinleri bulunabilir
+- Test amaçlı geliştirme seed işlemleri çalışabilir
+
+## Production
+
+- HTTPS zorunludur
+- HSTS aktiftir
+- Secure Cookie kullanılır
+- Güvenli hata ekranı kullanılır
+- Development test admin seeding çalışmaz
+- Daha sıkı güvenlik politikaları uygulanır
 
 ---
 
 # 🛣️ Roadmap
 
-Projenin aktif geliştirme süreci devam etmektedir.
-
-Planlanan geliştirmeler:
+## ✅ Tamamlananlar
 
 - [x] ASP.NET Core Identity
 - [x] Authentication
+- [x] Secure Logout
 - [x] Email Confirmation
 - [x] Password Reset
-- [x] Role Management
-- [x] Claims & Policy Authorization
-- [x] Internal Messaging
-- [x] SignalR Notifications
-- [x] Audit Logging
-- [x] Security Events
+- [x] Password Policy
+- [x] Account Lockout
+- [x] Global Role Management
+- [x] Claims Authorization
+- [x] Policy Authorization
+- [x] Company Manager Authorization
 - [x] Company Management
 - [x] Company Roles
 - [x] Company User Management
+- [x] Company User Activation / Deactivation
 - [x] E-mail User Invitation
-- [ ] Company Admin authorization
+- [x] Tenant-aware Company Management
+- [x] Tenant-aware Messaging
+- [x] Internal Messaging
+- [x] Reply
+- [x] Soft Delete
+- [x] Starred Messages
+- [x] Message Search / Filtering
+- [x] Unread Message Counter
+- [x] SignalR Notifications
+- [x] Audit Logging
+- [x] Security Events
+- [x] Admin Dashboard
+- [x] Global Exception Handling
+- [x] Rate Limiting
+- [x] Anti-Forgery Protection
+- [x] Security Headers
+- [x] Strict Content Security Policy
+- [x] Production HTTPS Redirection
+- [x] HSTS
+- [x] XSS Output Encoding Review
+- [x] Basic IDOR / Tenant Isolation Tests
+
+---
+
+## 🚧 Geliştirme Aşamasında / Planlananlar
+
+- [ ] Messaging regression test completion
 - [ ] Permission-based authorization
-- [ ] Strict tenant isolation
-- [ ] Tenant-aware messaging
-- [ ] Company user activation / deactivation
+- [ ] Full end-to-end tenant isolation audit
 - [ ] Invitation resend mechanism
-- [ ] Advanced role management
-- [ ] Global exception handling
-- [ ] Rate limiting
-- [ ] Health checks
-- [ ] Automated tests
-- [ ] Integration tests
-- [ ] Tenant isolation tests
+- [ ] Advanced company role management
+- [ ] Automated Unit Tests
+- [ ] Integration Tests
+- [ ] Tenant Isolation Automated Tests
+- [ ] Health Checks
+- [ ] Centralized structured logging
+- [ ] Background e-mail queue
 - [ ] Docker
-- [ ] CI/CD
-- [ ] Staging environment
-- [ ] Production deployment
-- [ ] HTTPS / domain configuration
+- [ ] CI/CD Pipeline
+- [ ] Staging Environment
+- [ ] Production Deployment
+- [ ] Domain Configuration
+- [ ] Reverse Proxy / Forwarded Headers Configuration
 - [ ] Monitoring
-- [ ] Automated backups
+- [ ] Automated Backups
 - [ ] AI-assisted security analysis
 
 ---
 
-# 🧠 Gelecek Hedefler
+# 🧠 Gelecek AI Özellikleri
 
-Projenin ileri aşamalarında AI destekli özellikler planlanmaktadır.
+İleri aşamalarda platforma AI destekli özelliklerin eklenmesi planlanmaktadır.
 
-Örnek:
+Örnekler:
 
 - Mesaj özetleme
 - Profesyonel cevap önerileri
 - Mesaj öncelik analizi
 - İçerik risk analizi
-- Güvenlik olaylarının AI ile değerlendirilmesi
-- Şüpheli kullanıcı davranışlarının analiz edilmesi
-- Admin için güvenlik özetleri
+- Security Event analizi
+- Şüpheli kullanıcı davranışı analizi
+- Admin güvenlik özetleri
+- Audit Log anomali analizi
 
 ---
 
 # 🔒 Multi-Tenant SaaS Hedefi
 
-Projenin nihai mimarisi:
+Nihai mimari:
 
 ```text
 SecurityMasterclass
 │
 ├── Company A
-│   ├── Company Admin
+│   ├── Company Manager
 │   └── Users
 │
 ├── Company B
-│   ├── Company Admin
+│   ├── Company Manager
 │   └── Users
 │
 └── Platform Admin
 ```
 
-Platform Admin tüm sistemi yönetebilirken şirket yöneticileri yalnızca kendi şirketlerini yönetebilecektir.
+### Platform Admin
 
-> Multi-tenant izolasyonu halen geliştirme aşamasındadır ve production kullanımı öncesinde bütün veri erişim noktalarında tenant kontrolü uygulanacaktır.
+Tüm sistemi yönetebilir.
+
+### Company Manager
+
+Yalnızca kendi firmasına ait:
+
+- Kullanıcıları
+- Firma rollerini
+- Firma operasyonlarını
+
+yönetebilir.
+
+### Company User
+
+Yalnızca kendi tenant sınırları içerisinde izin verilen işlemleri gerçekleştirebilir.
+
+Core company management ve messaging işlemlerinde tenant kontrolleri uygulanmıştır.
+
+Production öncesinde bütün veri erişim noktaları için ek tenant isolation testleri yapılacaktır.
 
 ---
 
-# 📌 Proje Durumu
+# 🔐 Güvenlik Yaklaşımı
 
-🚧 **Active Development**
+SecurityMasterclass geliştirilirken temel yaklaşım:
 
-Proje şu anda çalışan demo / MVP seviyesindedir.
+> **Client tarafından gönderilen hiçbir tenant, rol veya kullanıcı bilgisine tek başına güvenilmemesi**
 
-Ana fonksiyonlar kullanılabilir durumdadır ancak production ortamına geçmeden önce tenant izolasyonu, automated tests, security hardening, monitoring ve deployment çalışmaları tamamlanacaktır.
+şeklindedir.
+
+Yetkilendirme ve tenant doğrulamaları server-side gerçekleştirilir.
+
+Özellikle;
+
+```text
+CompanyId
+CompanyRoleId
+UserId
+MessageId
+```
+
+gibi istemciden gelen identifier değerleri backend tarafında yeniden doğrulanır.
+
+---
+
+# ⚠️ Production Notu
+
+Proje şu anda çalışan **Demo / MVP** seviyesindedir.
+
+Ana fonksiyonlar kullanılabilir durumdadır ancak aşağıdaki çalışmalar tamamlanmadan gerçek production kullanımı önerilmemektedir:
+
+- Automated Tests
+- Full Tenant Isolation Test Suite
+- Production Secrets Management
+- Reverse Proxy Configuration
+- Centralized Monitoring
+- Database Backup Strategy
+- CI/CD
+- Staging
+- Production Deployment
 
 ---
 
@@ -570,14 +1129,24 @@ Ana fonksiyonlar kullanılabilir durumdadır ancak production ortamına geçmede
 Software Engineer  
 Full Stack .NET Developer
 
-Technologies:
+### Technologies
 
-`C#` `ASP.NET Core` `.NET 9` `Entity Framework Core` `SQL Server` `Identity` `SignalR` `JavaScript`
+`C#`  
+`.NET 9`  
+`ASP.NET Core`  
+`Entity Framework Core`  
+`SQL Server`  
+`Identity`  
+`SignalR`  
+`JavaScript`  
+`Bootstrap`
 
 ---
 
-## ⭐ Project Vision
+# ⭐ Project Vision
 
-SecurityMasterclass'ın hedefi yalnızca bir Identity veya mesajlaşma uygulaması olmak değil;
+SecurityMasterclass'ın hedefi yalnızca bir Identity veya mesajlaşma uygulaması oluşturmak değildir.
 
-**güvenlik, iletişim, organizasyon yönetimi ve yapay zeka özelliklerini tek bir SaaS platformunda birleştiren kurumsal bir ürün haline gelmektir.**
+Amaç;
+
+**güvenlik, iletişim, organizasyon yönetimi, tenant izolasyonu ve ileride yapay zeka özelliklerini tek bir SaaS platformunda birleştiren kurumsal bir ürün geliştirmektir.**
