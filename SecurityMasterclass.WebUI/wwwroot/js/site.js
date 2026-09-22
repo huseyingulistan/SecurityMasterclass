@@ -1,74 +1,195 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// =========================================================
+// SIGNALR - MESSAGE NOTIFICATIONS
+// =========================================================
 
-// Write your JavaScript code.
+const connection =
+    new signalR.HubConnectionBuilder()
+        .withUrl("/messageHub")
+        .withAutomaticReconnect()
+        .build();
 
-const connection = new signalR.HubConnectionBuilder()
-    .withUrl("/messageHub")
-    .withAutomaticReconnect()
-    .build();
 
-connection.on("ReceiveMessageNotification", function (senderUserName, subject, messageId) {
+// =========================================================
+// RECEIVE MESSAGE NOTIFICATION
+// =========================================================
 
-    console.log(
-        "Yeni mesaj geldi:",
+connection.on(
+    "ReceiveMessageNotification",
+    function (
         senderUserName,
-        subject
+        subject,
+        messageId
+    ) {
+
+        console.log(
+            "Yeni mesaj geldi:",
+            senderUserName,
+            subject
+        );
+
+
+        // =================================================
+        // UNREAD MESSAGE COUNT
+        // =================================================
+
+        const unreadCountElement =
+            document.getElementById(
+                "unreadMessageCount"
+            );
+
+
+        if (unreadCountElement) {
+
+            const currentCount =
+                Number.parseInt(
+                    unreadCountElement.textContent ?? "0",
+                    10
+                ) || 0;
+
+
+            unreadCountElement.textContent =
+                (currentCount + 1).toString();
+        }
+
+
+        // =================================================
+        // TOAST ELEMENTS
+        // =================================================
+
+        const toastSender =
+            document.getElementById(
+                "toastSender"
+            );
+
+
+        const toastSubject =
+            document.getElementById(
+                "toastSubject"
+            );
+
+
+        const messageToastElement =
+            document.getElementById(
+                "messageToast"
+            );
+
+
+        // =================================================
+        // TOAST CONTENT
+        // =================================================
+
+        if (toastSender) {
+
+            toastSender.textContent =
+                senderUserName ?? "";
+
+        }
+
+
+        if (toastSubject) {
+
+            toastSubject.textContent =
+                subject ?? "";
+
+        }
+
+
+        // =================================================
+        // SHOW TOAST
+        // =================================================
+
+        if (
+            messageToastElement &&
+            typeof bootstrap !== "undefined"
+        ) {
+
+            // Eski click listener varsa temizleyebilmek için
+            // hedef URL'yi dataset üzerinde tutuyoruz.
+            messageToastElement.dataset.messageId =
+                messageId;
+
+
+            const toast =
+                bootstrap.Toast.getOrCreateInstance(
+                    messageToastElement
+                );
+
+
+            toast.show();
+        }
+    }
+);
+
+
+// =========================================================
+// TOAST CLICK
+// =========================================================
+
+const messageToastElement =
+    document.getElementById(
+        "messageToast"
     );
 
-    const unreadCountElement =
-        document.getElementById("unreadMessageCount");
 
-    if (unreadCountElement) {
-        const currentCount =
-            parseInt(unreadCountElement.innerText) || 0;
+if (messageToastElement) {
 
-        unreadCountElement.innerText =
-            currentCount + 1;
-    }
+    messageToastElement.addEventListener(
+        "click",
+        function (event) {
 
-    const toastSender =
-        document.getElementById("toastSender");
+            // Toast kapatma butonuna basıldıysa
+            // mesaj detayına gitme.
+            const closeButton =
+                event.target.closest(
+                    "[data-bs-dismiss='toast']"
+                );
 
-    const toastSubject =
-        document.getElementById("toastSubject");
 
-    const messageToastElement =
-        document.getElementById("messageToast");
+            if (closeButton) {
+                return;
+            }
 
-    if (toastSender) {
-        toastSender.innerText = senderUserName;
-    }
 
-    if (toastSubject) {
-        toastSubject.innerText = subject;
-    }
+            const messageId =
+                messageToastElement.dataset.messageId;
 
-    if (messageToastElement) {
 
-        messageToastElement.style.cursor = "pointer";
+            if (!messageId) {
+                return;
+            }
 
-        messageToastElement.onclick = function () {
-            window.location.href = "/Message/Detail/" + messageId;
-        };
 
-        const toast =
-            new bootstrap.Toast(messageToastElement);
+            window.location.href =
+                "/Message/Detail/" +
+                encodeURIComponent(messageId);
+        }
+    );
+}
 
-        toast.show();
-    }
-});
+
+// =========================================================
+// SIGNALR CONNECTION
+// =========================================================
+
 async function startSignalRConnection() {
+
     try {
+
         await connection.start();
 
-        console.log("SignalR bağlantısı kuruldu.");
+
+        console.log(
+            "SignalR bağlantısı kuruldu."
+        );
+
     }
     catch (error) {
+
         console.error(
             "SignalR bağlantı hatası:",
             error
         );
+
 
         setTimeout(
             startSignalRConnection,
@@ -76,5 +197,10 @@ async function startSignalRConnection() {
         );
     }
 }
+
+
+// =========================================================
+// START
+// =========================================================
 
 startSignalRConnection();

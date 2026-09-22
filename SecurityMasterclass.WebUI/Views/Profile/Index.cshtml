@@ -1,20 +1,93 @@
 ﻿@model SecurityMasterclass.WebUI.Models.ProfileViewModel
 
+@{
+    ViewData["Title"] = "Profilim";
+}
+
 <div class="container mt-5">
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <h3 class="mb-4">Profil Bilgilerim</h3>
 
-            <p><strong>Ad:</strong> @Model.Name</p>
-            <p><strong>Soyad:</strong> @Model.Surname</p>
-            <p><strong>Kullanıcı Adı:</strong> @Model.UserName</p>
-            <p><strong>Email:</strong> @Model.Email</p>
+    <div class="row justify-content-center">
 
-            <a asp-controller="Profile"
-               asp-action="Edit"
-               class="btn btn-primary mt-3">
-                Profili Düzenle
-            </a>
+        <div class="col-lg-7 col-md-9">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h3 class="mb-4">
+                        Profil Bilgilerim
+                    </h3>
+
+                    <div class="mb-3">
+
+                        <strong>
+                            Ad:
+                        </strong>
+
+                        <span>
+                            @Model.Name
+                        </span>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <strong>
+                            Soyad:
+                        </strong>
+
+                        <span>
+                            @Model.Surname
+                        </span>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <strong>
+                            Kullanıcı Adı:
+                        </strong>
+
+                        <span>
+                            @Model.UserName
+                        </span>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <strong>
+                            Email:
+                        </strong>
+
+                        <span>
+                            @Model.Email
+                        </span>
+
+                    </div>
+
+
+                    <div class="mt-4">
+
+                        <a asp-controller="Profile"
+                           asp-action="Edit"
+                           class="btn btn-primary">
+
+                            Profili Düzenle
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
+
     </div>
+
 </div>

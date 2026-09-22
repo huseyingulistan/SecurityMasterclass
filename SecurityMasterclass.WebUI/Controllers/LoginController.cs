@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using SecurityMasterclass.DataAccessLayer.Concrete;
 using SecurityMasterclass.EntityLayer.Concrete;
@@ -27,9 +29,10 @@ namespace SecurityMasterclass.WebUI.Controllers
             _context = context;
         }
 
-        // =========================
+
+        // =========================================================
         // LOGIN - GET
-        // =========================
+        // =========================================================
 
         [HttpGet]
         public IActionResult Index()
@@ -37,103 +40,58 @@ namespace SecurityMasterclass.WebUI.Controllers
             return View();
         }
 
-        // =========================
-        // LOGIN - POST
-        // =========================
 
-        
+        // =========================================================
+        // LOGIN - POST
+        // =========================================================
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Index(LoginViewModel model)
+        [EnableRateLimiting("AuthPolicy")]
+        public async Task<IActionResult> Index(
+            LoginViewModel model)
         {
             if (string.IsNullOrWhiteSpace(model.UserName) ||
                 string.IsNullOrWhiteSpace(model.Password))
             {
                 ModelState.AddModelError(
-                    "",
+                    string.Empty,
                     "Kullanıcı adı ve şifre boş bırakılamaz."
                 );
 
                 return View(model);
             }
 
-            // =========================
+
+            var userName =
+                model.UserName.Trim();
+
+
+            // =====================================================
             // KULLANICI AKTİF Mİ?
-            // =========================
+            // =====================================================
 
             var loginUser =
-                await _userManager.FindByNameAsync(model.UserName);
-
-            if (loginUser != null && !loginUser.IsActive)
-            {
-                var inactiveAuditLog = new AuditLog
-                {
-                    UserId = loginUser.Id,
-
-                    UserName =
-                        loginUser.UserName ?? string.Empty,
-
-                    Action =
-                        "LoginBlockedInactive",
-
-                    ControllerName =
-                        "Login",
-
-                    IpAddress =
-                        HttpContext.Connection
-                            .RemoteIpAddress?
-                            .ToString()
-                        ?? "Unknown",
-
-                    CreatedDate =
-                        DateTime.Now,
-
-                    IsSuccess =
-                        false,
-
-                    Description =
-                        "Pasif kullanıcı hesabı ile giriş denemesi engellendi."
-                };
-
-                _context.AuditLogs.Add(inactiveAuditLog);
-
-                await _context.SaveChangesAsync();
-
-                ModelState.AddModelError(
-                    "",
-                    "Bu kullanıcı hesabı pasif durumdadır. Sistem yöneticinizle iletişime geçin."
+                await _userManager.FindByNameAsync(
+                    userName
                 );
 
-                return View(model);
-            }
 
-
-            var result = await _signInManager.PasswordSignInAsync(
-                model.UserName,
-                model.Password,
-                false,
-                true
-            );
-
-            // =========================
-            // BAŞARILI GİRİŞ
-            // =========================
-
-            if (result.Succeeded)
+            if (loginUser != null &&
+                !loginUser.IsActive)
             {
-                var user =
-                    loginUser ??
-                    await _userManager.FindByNameAsync(model.UserName);
-
-                if (user != null)
-                {
-                    var auditLog = new AuditLog
+                var inactiveAuditLog =
+                    new AuditLog
                     {
-                        UserId = user.Id,
-                        UserName = user.UserName!,
+                        UserId =
+                            loginUser.Id,
+
+                        UserName =
+                            loginUser.UserName
+                            ?? string.Empty,
 
                         Action =
-                            "LoginSuccess",
+                            "LoginBlockedInactive",
 
                         ControllerName =
                             "Login",
@@ -148,16 +106,99 @@ namespace SecurityMasterclass.WebUI.Controllers
                             DateTime.Now,
 
                         IsSuccess =
-                            true,
+                            false,
 
                         Description =
-                            "Kullanıcı sisteme başarıyla giriş yaptı."
+                            "Pasif kullanıcı hesabı ile giriş denemesi engellendi."
                     };
 
-                    _context.AuditLogs.Add(auditLog);
+
+                _context.AuditLogs.Add(
+                    inactiveAuditLog
+                );
+
+                await _context.SaveChangesAsync();
+
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Bu kullanıcı hesabı pasif durumdadır. Sistem yöneticinizle iletişime geçin."
+                );
+
+
+                return View(model);
+            }
+
+
+            // =====================================================
+            // PASSWORD SIGN IN
+            // =====================================================
+
+            var result =
+                await _signInManager.PasswordSignInAsync(
+                    userName,
+                    model.Password,
+                    isPersistent: false,
+                    lockoutOnFailure: true
+                );
+
+
+            // =====================================================
+            // BAŞARILI GİRİŞ
+            // =====================================================
+
+            if (result.Succeeded)
+            {
+                var user =
+                    loginUser
+                    ?? await _userManager
+                        .FindByNameAsync(
+                            userName
+                        );
+
+
+                if (user != null)
+                {
+                    var auditLog =
+                        new AuditLog
+                        {
+                            UserId =
+                                user.Id,
+
+                            UserName =
+                                user.UserName
+                                ?? string.Empty,
+
+                            Action =
+                                "LoginSuccess",
+
+                            ControllerName =
+                                "Login",
+
+                            IpAddress =
+                                HttpContext.Connection
+                                    .RemoteIpAddress?
+                                    .ToString()
+                                ?? "Unknown",
+
+                            CreatedDate =
+                                DateTime.Now,
+
+                            IsSuccess =
+                                true,
+
+                            Description =
+                                "Kullanıcı sisteme başarıyla giriş yaptı."
+                        };
+
+
+                    _context.AuditLogs.Add(
+                        auditLog
+                    );
 
                     await _context.SaveChangesAsync();
                 }
+
 
                 return RedirectToAction(
                     "Index",
@@ -166,28 +207,33 @@ namespace SecurityMasterclass.WebUI.Controllers
             }
 
 
-            // =========================
+            // =====================================================
             // EMAIL DOĞRULANMAMIŞ
-            // =========================
+            // =====================================================
 
             if (result.IsNotAllowed)
             {
                 ModelState.AddModelError(
-                    "",
+                    string.Empty,
                     "Giriş yapabilmek için email adresinizi doğrulamanız gerekiyor."
                 );
+
 
                 return View(model);
             }
 
 
-            // =========================
+            // =====================================================
             // BAŞARISIZ GİRİŞ
-            // =========================
+            // =====================================================
 
             var failedUser =
-                loginUser ??
-                await _userManager.FindByNameAsync(model.UserName);
+                loginUser
+                ?? await _userManager
+                    .FindByNameAsync(
+                        userName
+                    );
+
 
             var ipAddress =
                 HttpContext.Connection
@@ -196,207 +242,254 @@ namespace SecurityMasterclass.WebUI.Controllers
                 ?? "Unknown";
 
 
-            var failedAuditLog = new AuditLog
-            {
-                UserId =
-                    failedUser?.Id ?? string.Empty,
+            var failedAuditLog =
+                new AuditLog
+                {
+                    UserId =
+                        failedUser?.Id
+                        ?? string.Empty,
 
-                UserName =
-                    model.UserName,
+                    UserName =
+                        userName,
 
-                Action =
-                    "LoginFailed",
+                    Action =
+                        "LoginFailed",
 
-                ControllerName =
-                    "Login",
+                    ControllerName =
+                        "Login",
 
-                IpAddress =
-                    ipAddress,
+                    IpAddress =
+                        ipAddress,
 
-                CreatedDate =
-                    DateTime.Now,
+                    CreatedDate =
+                        DateTime.Now,
 
-                IsSuccess =
-                    false,
+                    IsSuccess =
+                        false,
 
-                Description =
-                    "Başarısız giriş denemesi."
-            };
+                    Description =
+                        "Başarısız giriş denemesi."
+                };
 
-            _context.AuditLogs.Add(failedAuditLog);
+
+            _context.AuditLogs.Add(
+                failedAuditLog
+            );
 
             await _context.SaveChangesAsync();
 
 
-            // =========================
-            // SON 10 DAKİKADAKİ
-            // BAŞARISIZ GİRİŞLER
-            // =========================
+            // =====================================================
+            // SON 10 DAKİKADAKİ BAŞARISIZ GİRİŞLER
+            // =====================================================
 
             var tenMinutesAgo =
                 DateTime.Now.AddMinutes(-10);
 
+
             var failedAttemptCount =
-                await _context.AuditLogs.CountAsync(x =>
-                    x.Action == "LoginFailed" &&
-                    x.UserName == model.UserName &&
-                    x.IpAddress == ipAddress &&
-                    x.CreatedDate >= tenMinutesAgo);
+                await _context.AuditLogs
+                    .CountAsync(x =>
+
+                        x.Action ==
+                        "LoginFailed"
+
+                        && x.UserName ==
+                           userName
+
+                        && x.IpAddress ==
+                           ipAddress
+
+                        && x.CreatedDate >=
+                           tenMinutesAgo
+                    );
 
 
-            // =========================
-            // 5+ BAŞARISIZ GİRİŞ
-            // SECURITY EVENT
-            // =========================
+            // =====================================================
+            // 5+ BAŞARISIZ GİRİŞ SECURITY EVENT
+            // =====================================================
 
             if (failedAttemptCount >= 5)
             {
                 var recentSecurityEventExists =
-                    await _context.SecurityEvents.AnyAsync(x =>
-                        x.EventType == "RepeatedFailedLogin" &&
-                        x.UserName == model.UserName &&
-                        x.IpAddress == ipAddress &&
-                        x.CreatedDate >= tenMinutesAgo &&
-                        !x.IsResolved);
+                    await _context.SecurityEvents
+                        .AnyAsync(x =>
+
+                            x.EventType ==
+                            "RepeatedFailedLogin"
+
+                            && x.UserName ==
+                               userName
+
+                            && x.IpAddress ==
+                               ipAddress
+
+                            && x.CreatedDate >=
+                               tenMinutesAgo
+
+                            && !x.IsResolved
+                        );
+
 
                 if (!recentSecurityEventExists)
                 {
-                    var securityEvent = new SecurityEvent
-                    {
-                        UserId =
-                            failedUser?.Id,
+                    var securityEvent =
+                        new SecurityEvent
+                        {
+                            UserId =
+                                failedUser?.Id,
 
-                        UserName =
-                            model.UserName,
+                            UserName =
+                                userName,
 
-                        EventType =
-                            "RepeatedFailedLogin",
+                            EventType =
+                                "RepeatedFailedLogin",
 
-                        Severity =
-                            "High",
+                            Severity =
+                                "High",
 
-                        IpAddress =
-                            ipAddress,
+                            IpAddress =
+                                ipAddress,
 
-                        RequestPath =
-                            "/Login/Index",
+                            RequestPath =
+                                "/Login/Index",
 
-                        Description =
-                            $"Son 10 dakika içerisinde {failedAttemptCount} başarısız giriş denemesi tespit edildi.",
+                            Description =
+                                $"Son 10 dakika içerisinde " +
+                                $"{failedAttemptCount} başarısız giriş denemesi tespit edildi.",
 
-                        CreatedDate =
-                            DateTime.Now,
+                            CreatedDate =
+                                DateTime.Now,
 
-                        IsResolved =
-                            false,
+                            IsResolved =
+                                false,
 
-                        ResolvedDate =
-                            null
-                    };
+                            ResolvedDate =
+                                null
+                        };
 
-                    _context.SecurityEvents.Add(securityEvent);
+
+                    _context.SecurityEvents.Add(
+                        securityEvent
+                    );
 
                     await _context.SaveChangesAsync();
 
 
-                    // =========================
+                    // =================================================
                     // ADMINLERE EMAIL
-                    // =========================
+                    // =================================================
 
                     var adminUsers =
                         await _userManager
-                            .GetUsersInRoleAsync("Admin");
+                            .GetUsersInRoleAsync(
+                                "Admin"
+                            );
 
-                    foreach (var admin in adminUsers)
+
+                    foreach (var admin
+                             in adminUsers)
                     {
-                        if (string.IsNullOrWhiteSpace(admin.Email))
+                        if (string.IsNullOrWhiteSpace(
+                            admin.Email))
                         {
                             continue;
                         }
+
 
                         await _emailService.SendEmailAsync(
                             admin.Email,
                             "⚠ Security Alert - Tekrarlanan Başarısız Giriş",
                             $@"
-                        <h2>⚠ Güvenlik Uyarısı</h2>
+                            <h2>⚠ Güvenlik Uyarısı</h2>
 
-                        <p>
-                            <strong>Kullanıcı:</strong>
-                            {model.UserName}
-                        </p>
+                            <p>
+                                <strong>Kullanıcı:</strong>
+                                {userName}
+                            </p>
 
-                        <p>
-                            <strong>Olay:</strong>
-                            Tekrarlanan başarısız giriş denemesi
-                        </p>
+                            <p>
+                                <strong>Olay:</strong>
+                                Tekrarlanan başarısız giriş denemesi
+                            </p>
 
-                        <p>
-                            <strong>Deneme Sayısı:</strong>
-                            {failedAttemptCount}
-                        </p>
+                            <p>
+                                <strong>Deneme Sayısı:</strong>
+                                {failedAttemptCount}
+                            </p>
 
-                        <p>
-                            <strong>IP:</strong>
-                            {ipAddress}
-                        </p>
+                            <p>
+                                <strong>IP:</strong>
+                                {ipAddress}
+                            </p>
 
-                        <p>
-                            <strong>Seviye:</strong>
-                            High
-                        </p>
+                            <p>
+                                <strong>Seviye:</strong>
+                                High
+                            </p>
 
-                        <p>
-                            <strong>Zaman Aralığı:</strong>
-                            Son 10 dakika
-                        </p>
+                            <p>
+                                <strong>Zaman Aralığı:</strong>
+                                Son 10 dakika
+                            </p>
 
-                        <p>
-                            <strong>Tarih:</strong>
-                            {securityEvent.CreatedDate}
-                        </p>"
+                            <p>
+                                <strong>Tarih:</strong>
+                                {securityEvent.CreatedDate}
+                            </p>"
                         );
                     }
                 }
             }
 
 
-            // =========================
+            // =====================================================
             // HESAP KİLİTLENDİ
-            // =========================
+            // =====================================================
 
             if (result.IsLockedOut)
             {
                 ModelState.AddModelError(
-                    "",
+                    string.Empty,
                     "Çok fazla başarısız giriş denemesi yapıldı. Hesabınız 15 dakika boyunca kilitlendi."
                 );
+
 
                 return View(model);
             }
 
 
             ModelState.AddModelError(
-                "",
+                string.Empty,
                 "Kullanıcı adı veya şifre hatalı."
             );
 
+
             return View(model);
         }
-        // =========================
-        // LOGOUT
-        // =========================
 
-        [HttpGet]
+
+        // =========================================================
+        // LOGOUT - POST
+        // =========================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
 
-            return RedirectToAction("Index", "Login");
+            return RedirectToAction(
+                "Index",
+                "Login"
+            );
         }
 
-        // =========================
+
+        // =========================================================
         // ŞİFREMİ UNUTTUM - GET
-        // =========================
+        // =========================================================
 
         [HttpGet]
         public IActionResult ForgotPassword()
@@ -404,142 +497,245 @@ namespace SecurityMasterclass.WebUI.Controllers
             return View();
         }
 
-        // =========================
+
+        // =========================================================
         // ŞİFREMİ UNUTTUM - POST
-        // =========================
+        // =========================================================
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        [EnableRateLimiting("AuthPolicy")]
         public async Task<IActionResult> ForgotPassword(
             ForgotPasswordViewModel model)
         {
-            var user =
-                await _userManager.FindByEmailAsync(model.Email);
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
 
-            if (user == null)
+
+            var email =
+                model.Email.Trim();
+
+
+            var user =
+                await _userManager.FindByEmailAsync(
+                    email
+                );
+
+
+            // =====================================================
+            // ACCOUNT ENUMERATION KORUMASI
+            // =====================================================
+            // Kullanıcı yoksa veya e-posta henüz doğrulanmamışsa
+            // dışarıya aynı cevap verilir.
+
+            if (user == null ||
+                !await _userManager
+                    .IsEmailConfirmedAsync(user))
             {
                 return Content(
                     "Eğer bu email adresi sistemde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi."
                 );
             }
 
-            var token =
-                await _userManager.GeneratePasswordResetTokenAsync(user);
 
-            var resetLink = Url.Action(
-                "ResetPassword",
-                "Login",
-                new
-                {
-                    email = model.Email,
-                    token = token
-                },
-                Request.Scheme
-            );
+            var token =
+                await _userManager
+                    .GeneratePasswordResetTokenAsync(
+                        user
+                    );
+
+
+            var resetLink =
+                Url.Action(
+                    "ResetPassword",
+                    "Login",
+                    new
+                    {
+                        email =
+                            email,
+
+                        token =
+                            token
+                    },
+                    Request.Scheme
+                );
+
+
+            if (string.IsNullOrWhiteSpace(
+                resetLink))
+            {
+                return Content(
+                    "Eğer bu email adresi sistemde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi."
+                );
+            }
+
 
             await _emailService.SendEmailAsync(
-                model.Email,
+                email,
                 "Şifre Sıfırlama",
-                $"<h3>Şifre Sıfırlama</h3>" +
-                $"<p>Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:</p>" +
-                $"<a href='{resetLink}'>Şifremi Sıfırla</a>"
+                $@"
+                <h3>Şifre Sıfırlama</h3>
+
+                <p>
+                    Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:
+                </p>
+
+                <p>
+                    <a href='{resetLink}'>
+                        Şifremi Sıfırla
+                    </a>
+                </p>"
             );
+
 
             return Content(
                 "Eğer bu email adresi sistemde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi."
             );
         }
 
-        // =========================
+
+        // =========================================================
         // ŞİFRE SIFIRLAMA - GET
-        // =========================
+        // =========================================================
 
         [HttpGet]
         public IActionResult ResetPassword(
-    string email,
-    string token,
-    bool isInvitation = false)
+            string email,
+            string token,
+            bool isInvitation = false)
         {
-            var model = new ResetPasswordViewModel
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(token))
             {
-                Email = email,
-                Token = token,
-                IsInvitation = isInvitation
-            };
+                return BadRequest();
+            }
+
+
+            var model =
+                new ResetPasswordViewModel
+                {
+                    Email =
+                        email,
+
+                    Token =
+                        token,
+
+                    IsInvitation =
+                        isInvitation
+                };
+
 
             return View(model);
         }
 
-        // =========================
+
+        // =========================================================
         // ŞİFRE SIFIRLAMA - POST
-        // =========================
+        // =========================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [EnableRateLimiting("AuthPolicy")]
         public async Task<IActionResult> ResetPassword(
-     ResetPasswordViewModel model)
+            ResetPasswordViewModel model)
         {
-            if (model.NewPassword != model.ConfirmPassword)
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+
+            if (model.NewPassword !=
+                model.ConfirmPassword)
             {
                 ModelState.AddModelError(
-                    "",
+                    string.Empty,
                     "Şifreler eşleşmiyor."
                 );
+
 
                 return View(model);
             }
 
-            var user =
-                await _userManager.FindByEmailAsync(model.Email);
 
+            var user =
+                await _userManager.FindByEmailAsync(
+                    model.Email
+                );
+
+
+            // Kullanıcı bilgisi dışarıya açıkça verilmez.
             if (user == null)
             {
-                return Content(
-                    "Kullanıcı bulunamadı."
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Şifre sıfırlama işlemi gerçekleştirilemedi."
                 );
+
+
+                return View(model);
             }
 
+
             var result =
-                await _userManager.ResetPasswordAsync(
-                    user,
-                    model.Token,
-                    model.NewPassword
-                );
+                await _userManager
+                    .ResetPasswordAsync(
+                        user,
+                        model.Token,
+                        model.NewPassword
+                    );
+
 
             if (!result.Succeeded)
             {
-                foreach (var error in result.Errors)
+                foreach (var error
+                         in result.Errors)
                 {
                     ModelState.AddModelError(
-                        "",
+                        string.Empty,
                         error.Description
                     );
                 }
 
+
                 return View(model);
             }
 
 
+            // =====================================================
+            // DAVET AKIŞI
+            // =====================================================
             // Firma daveti üzerinden geldiyse
-            // e-posta adresini doğrulanmış kabul ediyoruz.
+            // e-posta doğrulanmış kabul edilir.
+
             if (model.IsInvitation)
             {
-                user.EmailConfirmed = true;
+                user.EmailConfirmed =
+                    true;
+
 
                 var updateResult =
-                    await _userManager.UpdateAsync(user);
+                    await _userManager
+                        .UpdateAsync(user);
+
 
                 if (!updateResult.Succeeded)
                 {
-                    foreach (var error in updateResult.Errors)
+                    foreach (var error
+                             in updateResult.Errors)
                     {
                         ModelState.AddModelError(
-                            "",
+                            string.Empty,
                             error.Description
                         );
                     }
 
+
                     return View(model);
                 }
+
 
                 return Content(
                     "Davetiniz tamamlandı. Şifreniz oluşturuldu ve hesabınız aktif edildi."
@@ -551,9 +747,11 @@ namespace SecurityMasterclass.WebUI.Controllers
                 "Şifreniz başarıyla güncellendi."
             );
         }
-        // =========================
+
+
+        // =========================================================
         // ACCESS DENIED
-        // =========================
+        // =========================================================
 
         [HttpGet]
         public async Task<IActionResult> AccessDenied(
@@ -562,87 +760,112 @@ namespace SecurityMasterclass.WebUI.Controllers
             var currentUser =
                 await _userManager.GetUserAsync(User);
 
+
             if (currentUser != null)
             {
-                var securityEvent = new SecurityEvent
-                {
-                    UserId = currentUser.Id,
-                    UserName = currentUser.UserName!,
+                var securityEvent =
+                    new SecurityEvent
+                    {
+                        UserId =
+                            currentUser.Id,
 
-                    EventType =
-                        "UnauthorizedAccess",
+                        UserName =
+                            currentUser.UserName
+                            ?? string.Empty,
 
-                    Severity = "High",
+                        EventType =
+                            "UnauthorizedAccess",
 
-                    IpAddress =
-                        HttpContext.Connection
-                            .RemoteIpAddress?
-                            .ToString()
-                        ?? "Unknown",
+                        Severity =
+                            "High",
 
-                    RequestPath = returnUrl,
+                        IpAddress =
+                            HttpContext.Connection
+                                .RemoteIpAddress?
+                                .ToString()
+                            ?? "Unknown",
 
-                    Description =
-                        $"Kullanıcı yetkisi olmayan bir alana erişmeye çalıştı. Hedef: {returnUrl}",
+                        RequestPath =
+                            returnUrl,
 
-                    CreatedDate = DateTime.Now,
+                        Description =
+                            $"Kullanıcı yetkisi olmayan bir alana erişmeye çalıştı. " +
+                            $"Hedef: {returnUrl}",
 
-                    IsResolved = false,
-                    ResolvedDate = null
-                };
+                        CreatedDate =
+                            DateTime.Now,
 
-                _context.SecurityEvents.Add(securityEvent);
+                        IsResolved =
+                            false,
+
+                        ResolvedDate =
+                            null
+                    };
+
+
+                _context.SecurityEvents.Add(
+                    securityEvent
+                );
+
                 await _context.SaveChangesAsync();
+
 
                 var adminUsers =
                     await _userManager
-                        .GetUsersInRoleAsync("Admin");
+                        .GetUsersInRoleAsync(
+                            "Admin"
+                        );
 
-                foreach (var admin in adminUsers)
+
+                foreach (var admin
+                         in adminUsers)
                 {
-                    if (string.IsNullOrWhiteSpace(admin.Email))
+                    if (string.IsNullOrWhiteSpace(
+                        admin.Email))
                     {
                         continue;
                     }
+
 
                     await _emailService.SendEmailAsync(
                         admin.Email,
                         "⚠ Security Alert - Yetkisiz Erişim",
                         $@"
-                            <h2>⚠ Güvenlik Uyarısı</h2>
+                        <h2>⚠ Güvenlik Uyarısı</h2>
 
-                            <p>
-                                <strong>Kullanıcı:</strong>
-                                {currentUser.UserName}
-                            </p>
+                        <p>
+                            <strong>Kullanıcı:</strong>
+                            {currentUser.UserName}
+                        </p>
 
-                            <p>
-                                <strong>Olay:</strong>
-                                Yetkisiz erişim denemesi
-                            </p>
+                        <p>
+                            <strong>Olay:</strong>
+                            Yetkisiz erişim denemesi
+                        </p>
 
-                            <p>
-                                <strong>IP:</strong>
-                                {securityEvent.IpAddress}
-                            </p>
+                        <p>
+                            <strong>IP:</strong>
+                            {securityEvent.IpAddress}
+                        </p>
 
-                            <p>
-                                <strong>Hedef:</strong>
-                                {returnUrl}
-                            </p>
+                        <p>
+                            <strong>Hedef:</strong>
+                            {returnUrl}
+                        </p>
 
-                            <p>
-                                <strong>Seviye:</strong>
-                                High
-                            </p>
+                        <p>
+                            <strong>Seviye:</strong>
+                            High
+                        </p>
 
-                            <p>
-                                <strong>Tarih:</strong>
-                                {securityEvent.CreatedDate}
-                            </p>"
+                        <p>
+                            <strong>Tarih:</strong>
+                            {securityEvent.CreatedDate}
+                        </p>"
                     );
                 }
             }
+
 
             return View();
         }

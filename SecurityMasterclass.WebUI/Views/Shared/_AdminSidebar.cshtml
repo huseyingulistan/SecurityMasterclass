@@ -5,6 +5,7 @@
     var currentAction =
         ViewContext.RouteData.Values["action"]?.ToString();
 
+
     bool IsActive(string controller, string action)
     {
         return string.Equals(
@@ -17,6 +18,7 @@
                    action,
                    StringComparison.OrdinalIgnoreCase);
     }
+
 
     bool IsCompanySection()
     {
@@ -37,43 +39,66 @@
             "CreateCompanyUser"
         };
 
-        return companyActions.Any(x =>
-            string.Equals(
-                x,
-                currentAction,
-                StringComparison.OrdinalIgnoreCase));
+        return companyActions.Any(
+            x =>
+                string.Equals(
+                    x,
+                    currentAction,
+                    StringComparison.OrdinalIgnoreCase
+                )
+        );
+    }
+
+
+    bool IsUserSection()
+    {
+        if (!string.Equals(
+                currentController,
+                "Admin",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var userActions = new[]
+        {
+            "Users",
+            "UserDetail"
+        };
+
+        return userActions.Any(
+            x =>
+                string.Equals(
+                    x,
+                    currentAction,
+                    StringComparison.OrdinalIgnoreCase
+                )
+        );
     }
 }
 
-<style>
-    .sidebar-link.active {
-        background: rgba(56, 189, 248, 0.12);
-        color: #38bdf8;
-        font-weight: 600;
-        border: 1px solid rgba(56, 189, 248, 0.18);
-    }
 
-        .sidebar-link.active:hover {
-            background: rgba(56, 189, 248, 0.18);
-            color: #38bdf8;
-            transform: none;
-        }
-
-        .sidebar-link.active .sidebar-icon {
-            color: #38bdf8;
-        }
-</style>
+<link rel="stylesheet"
+      href="~/css/admin-sidebar.css"
+      asp-append-version="true" />
 
 
 <aside class="admin-sidebar">
 
-    <!-- BRAND -->
+
+    <!-- =====================================================
+         BRAND
+         ===================================================== -->
 
     <div class="sidebar-brand">
 
-        <div class="sidebar-logo">
+        <div class="sidebar-logo"
+             aria-hidden="true">
+
             🛡️
+
         </div>
+
 
         <div>
 
@@ -90,25 +115,35 @@
     </div>
 
 
-    <!-- NAVIGATION -->
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
 
-    <nav class="sidebar-navigation">
+    <nav class="sidebar-navigation"
+         aria-label="Admin menüsü">
 
 
-        <!-- MANAGEMENT -->
+        <!-- =================================================
+             MANAGEMENT
+             ================================================= -->
 
         <div class="sidebar-section-title">
             YÖNETİM
         </div>
 
 
+        <!-- DASHBOARD -->
+
         <a asp-controller="Admin"
            asp-action="Index"
            class="sidebar-link @(IsActive("Admin", "Index") ? "active" : "")"
            aria-current="@(IsActive("Admin", "Index") ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 ▦
+
             </span>
 
             <span>
@@ -118,13 +153,18 @@
         </a>
 
 
+        <!-- SECURITY EVENTS -->
+
         <a asp-controller="Admin"
            asp-action="SecurityEvents"
            class="sidebar-link @(IsActive("Admin", "SecurityEvents") ? "active" : "")"
            aria-current="@(IsActive("Admin", "SecurityEvents") ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 🛡️
+
             </span>
 
             <span>
@@ -134,13 +174,18 @@
         </a>
 
 
+        <!-- AUDIT LOGS -->
+
         <a asp-controller="Admin"
            asp-action="AuditLogs"
            class="sidebar-link @(IsActive("Admin", "AuditLogs") ? "active" : "")"
            aria-current="@(IsActive("Admin", "AuditLogs") ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 📋
+
             </span>
 
             <span>
@@ -150,20 +195,27 @@
         </a>
 
 
-        <!-- COMMUNICATION -->
+        <!-- =================================================
+             COMMUNICATION
+             ================================================= -->
 
         <div class="sidebar-section-title mt-4">
             İLETİŞİM
         </div>
 
 
+        <!-- INBOX -->
+
         <a asp-controller="Message"
            asp-action="Inbox"
            class="sidebar-link @(IsActive("Message", "Inbox") ? "active" : "")"
            aria-current="@(IsActive("Message", "Inbox") ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 ✉️
+
             </span>
 
             <span>
@@ -173,13 +225,18 @@
         </a>
 
 
+        <!-- OUTBOX -->
+
         <a asp-controller="Message"
            asp-action="Outbox"
            class="sidebar-link @(IsActive("Message", "Outbox") ? "active" : "")"
            aria-current="@(IsActive("Message", "Outbox") ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 ➜
+
             </span>
 
             <span>
@@ -189,20 +246,27 @@
         </a>
 
 
-        <!-- SYSTEM -->
+        <!-- =================================================
+             SYSTEM
+             ================================================= -->
 
         <div class="sidebar-section-title mt-4">
             SİSTEM
         </div>
 
 
+        <!-- COMPANIES -->
+
         <a asp-controller="Admin"
            asp-action="Companies"
            class="sidebar-link @(IsCompanySection() ? "active" : "")"
            aria-current="@(IsCompanySection() ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 🏢
+
             </span>
 
             <span>
@@ -212,13 +276,18 @@
         </a>
 
 
+        <!-- USERS -->
+
         <a asp-controller="Admin"
            asp-action="Users"
-           class="sidebar-link @(IsActive("Admin", "Users") ? "active" : "")"
-           aria-current="@(IsActive("Admin", "Users") ? "page" : null)">
+           class="sidebar-link @(IsUserSection() ? "active" : "")"
+           aria-current="@(IsUserSection() ? "page" : null)">
 
-            <span class="sidebar-icon">
+            <span class="sidebar-icon"
+                  aria-hidden="true">
+
                 👥
+
             </span>
 
             <span>
@@ -230,11 +299,16 @@
     </nav>
 
 
-    <!-- FOOTER -->
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
 
     <div class="sidebar-footer">
 
-        <div class="sidebar-status-dot"></div>
+        <div class="sidebar-status-dot"
+             aria-hidden="true">
+        </div>
+
 
         <div>
 

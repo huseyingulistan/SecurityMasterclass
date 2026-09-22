@@ -1,48 +1,257 @@
 ﻿@model SecurityMasterclass.WebUI.Models.RegisterViewModel
 
 @{
+    ViewData["Title"] = "Kayıt Ol";
 }
 
-<form method="post">
+<div class="container mt-5">
 
-    <div asp-validation-summary="All"></div>
+    <div class="row justify-content-center">
 
-    <div>
-        <label asp-for="Name">Ad</label>
-        <input asp-for="Name" />
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body p-4">
+
+
+                    <!-- =====================================================
+                         TITLE
+                         ===================================================== -->
+
+                    <h3 class="text-center mb-4">
+                        Kayıt Ol
+                    </h3>
+
+
+                    <!-- =====================================================
+                         REGISTER FORM
+                         ===================================================== -->
+
+                    <form asp-controller="Register"
+                          asp-action="Index"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- =================================================
+                             VALIDATION SUMMARY
+                             ================================================= -->
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+
+                        <!-- =================================================
+                             NAME
+                             ================================================= -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Name"
+                                   class="form-label">
+
+                                Ad
+
+                            </label>
+
+
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   autocomplete="given-name"
+                                   placeholder="Adınızı girin" />
+
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             SURNAME
+                             ================================================= -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Surname"
+                                   class="form-label">
+
+                                Soyad
+
+                            </label>
+
+
+                            <input asp-for="Surname"
+                                   class="form-control"
+                                   autocomplete="family-name"
+                                   placeholder="Soyadınızı girin" />
+
+
+                            <span asp-validation-for="Surname"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             USERNAME
+                             ================================================= -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="UserName"
+                                   class="form-label">
+
+                                Kullanıcı Adı
+
+                            </label>
+
+
+                            <input asp-for="UserName"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   placeholder="Kullanıcı adınızı girin" />
+
+
+                            <span asp-validation-for="UserName"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             EMAIL
+                             ================================================= -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Email"
+                                   class="form-label">
+
+                                Email
+
+                            </label>
+
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control"
+                                   autocomplete="email"
+                                   placeholder="Email adresinizi girin" />
+
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PASSWORD
+                             ================================================= -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Password"
+                                   class="form-label">
+
+                                Şifre
+
+                            </label>
+
+
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   placeholder="Şifrenizi girin" />
+
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             CONFIRM PASSWORD
+                             ================================================= -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="ConfirmPassword"
+                                   class="form-label">
+
+                                Şifre Tekrar
+
+                            </label>
+
+
+                            <input asp-for="ConfirmPassword"
+                                   type="password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   placeholder="Şifrenizi tekrar girin" />
+
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             SUBMIT
+                             ================================================= -->
+
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Kayıt Ol
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- =====================================================
+                         LOGIN LINK
+                         ===================================================== -->
+
+                    <div class="text-center mt-3">
+
+                        <span>
+                            Zaten hesabın var mı?
+                        </span>
+
+                        <a asp-controller="Login"
+                           asp-action="Index">
+
+                            Giriş Yap
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div>
-        <label asp-for="Surname">Soyad</label>
-        <input asp-for="Surname" />
-    </div>
-
-    <div>
-        <label asp-for="UserName">Kullanıcı Adı</label>
-        <input asp-for="UserName" />
-    </div>
-
-    <div>
-        <label asp-for="Email">Email</label>
-        <input asp-for="Email" />
-    </div>
-
-    <div>
-        <label asp-for="Password">Şifre</label>
-        <input asp-for="Password" type="password" />
-    </div>
-
-    <div>
-        <label asp-for="ConfirmPassword">Şifre Tekrar</label>
-        <input asp-for="ConfirmPassword" type="password" />
-    </div>
-
-    <div>
-        <button type="submit">Kayıt Ol</button>
-    </div>
-
-
-
-
-
-</form>
+</div>

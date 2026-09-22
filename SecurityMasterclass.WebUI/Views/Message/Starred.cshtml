@@ -5,59 +5,176 @@
 }
 
 <div class="container mt-5">
-    <h3 class="mb-4">Yıldızlı Mesajlar</h3>
 
-    <table class="table table-bordered table-hover">
-        <thead>
-            <tr>
-                <th>Tür</th>
-                <th>Kullanıcı</th>
-                <th>Konu</th>
-                <th>Tarih</th>
-                <th>Durum</th>
-            </tr>
-        </thead>
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
 
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.MessageType</td>
-                    <td>@item.OtherUserName</td>
+    <div class="d-flex
+                justify-content-between
+                align-items-center
+                mb-4">
 
-                    <td>
-                        @if (item.MessageType == "Gelen")
-                        {
-                            <a asp-controller="Message"
-                               asp-action="Detail"
-                               asp-route-id="@item.MessageId">
-                                @item.Subject
-                            </a>
-                        }
-                        else
-                        {
-                            <a asp-controller="Message"
-                               asp-action="OutboxDetail"
-                               asp-route-id="@item.MessageId">
-                                @item.Subject
-                            </a>
-                        }
-                    </td>
+        <h3 class="mb-0">
+            Yıldızlı Mesajlar
+        </h3>
 
-                    <td>@item.SentDate</td>
+        <a asp-controller="Message"
+           asp-action="Inbox"
+           class="btn btn-outline-secondary">
 
-                    <td>
-                        @if (item.IsRead)
-                        {
-                            <span>Okundu</span>
-                        }
-                        else
-                        {
-                            <span>Okunmadı</span>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            Gelen Kutusuna Dön
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         STARRED MESSAGE LIST
+         ===================================================== -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+
+            <table class="table
+                              table-bordered
+                              table-hover
+                              align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Tür
+                        </th>
+
+                        <th>
+                            Kullanıcı
+                        </th>
+
+                        <th>
+                            Konu
+                        </th>
+
+                        <th>
+                            Tarih
+                        </th>
+
+                        <th>
+                            Durum
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- MESSAGE TYPE -->
+
+                            <td>
+
+                                @if (item.MessageType == "Gelen")
+                                {
+                                    <span class="badge bg-primary">
+                                        Gelen
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        Giden
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- OTHER USER -->
+
+                            <td>
+                                @item.OtherUserName
+                            </td>
+
+
+                            <!-- SUBJECT -->
+
+                            <td>
+
+                                @if (item.MessageType == "Gelen")
+                                {
+                                    <a asp-controller="Message"
+                                       asp-action="Detail"
+                                       asp-route-id="@item.MessageId">
+
+                                        @item.Subject
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Message"
+                                       asp-action="OutboxDetail"
+                                       asp-route-id="@item.MessageId">
+
+                                        @item.Subject
+
+                                    </a>
+                                }
+
+                            </td>
+
+
+                            <!-- DATE -->
+
+                            <td>
+                                @item.SentDate.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                @if (item.IsRead)
+                                {
+                                    <span class="badge bg-success">
+                                        Okundu
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Okunmadı
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light border"
+             role="status">
+
+            Yıldızlı mesaj bulunamadı.
+
+        </div>
+    }
+
 </div>

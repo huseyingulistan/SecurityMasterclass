@@ -14,9 +14,68 @@
 
                 <div class="card-body p-4">
 
-                    <!-- HEADER -->
 
-                    <div class="d-flex justify-content-between align-items-start mb-4">
+                    <!-- =====================================================
+                         NOTIFICATIONS
+                         ===================================================== -->
+                    @if (TempData["CompanyUserError"] != null)
+                    {
+                        <div class="alert
+                                        alert-danger
+                                        alert-dismissible
+                                        fade
+                                        show"
+                             role="alert">
+
+                            <strong>
+                                İşlem yapılamadı:
+                            </strong>
+
+                            @TempData["CompanyUserError"]
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Kapat">
+                            </button>
+
+                        </div>
+                    }
+
+
+                    @if (TempData["CompanyUserSuccess"] != null)
+                    {
+                        <div class="alert
+                                        alert-success
+                                        alert-dismissible
+                                        fade
+                                        show"
+                             role="alert">
+
+                            <strong>
+                                Başarılı:
+                            </strong>
+
+                            @TempData["CompanyUserSuccess"]
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Kapat">
+                            </button>
+
+                        </div>
+                    }
+
+
+                    <!-- =====================================================
+                         HEADER
+                         ===================================================== -->
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-start
+                                mb-4">
 
                         <div>
 
@@ -29,6 +88,7 @@
                             </p>
 
                         </div>
+
 
                         <div>
 
@@ -50,15 +110,21 @@
                     </div>
 
 
-                    <!-- USER INFO -->
+                    <!-- =====================================================
+                         USER INFORMATION
+                         ===================================================== -->
 
                     <div class="mb-3">
 
-                        <label class="form-label">
+                        <label class="form-label"
+                               for="companyUserName">
+
                             Kullanıcı
+
                         </label>
 
-                        <input class="form-control"
+                        <input id="companyUserName"
+                               class="form-control"
                                value="@Model.UserName"
                                disabled />
 
@@ -67,11 +133,15 @@
 
                     <div class="mb-3">
 
-                        <label class="form-label">
+                        <label class="form-label"
+                               for="companyUserFullName">
+
                             Ad Soyad
+
                         </label>
 
-                        <input class="form-control"
+                        <input id="companyUserFullName"
+                               class="form-control"
                                value="@Model.Name @Model.Surname"
                                disabled />
 
@@ -80,11 +150,16 @@
 
                     <div class="mb-4">
 
-                        <label class="form-label">
+                        <label class="form-label"
+                               for="companyUserEmail">
+
                             E-posta
+
                         </label>
 
-                        <input class="form-control"
+                        <input id="companyUserEmail"
+                               type="email"
+                               class="form-control"
                                value="@Model.Email"
                                disabled />
 
@@ -94,17 +169,21 @@
                     <hr class="my-4" />
 
 
-                    <!-- ROLE MANAGEMENT -->
+                    <!-- =====================================================
+                         ROLE MANAGEMENT
+                         ===================================================== -->
 
                     <h5 class="mb-3">
                         Firma Rolü
                     </h5>
+
 
                     <form asp-controller="CompanyManagement"
                           asp-action="UpdateUserRole"
                           method="post">
 
                         @Html.AntiForgeryToken()
+
 
                         <input type="hidden"
                                name="userId"
@@ -113,12 +192,23 @@
 
                         <div class="mb-3">
 
-                            <select name="companyRoleId"
-                                    class="form-select">
+                            <label for="companyRoleId"
+                                   class="form-label">
+
+                                Kullanıcı Rolü
+
+                            </label>
+
+
+                            <select id="companyRoleId"
+                                    name="companyRoleId"
+                                    class="form-select"
+                                    required>
 
                                 <option value="">
                                     Rol seçiniz...
                                 </option>
+
 
                                 @foreach (var role in Model.AvailableRoles)
                                 {
@@ -126,13 +216,17 @@
                                     {
                                         <option value="@role.CompanyRoleId"
                                                 selected>
+
                                             @role.Name
+
                                         </option>
                                     }
                                     else
                                     {
                                         <option value="@role.CompanyRoleId">
+
                                             @role.Name
+
                                         </option>
                                     }
                                 }
@@ -155,15 +249,20 @@
                     <hr class="my-4" />
 
 
-                    <!-- ACCOUNT STATUS -->
+                    <!-- =====================================================
+                         ACCOUNT STATUS
+                         ===================================================== -->
 
                     <h5 class="mb-2">
                         Hesap Durumu
                     </h5>
 
+
                     <p class="text-muted">
+
                         Pasif kullanıcılar sisteme giriş yapamaz.
                         Kullanıcının geçmiş verileri silinmez.
+
                     </p>
 
 
@@ -172,6 +271,7 @@
                           method="post">
 
                         @Html.AntiForgeryToken()
+
 
                         <input type="hidden"
                                name="userId"
@@ -203,7 +303,9 @@
                     <hr class="my-4" />
 
 
-                    <!-- BACK -->
+                    <!-- =====================================================
+                         BACK
+                         ===================================================== -->
 
                     <a asp-controller="CompanyManagement"
                        asp-action="MyCompany"

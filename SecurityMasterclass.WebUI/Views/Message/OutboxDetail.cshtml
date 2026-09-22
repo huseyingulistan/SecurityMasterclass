@@ -5,45 +5,127 @@
 }
 
 <div class="container mt-5">
-    <div class="card shadow-sm">
-        <div class="card-body p-4">
 
-            <h3 class="mb-4">Gönderilen Mesaj Detayı</h3>
+    <div class="row justify-content-center">
 
-            <div class="mb-3">
-                <strong>Konu:</strong>
-                <p>@Model.Subject</p>
+        <div class="col-lg-9">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+
+                    <!-- =====================================================
+                         TITLE
+                         ===================================================== -->
+
+                    <h3 class="mb-4">
+                        Gönderilen Mesaj Detayı
+                    </h3>
+
+
+                    <!-- =====================================================
+                         SUBJECT
+                         ===================================================== -->
+
+                    <div class="mb-3">
+
+                        <strong>
+                            Konu:
+                        </strong>
+
+                        <p class="mb-0">
+                            @Model.Subject
+                        </p>
+
+                    </div>
+
+
+                    <!-- =====================================================
+                         MESSAGE CONTENT
+                         ===================================================== -->
+
+                    <div class="mb-4">
+
+                        <strong>
+                            Mesaj:
+                        </strong>
+
+                        <div class="message-content
+                                    border
+                                    rounded
+                                    p-3
+                                    mt-2
+                                    bg-light">
+
+                            @Model.Content
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================================
+                         DATE
+                         ===================================================== -->
+
+                    <div class="mb-3">
+
+                        <strong>
+                            Tarih:
+                        </strong>
+
+                        <p class="mb-0">
+                            @Model.SentDate.ToString("dd.MM.yyyy HH:mm")
+                        </p>
+
+                    </div>
+
+
+                    <!-- =====================================================
+                         STATUS
+                         ===================================================== -->
+
+                    <div class="mb-4">
+
+                        <strong>
+                            Durum:
+                        </strong>
+
+                        @if (Model.IsRead)
+                        {
+                            <span class="badge bg-success ms-2">
+                                Okundu
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary ms-2">
+                                Okunmadı
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <!-- =====================================================
+                         ACTIONS
+                         ===================================================== -->
+
+                    <a asp-controller="Message"
+                       asp-action="Outbox"
+                       class="btn btn-outline-secondary">
+
+                        ← Giden Kutusuna Dön
+
+                    </a>
+
+                </div>
+
             </div>
-
-            <div class="mb-3">
-                <strong>Mesaj:</strong>
-                <p>@Model.Content</p>
-            </div>
-
-            <div class="mb-3">
-                <strong>Tarih:</strong>
-                <p>@Model.SentDate</p>
-            </div>
-
-            <div class="mb-3">
-                <strong>Durum:</strong>
-
-                @if (Model.IsRead)
-                {
-                    <span>Okundu</span>
-                }
-                else
-                {
-                    <span>Okunmadı</span>
-                }
-            </div>
-
-            <a asp-controller="Message"
-               asp-action="Outbox"
-               class="btn btn-secondary">
-                Giden Kutusuna Dön
-            </a>
 
         </div>
+
     </div>
+
 </div>

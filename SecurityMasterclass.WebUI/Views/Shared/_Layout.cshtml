@@ -1,38 +1,81 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
+
 <head>
+
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - SecurityMasterclass.WebUI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
 
-    <script type="importmap"></script>
+
+    <title>
+        @ViewData["Title"] - SecurityMasterclass.WebUI
+    </title>
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+         ===================================================== -->
 
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+
+    <!-- =====================================================
+         SITE CSS
+         ===================================================== -->
 
     <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
 
+
+    <!-- =====================================================
+         RAZOR / SCOPED CSS
+         ===================================================== -->
+
     <link rel="stylesheet"
           href="~/SecurityMasterclass.WebUI.styles.css"
           asp-append-version="true" />
+
 </head>
+
 
 <body>
 
+
+    <!-- =====================================================
+         HEADER / NAVBAR
+         ===================================================== -->
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+
+        <nav class="navbar
+                    navbar-expand-sm
+                    navbar-toggleable-sm
+                    navbar-light
+                    bg-white
+                    border-bottom
+                    box-shadow
+                    mb-3">
 
             <div class="container-fluid">
+
+
+                <!-- BRAND -->
 
                 <a class="navbar-brand"
                    asp-area=""
                    asp-controller="Home"
                    asp-action="Index">
+
                     SecurityMasterclass.WebUI
+
                 </a>
+
+
+                <!-- MOBILE MENU BUTTON -->
 
                 <button class="navbar-toggler"
                         type="button"
@@ -40,39 +83,72 @@
                         data-bs-target=".navbar-collapse"
                         aria-controls="navbarSupportedContent"
                         aria-expanded="false"
-                        aria-label="Toggle navigation">
+                        aria-label="Menüyü aç/kapat">
 
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                <div class="navbar-collapse
+                            collapse
+                            d-sm-inline-flex
+                            justify-content-between">
+
+
+                    <!-- =====================================================
+                         LEFT MENU
+                         ===================================================== -->
 
                     <ul class="navbar-nav flex-grow-1">
 
+
+                        <!-- HOME -->
+
                         <li class="nav-item">
+
                             <a class="nav-link text-dark"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Index">
+
                                 Home
+
                             </a>
+
                         </li>
 
+
+                        <!-- PRIVACY -->
+
                         <li class="nav-item">
+
                             <a class="nav-link text-dark"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Privacy">
+
                                 Privacy
+
                             </a>
+
                         </li>
 
-                        @if (User.Identity != null &&
-                                                User.Identity.IsAuthenticated)
+
+                        <!-- =================================================
+                             MESSAGE MENU
+                             ================================================= -->
+                        @if (
+                                                User.Identity != null &&
+                                                User.Identity.IsAuthenticated
+                                                )
                         {
                             <li class="nav-item dropdown">
 
-                                <a class="nav-link dropdown-toggle text-dark"
+
+                                <a class="nav-link
+                                              dropdown-toggle
+                                              text-dark"
                                    href="#"
                                    id="messageDropdown"
                                    role="button"
@@ -80,62 +156,107 @@
                                    aria-expanded="false">
 
                                     Mesajlar
+
                                     (<span id="unreadMessageCount">
-                                        @await Component.InvokeAsync("UnreadMessageCount")
-                                    </span>)
 
-                                </a>
+                                        @await Component.InvokeAsync(
+                                        "UnreadMessageCount"
+                                                                        )
 
-                                <ul class="dropdown-menu"
-                                    aria-labelledby="messageDropdown">
+                                </span>)
 
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Message"
-                                           asp-action="Create">
-                                            Yeni Mesaj
-                                        </a>
-                                    </li>
+                            </a>
 
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Message"
-                                           asp-action="Inbox">
-                                            Gelen Kutusu
-                                        </a>
-                                    </li>
 
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Message"
-                                           asp-action="Outbox">
-                                            Giden Kutusu
-                                        </a>
-                                    </li>
+                            <ul class="dropdown-menu"
+                                aria-labelledby="messageDropdown">
 
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Message"
-                                           asp-action="Starred">
-                                            Yıldızlı Mesajlar
-                                        </a>
-                                    </li>
 
-                                </ul>
+                                <!-- NEW MESSAGE -->
 
-                            </li>
-                        }
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-controller="Message"
+                                       asp-action="Create">
+
+                                        Yeni Mesaj
+
+                                    </a>
+
+                                </li>
+
+
+                                <!-- INBOX -->
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-controller="Message"
+                                       asp-action="Inbox">
+
+                                        Gelen Kutusu
+
+                                    </a>
+
+                                </li>
+
+
+                                <!-- OUTBOX -->
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-controller="Message"
+                                       asp-action="Outbox">
+
+                                        Giden Kutusu
+
+                                    </a>
+
+                                </li>
+
+
+                                <!-- STARRED -->
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                       asp-controller="Message"
+                                       asp-action="Starred">
+
+                                        Yıldızlı Mesajlar
+
+                                    </a>
+
+                                </li>
+
+                            </ul>
+
+                        </li>
+                                                }
 
                     </ul>
 
-                    @if (User.Identity != null &&
-                                        User.Identity.IsAuthenticated)
+
+                    <!-- =====================================================
+                         USER MENU
+                         ===================================================== -->
+                    @if (
+                                        User.Identity != null &&
+                                        User.Identity.IsAuthenticated
+                                        )
                     {
                         <ul class="navbar-nav ms-auto">
 
                             <li class="nav-item dropdown">
 
-                                <a class="nav-link dropdown-toggle text-dark"
+
+                                <!-- USER DROPDOWN -->
+
+                                <a class="nav-link
+                                              dropdown-toggle
+                                              text-dark"
                                    href="#"
                                    id="userDropdown"
                                    role="button"
@@ -146,38 +267,72 @@
 
                                 </a>
 
-                                <ul class="dropdown-menu dropdown-menu-end"
+
+                                <ul class="dropdown-menu
+                                               dropdown-menu-end"
                                     aria-labelledby="userDropdown">
 
+
+                                    <!-- PROFILE -->
+
                                     <li>
+
                                         <a class="dropdown-item"
                                            asp-controller="Profile"
                                            asp-action="Index">
+
                                             Profil
+
                                         </a>
+
                                     </li>
 
+
+                                    <!-- ADMIN PANEL -->
                                     @if (User.IsInRole("Admin"))
                                     {
                                         <li>
+
                                             <a class="dropdown-item"
                                                asp-controller="Admin"
                                                asp-action="Index">
+
                                                 Admin Paneli
+
                                             </a>
+
                                         </li>
                                     }
 
-                                    <li>
-                                        <hr class="dropdown-divider" />
-                                    </li>
 
                                     <li>
-                                        <a class="dropdown-item text-danger"
-                                           asp-controller="Login"
-                                           asp-action="Logout">
-                                            Çıkış Yap
-                                        </a>
+
+                                        <hr class="dropdown-divider" />
+
+                                    </li>
+
+
+                                    <!-- LOGOUT -->
+
+                                    <li>
+
+                                        <form asp-controller="Login"
+                                              asp-action="Logout"
+                                              method="post"
+                                              class="m-0">
+
+                                            @Html.AntiForgeryToken()
+
+
+                                            <button type="submit"
+                                                    class="dropdown-item text-danger">
+
+                                                Çıkış Yap
+
+                                            </button>
+
+                                        </form>
+
                                     </li>
 
                                 </ul>
@@ -192,8 +347,13 @@
             </div>
 
         </nav>
+
     </header>
 
+
+    <!-- =====================================================
+         PAGE CONTENT
+         ===================================================== -->
 
     <div class="container">
 
@@ -207,8 +367,15 @@
     </div>
 
 
-    <!-- SignalR Yeni Mesaj Toast -->
-    <div class="toast-container position-fixed top-0 end-0 p-3">
+    <!-- =====================================================
+         SIGNALR NEW MESSAGE TOAST
+         ===================================================== -->
+
+    <div class="toast-container
+                position-fixed
+                top-0
+                end-0
+                p-3">
 
         <div id="messageToast"
              class="toast"
@@ -216,30 +383,50 @@
              aria-live="assertive"
              aria-atomic="true">
 
+
+            <!-- TOAST HEADER -->
+
             <div class="toast-header">
 
                 <strong class="me-auto">
+
                     🔔 Yeni Mesaj
+
                 </strong>
+
 
                 <button type="button"
                         class="btn-close"
                         data-bs-dismiss="toast"
-                        aria-label="Close">
+                        aria-label="Kapat">
                 </button>
 
             </div>
 
+
+            <!-- TOAST BODY -->
+
             <div class="toast-body">
 
                 <div class="mb-1">
-                    <strong>Gönderen:</strong>
+
+                    <strong>
+                        Gönderen:
+                    </strong>
+
                     <span id="toastSender"></span>
+
                 </div>
 
+
                 <div>
-                    <strong>Konu:</strong>
+
+                    <strong>
+                        Konu:
+                    </strong>
+
                     <span id="toastSubject"></span>
+
                 </div>
 
             </div>
@@ -249,7 +436,13 @@
     </div>
 
 
-    <footer class="border-top footer text-muted">
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="border-top
+                   footer
+                   text-muted">
 
         <div class="container">
 
@@ -258,7 +451,9 @@
             <a asp-area=""
                asp-controller="Home"
                asp-action="Privacy">
+
                 Privacy
+
             </a>
 
         </div>
@@ -266,17 +461,38 @@
     </footer>
 
 
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+    <!-- JQUERY -->
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+
+    <!-- BOOTSTRAP -->
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
+
+    <!-- SIGNALR -->
+
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+
+
+    <!-- SITE JS -->
 
     <script src="~/js/site.js"
             asp-append-version="true">
     </script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- PAGE SPECIFIC SCRIPTS -->
+    @await RenderSectionAsync(
+    "Scripts",
+        required: false
+        )
+
 
 </body>
+
 </html>

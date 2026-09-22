@@ -1,0 +1,104 @@
+﻿@model SecurityMasterclass.WebUI.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Bir Hata Oluştu";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-5 text-center">
+
+
+                    <!-- =====================================================
+                         ERROR ICON
+                         ===================================================== -->
+
+                    <div class="mb-4">
+
+                        <span class="display-4"
+                              aria-hidden="true">
+
+                            ⚠️
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- =====================================================
+                         ERROR MESSAGE
+                         ===================================================== -->
+
+                    <h2 class="mb-3">
+                        Bir şeyler ters gitti
+                    </h2>
+
+
+                    <p class="text-muted mb-4">
+
+                        İşleminiz sırasında beklenmeyen bir hata oluştu.
+                        Lütfen kısa bir süre sonra tekrar deneyin.
+
+                    </p>
+
+
+                    <!-- =====================================================
+                         REQUEST ID
+                         ===================================================== -->
+                    @if (
+                                        Model != null &&
+                                        !string.IsNullOrWhiteSpace(Model.RequestId)
+                                        )
+                    {
+                        <div class="alert
+                                        alert-light
+                                        border
+                                        mb-4"
+                             role="status">
+
+                            <small class="text-muted">
+
+                                Hata Referans No:
+
+                                <strong>
+                                    @Model.RequestId
+                                </strong>
+
+                            </small>
+
+                        </div>
+                    }
+
+
+                    <!-- =====================================================
+                         ACTION
+                         ===================================================== -->
+
+                    <div class="d-flex
+                                justify-content-center">
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Ana Sayfaya Dön
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

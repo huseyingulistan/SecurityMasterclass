@@ -6,11 +6,40 @@
 
 <div class="container mt-5">
 
-    <h3 class="mb-4">Giden Kutusu</h3>
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
 
+    <div class="d-flex
+                justify-content-between
+                align-items-center
+                mb-4">
+
+        <h3 class="mb-0">
+            Giden Kutusu
+        </h3>
+
+        <a asp-controller="Message"
+           asp-action="Create"
+           class="btn btn-primary">
+
+            Yeni Mesaj
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         SUCCESS MESSAGE
+         ===================================================== -->
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show"
+        <div class="alert
+                        alert-success
+                        alert-dismissible
+                        fade
+                        show"
              role="alert">
 
             @TempData["SuccessMessage"]
@@ -18,87 +47,188 @@
             <button type="button"
                     class="btn-close"
                     data-bs-dismiss="alert"
-                    aria-label="Close">
+                    aria-label="Kapat">
             </button>
+
         </div>
     }
 
-    <table class="table table-bordered table-hover">
-        <thead>
-            <tr>
-                <th>Alıcı</th>
-                <th>Konu</th>
-                <th>Tarih</th>
-                <th>Durum</th>
-                <th>İşlem</th>
-            </tr>
-        </thead>
 
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.ReceiverUserName</td>
+    <!-- =====================================================
+         OUTBOX TABLE
+         ===================================================== -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
 
-                    <td>
-                        <a asp-controller="Message"
-                           asp-action="OutboxDetail"
-                           asp-route-id="@item.MessageId">
-                            @item.Subject
-                        </a>
-                    </td>
+            <table class="table
+                              table-bordered
+                              table-hover
+                              align-middle">
 
-                    <td>@item.SentDate</td>
+                <thead>
 
-                    <td>
-                        @if (item.IsRead)
-                        {
-                            <span>Okundu</span>
-                        }
-                        else
-                        {
-                            <span>Okunmadı</span>
-                        }
-                    </td>
+                    <tr>
 
-                    <td>
-                        <form asp-controller="Message"
-                              asp-action="ToggleStarOutbox"
-                              asp-route-id="@item.MessageId"
-                              method="post"
-                              class="d-inline">
+                        <th>
+                            Alıcı
+                        </th>
 
-                            <button type="submit"
-                                    class="btn btn-sm btn-warning me-1">
+                        <th>
+                            Konu
+                        </th>
 
-                                @if (item.IsStarred)
+                        <th>
+                            Tarih
+                        </th>
+
+                        <th>
+                            Durum
+                        </th>
+
+                        <th>
+                            İşlem
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- RECEIVER -->
+
+                            <td>
+                                @item.ReceiverUserName
+                            </td>
+
+
+                            <!-- SUBJECT -->
+
+                            <td>
+
+                                <a asp-controller="Message"
+                                   asp-action="OutboxDetail"
+                                   asp-route-id="@item.MessageId">
+
+                                    @item.Subject
+
+                                </a>
+
+                            </td>
+
+
+                            <!-- DATE -->
+
+                            <td>
+                                @item.SentDate.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                @if (item.IsRead)
                                 {
-                                    <span>★</span>
+                                    <span class="badge bg-success">
+                                        Okundu
+                                    </span>
                                 }
                                 else
                                 {
-                                    <span>☆</span>
+                                    <span class="badge bg-secondary">
+                                        Okunmadı
+                                    </span>
                                 }
 
-                            </button>
-                        </form>
+                            </td>
 
-                        <form asp-controller="Message"
-                              asp-action="DeleteFromOutbox"
-                              asp-route-id="@item.MessageId"
-                              method="post"
-                              class="d-inline">
 
-                            <button type="submit"
-                                    class="btn btn-sm btn-danger">
-                                Sil
-                            </button>
+                            <!-- ACTIONS -->
 
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                            <td>
+
+                                <div class="d-flex
+                                                    flex-wrap
+                                                    gap-1">
+
+                                    <!-- STAR -->
+
+                                    <form asp-controller="Message"
+                                          asp-action="ToggleStarOutbox"
+                                          asp-route-id="@item.MessageId"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-warning"
+                                                aria-label="Yıldız durumunu değiştir"
+                                                title="Yıldız durumunu değiştir">
+
+                                            @if (item.IsStarred)
+                                            {
+                                                <span aria-hidden="true">
+                                                    ★
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span aria-hidden="true">
+                                                    ☆
+                                                </span>
+                                            }
+
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- DELETE -->
+
+                                    <form asp-controller="Message"
+                                          asp-action="DeleteFromOutbox"
+                                          asp-route-id="@item.MessageId"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger">
+
+                                            Sil
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light border"
+             role="status">
+
+            Giden kutusunda gösterilecek mesaj bulunamadı.
+
+        </div>
+    }
 
 </div>

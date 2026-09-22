@@ -19,6 +19,11 @@
 
                 <div class="card-body p-4">
 
+
+                    <!-- =====================================================
+                         HEADER
+                         ===================================================== -->
+
                     <div class="mb-4">
 
                         <h3 class="mb-1">
@@ -27,9 +32,15 @@
 
                         <p class="text-muted mb-0">
                             Firmanıza yeni bir kullanıcı ekleyin.
+                            Kullanıcıya davet bağlantısı e-posta ile gönderilecektir.
                         </p>
 
                     </div>
+
+
+                    <!-- =====================================================
+                         CREATE USER FORM
+                         ===================================================== -->
 
                     <form asp-controller="CompanyManagement"
                           asp-action="CreateUser"
@@ -37,25 +48,47 @@
 
                         @Html.AntiForgeryToken()
 
+
+                        <!-- =================================================
+                             COMPANY
+                             ================================================= -->
+
                         <input asp-for="CompanyId"
                                type="hidden" />
 
-                        <div asp-validation-summary="ModelOnly"
+
+                        <!-- =================================================
+                             VALIDATION
+                             ================================================= -->
+
+                        <div asp-validation-summary="All"
                              class="text-danger mb-3">
                         </div>
 
+
+                        <!-- =================================================
+                             NAME / SURNAME
+                             ================================================= -->
+
                         <div class="row">
+
+                            <!-- NAME -->
 
                             <div class="col-md-6 mb-3">
 
                                 <label asp-for="Name"
                                        class="form-label">
+
                                     Ad
+
                                 </label>
+
 
                                 <input asp-for="Name"
                                        class="form-control"
+                                       autocomplete="given-name"
                                        placeholder="Ad" />
+
 
                                 <span asp-validation-for="Name"
                                       class="text-danger">
@@ -63,16 +96,24 @@
 
                             </div>
 
+
+                            <!-- SURNAME -->
+
                             <div class="col-md-6 mb-3">
 
                                 <label asp-for="Surname"
                                        class="form-label">
+
                                     Soyad
+
                                 </label>
+
 
                                 <input asp-for="Surname"
                                        class="form-control"
+                                       autocomplete="family-name"
                                        placeholder="Soyad" />
+
 
                                 <span asp-validation-for="Surname"
                                       class="text-danger">
@@ -82,16 +123,26 @@
 
                         </div>
 
+
+                        <!-- =================================================
+                             USERNAME
+                             ================================================= -->
+
                         <div class="mb-3">
 
                             <label asp-for="UserName"
                                    class="form-label">
+
                                 Kullanıcı Adı
+
                             </label>
+
 
                             <input asp-for="UserName"
                                    class="form-control"
+                                   autocomplete="username"
                                    placeholder="Örn: ahmet.yilmaz" />
+
 
                             <span asp-validation-for="UserName"
                                   class="text-danger">
@@ -99,16 +150,27 @@
 
                         </div>
 
+
+                        <!-- =================================================
+                             EMAIL
+                             ================================================= -->
+
                         <div class="mb-3">
 
                             <label asp-for="Email"
                                    class="form-label">
+
                                 E-posta
+
                             </label>
 
+
                             <input asp-for="Email"
+                                   type="email"
                                    class="form-control"
+                                   autocomplete="email"
                                    placeholder="ornek@firma.com" />
+
 
                             <span asp-validation-for="Email"
                                   class="text-danger">
@@ -116,12 +178,20 @@
 
                         </div>
 
+
+                        <!-- =================================================
+                             COMPANY ROLE
+                             ================================================= -->
+
                         <div class="mb-4">
 
                             <label asp-for="CompanyRoleId"
                                    class="form-label">
+
                                 Firma Rolü
+
                             </label>
+
 
                             <select asp-for="CompanyRoleId"
                                     class="form-select">
@@ -130,14 +200,18 @@
                                     Rol seçiniz...
                                 </option>
 
+
                                 @foreach (var role in companyRoles)
                                 {
                                     <option value="@role.CompanyRoleId">
+
                                         @role.Name
+
                                     </option>
                                 }
 
                             </select>
+
 
                             <span asp-validation-for="CompanyRoleId"
                                   class="text-danger">
@@ -145,17 +219,27 @@
 
                         </div>
 
+
+                        <!-- =================================================
+                             ACTIONS
+                             ================================================= -->
+
                         <div class="d-flex gap-2">
 
                             <button type="submit"
                                     class="btn btn-primary">
+
                                 Kullanıcı Oluştur
+
                             </button>
+
 
                             <a asp-controller="CompanyManagement"
                                asp-action="MyCompany"
                                class="btn btn-outline-secondary">
+
                                 Vazgeç
+
                             </a>
 
                         </div>

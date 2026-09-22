@@ -6,36 +6,61 @@
 
 <div class="container-fluid mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="d-flex
+                justify-content-between
+                align-items-center
+                flex-wrap
+                gap-3
+                mb-4">
 
         <div>
-            <h2>@Model.Name</h2>
+
+            <h2 class="mb-1">
+                @Model.Name
+            </h2>
 
             <p class="text-muted mb-0">
                 Firma kullanıcılarını ve özel rollerini yönetin.
             </p>
+
         </div>
 
-        <div class="d-flex gap-2">
+
+        <div class="d-flex
+                    flex-wrap
+                    gap-2">
 
             <a asp-controller="Admin"
                asp-action="Companies"
                class="btn btn-outline-secondary">
+
                 ← Firmalara Dön
+
             </a>
+
 
             <a asp-controller="Admin"
                asp-action="CreateCompanyUser"
                asp-route-companyId="@Model.CompanyId"
                class="btn btn-success">
+
                 + Yeni Kullanıcı
+
             </a>
+
 
             <a asp-controller="Admin"
                asp-action="CreateCompanyRole"
                asp-route-companyId="@Model.CompanyId"
                class="btn btn-primary">
+
                 + Yeni Rol
+
             </a>
 
         </div>
@@ -43,7 +68,14 @@
     </div>
 
 
+    <!-- =====================================================
+         SUMMARY
+         ===================================================== -->
+
     <div class="row g-4 mb-4">
+
+
+        <!-- STATUS -->
 
         <div class="col-md-4">
 
@@ -55,18 +87,23 @@
                         Durum
                     </div>
 
+
                     <div class="mt-2">
 
                         @if (Model.IsActive)
                         {
                             <span class="badge bg-success">
+
                                 Aktif
+
                             </span>
                         }
                         else
                         {
-                            <span class="badge bg-secondary">
+                            <span class="badge bg-danger">
+
                                 Pasif
+
                             </span>
                         }
 
@@ -79,6 +116,8 @@
         </div>
 
 
+        <!-- USER COUNT -->
+
         <div class="col-md-4">
 
             <div class="card border-0 shadow-sm h-100">
@@ -88,6 +127,7 @@
                     <div class="text-muted small">
                         Kullanıcı Sayısı
                     </div>
+
 
                     <h3 class="mt-2 mb-0">
                         @Model.Users.Count
@@ -100,6 +140,8 @@
         </div>
 
 
+        <!-- ROLE COUNT -->
+
         <div class="col-md-4">
 
             <div class="card border-0 shadow-sm h-100">
@@ -109,6 +151,7 @@
                     <div class="text-muted small">
                         Özel Rol Sayısı
                     </div>
+
 
                     <h3 class="mt-2 mb-0">
                         @Model.Roles.Count
@@ -123,33 +166,70 @@
     </div>
 
 
-    <!-- USERS -->
+    <!-- =====================================================
+         COMPANY USERS
+         ===================================================== -->
 
     <div class="card border-0 shadow-sm mb-4">
 
         <div class="card-body">
 
-            <h5 class="mb-3">
-                Firma Kullanıcıları
-            </h5>
+
+            <div class="d-flex
+                        justify-content-between
+                        align-items-center
+                        mb-3">
+
+                <h5 class="mb-0">
+                    Firma Kullanıcıları
+                </h5>
+
+
+                <span class="badge bg-secondary">
+
+                    @Model.Users.Count kullanıcı
+
+                </span>
+
+            </div>
+
 
             @if (Model.Users.Any())
             {
                 <div class="table-responsive">
 
-                    <table class="table align-middle">
+                    <table class="table
+                                      table-hover
+                                      align-middle">
 
                         <thead>
 
                             <tr>
-                                <th>Kullanıcı</th>
-                                <th>Ad Soyad</th>
-                                <th>E-posta</th>
-                                <th>Firma Rolü</th>
-                                <th>İşlem</th>
+
+                                <th>
+                                    Kullanıcı
+                                </th>
+
+                                <th>
+                                    Ad Soyad
+                                </th>
+
+                                <th>
+                                    E-posta
+                                </th>
+
+                                <th>
+                                    Firma Rolü
+                                </th>
+
+                                <th>
+                                    İşlem
+                                </th>
+
                             </tr>
 
                         </thead>
+
 
                         <tbody>
 
@@ -157,49 +237,87 @@
                             {
                                 var companyRole =
                                 Model.Roles.FirstOrDefault(
-                                x => x.CompanyRoleId == user.CompanyRoleId
+                                x =>
+                                x.CompanyRoleId ==
+                                user.CompanyRoleId
                                 );
 
                                 <tr>
 
+
+                                    <!-- USERNAME -->
+
                                     <td>
+
                                         <strong>
                                             @user.UserName
                                         </strong>
+
                                     </td>
 
+
+                                    <!-- FULL NAME -->
+
                                     <td>
-                                        @user.Name @user.Surname
-                                    </td>
+
+                                        @{
+                                            var fullName =
+                                            $"{user.Name} {user.Surname}".Trim();
+                                        }
+
+                                    @(string.IsNullOrWhiteSpace(fullName)
+                                                                    ? "-"
+                                                                    : fullName)
+
+                            </td>
+
+
+                                    <!-- EMAIL -->
 
                                     <td>
                                         @user.Email
                                     </td>
 
+
+                                    <!-- COMPANY ROLE -->
+
                                     <td>
 
-                                        @if (companyRole != null)
+                                @if (companyRole != null)
                                         {
-                                            <span class="badge bg-info text-dark">
+                                            <span class="badge
+                                                                     bg-info
+                                                                     text-dark">
+
                                                 @companyRole.Name
+
                                             </span>
                                         }
                                         else
                                         {
                                             <span class="badge bg-secondary">
+
                                                 Rol Yok
+
                                             </span>
                                         }
 
                                     </td>
+
+
+                                    <!-- ACTION -->
 
                                     <td>
 
                                         <a asp-controller="Admin"
                                            asp-action="UserDetail"
                                            asp-route-id="@user.Id"
-                                           class="btn btn-sm btn-outline-primary">
+                                           class="btn
+                                                          btn-sm
+                                                          btn-outline-primary">
+
                                             Detay
+
                                         </a>
 
                                     </td>
@@ -215,8 +333,14 @@
             }
             else
             {
-                <div class="text-muted">
+                <div class="alert
+                                alert-light
+                                border
+                                mb-0"
+                     role="status">
+
                     Bu firmaya bağlı kullanıcı bulunmuyor.
+
                 </div>
             }
 
@@ -225,32 +349,70 @@
     </div>
 
 
-    <!-- ROLES -->
+    <!-- =====================================================
+         COMPANY ROLES
+         ===================================================== -->
 
     <div class="card border-0 shadow-sm">
 
         <div class="card-body">
 
-            <h5 class="mb-3">
-                Firma Rolleri
-            </h5>
+
+            <div class="d-flex
+                        justify-content-between
+                        align-items-center
+                        mb-3">
+
+                <h5 class="mb-0">
+                    Firma Rolleri
+                </h5>
+
+
+                <span class="badge bg-secondary">
+
+                    @Model.Roles.Count rol
+
+                </span>
+
+            </div>
+
 
             @if (Model.Roles.Any())
             {
                 <div class="table-responsive">
 
-                    <table class="table align-middle">
+                    <table class="table
+                                      table-hover
+                                      align-middle">
 
                         <thead>
 
                             <tr>
-                                <th>Rol</th>
-                                <th>Açıklama</th>
-                                <th>Durum</th>
-                                <th>Oluşturulma</th>
+
+                                <th>
+                                    Rol
+                                </th>
+
+                                <th>
+                                    Açıklama
+                                </th>
+
+                                <th>
+                                    Firma Yönetimi
+                                </th>
+
+                                <th>
+                                    Durum
+                                </th>
+
+                                <th>
+                                    Oluşturulma
+                                </th>
+
                             </tr>
 
                         </thead>
+
 
                         <tbody>
 
@@ -258,41 +420,91 @@
                             {
                                 <tr>
 
+
+                                    <!-- ROLE NAME -->
+
                                     <td>
+
                                         <strong>
                                             @role.Name
                                         </strong>
+
                                     </td>
 
+
+                                    <!-- DESCRIPTION -->
+
                                     <td>
-                                        @(string.IsNullOrWhiteSpace(role.Description)
+
+                                        @(string.IsNullOrWhiteSpace(
+                                                                        role.Description
+                                                                        )
                                                                         ? "-"
                                                                         : role.Description)
+
                             </td>
+
+
+                                    <!-- COMPANY MANAGEMENT -->
 
                                     <td>
 
-                                @if (role.IsActive)
+                                @if (role.CanManageCompany)
                                         {
-                                            <span class="badge bg-success">
-                                                Aktif
+                                            <span class="badge bg-primary">
+
+                                                Yönetebilir
+
                                             </span>
                                         }
                                         else
                                         {
                                             <span class="badge bg-secondary">
-                                                Pasif
+
+                                                Yönetemez
+
                                             </span>
                                         }
 
                                     </td>
 
+
+                                    <!-- STATUS -->
+
                                     <td>
-                                        @role.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+
+                                        @if (role.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+
+                                                Aktif
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+
+                                                Pasif
+
+                                            </span>
+                                        }
+
                                     </td>
 
-                                </tr>
-                            }
+
+                                    <!-- CREATED DATE -->
+
+                                    <td>
+
+                                        @role.CreatedDate.ToString(
+                                        "dd.MM.yyyy HH:mm"
+                                                                )
+
+                            </td>
+
+                        </tr>
+                                                }
 
                         </tbody>
 
@@ -302,8 +514,14 @@
             }
             else
             {
-                <div class="text-muted">
+                <div class="alert
+                                alert-light
+                                border
+                                mb-0"
+                     role="status">
+
                     Bu firma için henüz özel rol oluşturulmamış.
+
                 </div>
             }
 

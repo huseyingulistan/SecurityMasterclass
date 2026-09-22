@@ -19,36 +19,72 @@ namespace SecurityMasterclass.WebUI.Authorization
             AuthorizationHandlerContext context,
             CompanyManagerRequirement requirement)
         {
-            // Global sistem Admin'i her zaman yetkilidir.
+            // Global Admin her zaman geçebilir.
             if (context.User.IsInRole("Admin"))
             {
                 context.Succeed(requirement);
                 return;
             }
 
-            var userId = context.User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            var userId =
+                context.User.FindFirstValue(
+                    ClaimTypes.NameIdentifier
+                );
 
             if (string.IsNullOrWhiteSpace(userId))
             {
                 return;
             }
 
-            var user = await _context.Users
-                .Include(x => x.CompanyRole)
-                .FirstOrDefaultAsync(x => x.Id == userId);
+            var user =
+                await _context.Users
+                    .Include(x => x.CompanyRole)
+                    .FirstOrDefaultAsync(
+                        x => x.Id == userId
+                    );
 
-            if (user?.CompanyRole == null)
+            if (user == null)
             {
                 return;
             }
 
-            if (user.CompanyRole.IsActive &&
-    user.CompanyRole.CanManageCompany &&
-    user.CompanyRole.CompanyId == user.CompanyId)
+            // Pasif kullanıcı şirket yönetemez.
+            if (!user.IsActive)
             {
-                context.Succeed(requirement);
+                return;
             }
+
+            // Kullanıcı mutlaka bir şirkete bağlı olmalı.
+            if (string.IsNullOrWhiteSpace(user.CompanyId))
+            {
+                return;
+            }
+
+            // CompanyRole bulunmalı.
+            if (user.CompanyRole == null)
+            {
+                return;
+            }
+
+            // Rol aktif olmalı.
+            if (!user.CompanyRole.IsActive)
+            {
+                return;
+            }
+
+            // Yönetim yetkisi olmalı.
+            if (!user.CompanyRole.CanManageCompany)
+            {
+                return;
+            }
+
+            // Kullanıcının şirketi ile rolün şirketi aynı olmalı.
+            if (user.CompanyRole.CompanyId != user.CompanyId)
+            {
+                return;
+            }
+
+            context.Succeed(requirement);
         }
     }
 }

@@ -5,79 +5,164 @@
 }
 
 <div class="container mt-5">
+
     <div class="row justify-content-center">
+
         <div class="col-md-7">
 
-            <div class="card shadow">
+            <div class="card shadow-sm border-0">
+
                 <div class="card-body p-4">
 
-                    <h3 class="mb-4">Yeni Mesaj</h3>
+
+                    <!-- =====================================================
+                         TITLE
+                         ===================================================== -->
+
+                    <h3 class="mb-4">
+                        Yeni Mesaj
+                    </h3>
+
+
+                    <!-- =====================================================
+                         CREATE MESSAGE FORM
+                         ===================================================== -->
 
                     <form asp-controller="Message"
                           asp-action="Create"
                           method="post">
 
-                        <div asp-validation-summary="ModelOnly"
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- =================================================
+                             VALIDATION
+                             ================================================= -->
+
+                        <div asp-validation-summary="All"
                              class="text-danger mb-3">
                         </div>
 
+
+                        <!-- =================================================
+                             RECEIVER
+                             ================================================= -->
+
                         <div class="mb-3">
+
                             <label asp-for="ReceiverUserName"
                                    class="form-label">
+
                                 Alıcı Kullanıcı Adı
+
                             </label>
+
 
                             <input asp-for="ReceiverUserName"
                                    class="form-control"
-                                   placeholder="Örn: roletest1" />
+                                   placeholder="Örn: roletest1"
+                                   autocomplete="off" />
+
 
                             <span asp-validation-for="ReceiverUserName"
                                   class="text-danger">
                             </span>
+
                         </div>
 
+
+                        <!-- =================================================
+                             SUBJECT
+                             ================================================= -->
+
                         <div class="mb-3">
+
                             <label asp-for="Subject"
                                    class="form-label">
+
                                 Konu
+
                             </label>
+
 
                             <input asp-for="Subject"
                                    class="form-control"
-                                   placeholder="Mesaj konusu" />
+                                   placeholder="Mesaj konusu"
+                                   autocomplete="off" />
+
 
                             <span asp-validation-for="Subject"
                                   class="text-danger">
                             </span>
+
                         </div>
 
-                        <div class="mb-3">
+
+                        <!-- =================================================
+                             MESSAGE CONTENT
+                             ================================================= -->
+
+                        <div class="mb-4">
+
                             <label asp-for="Content"
                                    class="form-label">
+
                                 Mesaj
+
                             </label>
+
 
                             <textarea asp-for="Content"
                                       class="form-control"
                                       rows="6"
                                       placeholder="Mesajınızı yazın..."></textarea>
 
+
                             <span asp-validation-for="Content"
                                   class="text-danger">
                             </span>
+
                         </div>
 
-                        <div class="d-grid">
+
+                        <!-- =================================================
+                             ACTIONS
+                             ================================================= -->
+
+                        <div class="d-flex gap-2">
+
                             <button type="submit"
                                     class="btn btn-primary">
+
                                 Mesaj Gönder
+
                             </button>
+
+
+                            <a asp-controller="Message"
+                               asp-action="Inbox"
+                               class="btn btn-outline-secondary">
+
+                                Vazgeç
+
+                            </a>
+
                         </div>
 
                     </form>
 
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

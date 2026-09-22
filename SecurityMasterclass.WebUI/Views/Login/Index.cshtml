@@ -5,80 +5,149 @@
 }
 
 <div class="container mt-5">
+
     <div class="row justify-content-center">
+
         <div class="col-md-5">
 
             <div class="card shadow">
+
                 <div class="card-body p-4">
 
-                    <h3 class="text-center mb-4">Giriş Yap</h3>
+
+                    <!-- =====================================================
+                         TITLE
+                         ===================================================== -->
+
+                    <h3 class="text-center mb-4">
+                        Giriş Yap
+                    </h3>
+
+
+                    <!-- =====================================================
+                         LOGIN FORM
+                         ===================================================== -->
 
                     <form asp-controller="Login"
                           asp-action="Index"
                           method="post">
 
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- VALIDATION SUMMARY -->
+
                         <div asp-validation-summary="All"
                              class="text-danger mb-3">
                         </div>
 
+
+                        <!-- USERNAME -->
+
                         <div class="mb-3">
+
                             <label asp-for="UserName"
                                    class="form-label">
+
                                 Kullanıcı Adı
+
                             </label>
+
 
                             <input asp-for="UserName"
                                    class="form-control"
+                                   autocomplete="username"
                                    placeholder="Kullanıcı adınızı girin" />
+
 
                             <span asp-validation-for="UserName"
                                   class="text-danger">
                             </span>
+
                         </div>
 
+
+                        <!-- PASSWORD -->
+
                         <div class="mb-3">
+
                             <label asp-for="Password"
                                    class="form-label">
+
                                 Şifre
+
                             </label>
+
 
                             <input asp-for="Password"
                                    type="password"
                                    class="form-control"
+                                   autocomplete="current-password"
                                    placeholder="Şifrenizi girin" />
+
 
                             <span asp-validation-for="Password"
                                   class="text-danger">
                             </span>
+
                         </div>
+
+
+                        <!-- LOGIN BUTTON -->
 
                         <div class="d-grid">
+
                             <button type="submit"
                                     class="btn btn-primary">
+
                                 Giriş Yap
+
                             </button>
+
                         </div>
 
+
+                        <!-- FORGOT PASSWORD -->
+
                         <div class="text-center mt-3">
+
                             <a asp-controller="Login"
                                asp-action="ForgotPassword">
+
                                 Şifremi Unuttum?
+
                             </a>
+
                         </div>
 
                     </form>
 
+
+                    <!-- =====================================================
+                         REGISTER
+                         ===================================================== -->
+
                     <div class="text-center mt-3">
-                        <span>Hesabın yok mu?</span>
+
+                        <span>
+                            Hesabın yok mu?
+                        </span>
+
                         <a asp-controller="Register"
                            asp-action="Index">
+
                             Kayıt Ol
+
                         </a>
+
                     </div>
 
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </div>

@@ -1,7 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using SecurityMasterclass.WebUI.Models;
 using System.Diagnostics;
-using Microsoft.AspNetCore.Authorization;
 
 namespace SecurityMasterclass.WebUI.Controllers
 {
@@ -9,10 +10,16 @@ namespace SecurityMasterclass.WebUI.Controllers
     {
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(
+            ILogger<HomeController> logger)
         {
             _logger = logger;
         }
+
+
+        // =========================================================
+        // HOME
+        // =========================================================
 
         [Authorize]
         public IActionResult Index()
@@ -20,15 +27,61 @@ namespace SecurityMasterclass.WebUI.Controllers
             return View();
         }
 
+
+        // =========================================================
+        // PRIVACY
+        // =========================================================
+
         public IActionResult Privacy()
         {
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        //// SADECE PRODUCTION ERROR TESTÝ ÝÇÝN - SONRA SÝLECEÐÝZ
+        //[AllowAnonymous]
+        //[HttpGet]
+        //public IActionResult ErrorTest()
+        //{
+        //    throw new Exception(
+        //        "TEST EXCEPTION - Bu mesaj kullanýcýya gösterilmemeli."
+        //    );
+        //}
+        // =========================================================
+        // PRODUCTION ERROR PAGE
+        // =========================================================
+
+        [AllowAnonymous]
+        [ResponseCache(
+            Duration = 0,
+            Location = ResponseCacheLocation.None,
+            NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var exceptionFeature =
+                HttpContext.Features
+                    .Get<IExceptionHandlerPathFeature>();
+
+
+            if (exceptionFeature?.Error != null)
+            {
+                _logger.LogError(
+                    exceptionFeature.Error,
+                    "Beklenmeyen uygulama hatasý oluþtu. Path: {Path}",
+                    exceptionFeature.Path
+                );
+            }
+
+
+            var model =
+                new ErrorViewModel
+                {
+                    RequestId =
+                        Activity.Current?.Id
+                        ?? HttpContext.TraceIdentifier
+                };
+
+
+            return View(model);
         }
     }
 }
