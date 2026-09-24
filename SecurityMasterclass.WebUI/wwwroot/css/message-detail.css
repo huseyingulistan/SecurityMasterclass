@@ -1,0 +1,505 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   MESSAGE DETAIL
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.message-detail-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+
+    .message-detail-page-header h1 {
+        margin: 0 0 7px;
+        color: var(--msg-text);
+        font-size: 36px;
+        font-weight: 760;
+        letter-spacing: -1.1px;
+    }
+
+
+    .message-detail-page-header p {
+        margin: 0;
+        color: var(--msg-text-secondary);
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.message-detail-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 15px;
+    color: var(--msg-text-secondary);
+    background: var(--msg-surface);
+    border: 1px solid var(--msg-border);
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+
+    .message-detail-back:hover {
+        color: var(--msg-primary);
+        border-color: #c7d2fe;
+        transform: translateX(-2px);
+    }
+
+
+/* =========================================================
+   DETAIL CARD
+   ========================================================= */
+
+.message-detail-card {
+    background: var(--msg-surface);
+    border: 1px solid var(--msg-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   MESSAGE HEADER
+   ========================================================= */
+
+.message-detail-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 26px;
+    background: linear-gradient( 180deg, #ffffff, #fbfcff );
+    border-bottom: 1px solid var(--msg-border);
+}
+
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.message-detail-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: var(--msg-primary);
+    background: var(--msg-primary-soft);
+    border: 1px solid #dfe3ff;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   IDENTITY
+   ========================================================= */
+
+.message-detail-identity {
+    min-width: 0;
+}
+
+
+.message-detail-sender {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+}
+
+
+.message-detail-label {
+    color: var(--msg-text-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+
+.message-detail-sender strong {
+    color: var(--msg-text);
+    font-size: 10px;
+}
+
+
+.message-detail-identity h2 {
+    margin: 0 0 6px;
+    color: var(--msg-text);
+    font-size: 20px;
+    font-weight: 730;
+    letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   META
+   ========================================================= */
+
+.message-detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--msg-text-muted);
+    font-size: 9px;
+}
+
+
+.message-detail-meta-dot {
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.message-detail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    color: #15803d;
+    background: var(--msg-success-soft);
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+
+.message-detail-status-dot {
+    width: 6px;
+    height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+
+/* =========================================================
+   MESSAGE BODY
+   ========================================================= */
+
+.message-detail-body {
+    padding: 30px 34px 36px;
+}
+
+
+.message-detail-body-label {
+    margin-bottom: 13px;
+}
+
+
+    .message-detail-body-label span {
+        color: var(--msg-text-muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.message-detail-content {
+    min-height: 180px;
+    padding: 22px 24px;
+    color: #334155;
+    background: var(--msg-surface-soft);
+    border: 1px solid #edf0f4;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.message-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 20px 26px;
+    background: #fbfcfe;
+    border-top: 1px solid var(--msg-border);
+}
+
+
+.message-detail-reply,
+.message-detail-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+
+.message-detail-reply {
+    color: #ffffff;
+    background: var(--msg-primary);
+    border: 1px solid var(--msg-primary);
+}
+
+
+    .message-detail-reply:hover {
+        color: #ffffff;
+        background: var(--msg-primary-hover);
+        transform: translateY(-1px);
+    }
+
+
+.message-detail-secondary {
+    color: var(--msg-text-secondary);
+    background: #ffffff;
+    border: 1px solid var(--msg-border);
+}
+
+
+    .message-detail-secondary:hover {
+        color: var(--msg-text);
+        border-color: #cbd5e1;
+    }
+
+
+/* =========================================================
+   SECURITY NOTE
+   ========================================================= */
+
+.message-detail-security {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: var(--msg-surface);
+    border: 1px solid var(--msg-border);
+    border-radius: 14px;
+}
+
+
+.message-detail-security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--msg-primary-soft);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+
+.message-detail-security strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--msg-text);
+    font-size: 10px;
+}
+
+
+.message-detail-security p {
+    margin: 0;
+    color: var(--msg-text-secondary);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .message-detail-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .message-detail-header {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+
+    .message-detail-status {
+        grid-column: 1 / -1;
+        justify-self: flex-start;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .message-detail-page-header h1 {
+        font-size: 30px;
+    }
+
+
+    .message-detail-back {
+        width: 100%;
+    }
+
+
+    .message-detail-header {
+        padding: 20px;
+    }
+
+
+    .message-detail-avatar {
+        width: 46px;
+        height: 46px;
+    }
+
+
+    .message-detail-identity h2 {
+        font-size: 17px;
+    }
+
+
+    .message-detail-body {
+        padding: 23px 18px 26px;
+    }
+
+
+    .message-detail-content {
+        min-height: 150px;
+        padding: 18px;
+        font-size: 12px;
+    }
+
+
+    .message-detail-actions {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+
+    .message-detail-reply,
+    .message-detail-secondary {
+        width: 100%;
+    }
+
+    /* =========================================================
+   OUTBOX DETAIL
+   ========================================================= */
+
+    .message-detail-pending-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 10px;
+        color: var(--msg-primary);
+        background: var(--msg-primary-soft);
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 800;
+    }
+
+
+    .message-detail-pending-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--msg-primary);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+
+    /* =========================================================
+   DELIVERY INFORMATION
+   ========================================================= */
+
+    .message-delivery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--msg-border);
+        border-top: 1px solid var(--msg-border);
+    }
+
+
+    .message-delivery-item {
+        padding: 18px 24px;
+        background: #fbfcfe;
+    }
+
+
+        .message-delivery-item span,
+        .message-delivery-item strong {
+            display: block;
+        }
+
+
+        .message-delivery-item span {
+            margin-bottom: 6px;
+            color: var(--msg-text-muted);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+
+        .message-delivery-item strong {
+            color: var(--msg-text);
+            font-size: 11px;
+        }
+
+
+    .message-delivery-success {
+        color: #15803d !important;
+    }
+
+
+    .message-delivery-pending {
+        color: var(--msg-primary) !important;
+    }
+
+
+    @media (max-width: 600px) {
+
+        .message-delivery-grid {
+            grid-template-columns: 1fr;
+        }
+
+
+        .message-delivery-item {
+            padding: 15px 18px;
+        }
+    }
+}

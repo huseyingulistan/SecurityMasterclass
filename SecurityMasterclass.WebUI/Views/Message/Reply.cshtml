@@ -2,137 +2,351 @@
 
 @{
     ViewData["Title"] = "Mesajı Yanıtla";
+
+    var receiverInitial =
+        !string.IsNullOrWhiteSpace(Model.ReceiverUserName)
+            ? Model.ReceiverUserName.Substring(0, 1).ToUpper()
+            : "?";
 }
 
-<div class="container mt-5">
+<link rel="stylesheet"
+      href="~/css/message-inbox.css"
+      asp-append-version="true" />
 
-    <div class="row justify-content-center">
-
-        <div class="col-md-7">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/message-reply.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         TITLE
-                         ===================================================== -->
+<div class="message-page">
 
-                    <h3 class="mb-4">
+    <div class="message-layout">
+
+
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
+
+        <aside class="message-sidebar">
+
+
+            <div class="message-sidebar-brand">
+
+                <div class="message-sidebar-brand-icon"
+                     aria-hidden="true">
+                    ✉
+                </div>
+
+                <div>
+
+                    <strong>
+                        Mesajlar
+                    </strong>
+
+                    <span>
+                        Secure Workspace
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <a asp-controller="Message"
+               asp-action="Create"
+               class="message-compose-button">
+
+                <span aria-hidden="true">
+                    +
+                </span>
+
+                Yeni Mesaj
+
+            </a>
+
+
+            <nav class="message-sidebar-nav">
+
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   class="message-nav-item active">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ↓
+                    </span>
+
+                    <span class="message-nav-text">
+                        Gelen Kutusu
+                    </span>
+
+                </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Outbox"
+                   class="message-nav-item">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ↑
+                    </span>
+
+                    <span class="message-nav-text">
+                        Gönderilenler
+                    </span>
+
+                </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Starred"
+                   class="message-nav-item">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ★
+                    </span>
+
+                    <span class="message-nav-text">
+                        Yıldızlı
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="message-sidebar-footer">
+
+                <div class="message-sidebar-status">
+
+                    <span class="message-sidebar-status-dot"></span>
+
+                    <div>
+
+                        <strong>
+                            Mesaj sistemi aktif
+                        </strong>
+
+                        <span>
+                            SignalR bağlantısı hazır
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN
+             ===================================================== -->
+
+        <main class="message-main">
+
+
+            <!-- HEADER -->
+
+            <header class="message-reply-page-header">
+
+                <div>
+
+                    <span class="message-eyebrow">
+                        MESAJ MERKEZİ
+                    </span>
+
+                    <h1>
                         Mesajı Yanıtla
-                    </h3>
+                    </h1>
+
+                    <p>
+                        Gelen mesaja güvenli çalışma alanınız üzerinden yanıt verin.
+                    </p>
+
+                </div>
 
 
-                    <!-- =====================================================
-                         REPLY FORM
-                         ===================================================== -->
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   class="message-reply-back">
+
+                    <span aria-hidden="true">
+                        ←
+                    </span>
+
+                    Gelen Kutusu
+
+                </a>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT GRID
+                 ================================================= -->
+
+            <div class="message-reply-grid">
+
+
+                <!-- FORM -->
+
+                <section class="message-reply-card">
+
+
+                    <div class="message-reply-card-header">
+
+                        <div class="message-reply-avatar">
+                            @receiverInitial
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                YANITLANAN KULLANICI
+                            </span>
+
+                            <strong>
+                                @Model.ReceiverUserName
+                            </strong>
+
+                        </div>
+
+                    </div>
+
 
                     <form asp-controller="Message"
                           asp-action="Reply"
-                          method="post">
+                          method="post"
+                          class="message-reply-form">
 
                         @Html.AntiForgeryToken()
 
 
-                        <!-- =================================================
-                             VALIDATION
-                             ================================================= -->
+                        <!-- VALIDATION -->
 
                         <div asp-validation-summary="All"
-                             class="text-danger mb-3">
+                             class="message-reply-validation">
                         </div>
 
 
-                        <!-- =================================================
-                             RECEIVER
-                             ================================================= -->
+                        <!-- RECEIVER -->
 
-                        <div class="mb-3">
+                        <div class="message-reply-field">
 
                             <label asp-for="ReceiverUserName"
-                                   class="form-label">
+                                   class="message-reply-label">
 
                                 Alıcı
 
                             </label>
 
 
-                            <input asp-for="ReceiverUserName"
-                                   class="form-control"
-                                   autocomplete="off"
-                                   readonly />
+                            <div class="message-reply-input-wrapper is-readonly">
+
+                                <span class="message-reply-input-icon"
+                                      aria-hidden="true">
+                                    &#64;
+                                </span>
+
+
+                                <input asp-for="ReceiverUserName"
+                                       class="message-reply-input"
+                                       autocomplete="off"
+                                       readonly />
+
+                            </div>
 
 
                             <span asp-validation-for="ReceiverUserName"
-                                  class="text-danger">
+                                  class="message-reply-field-error">
                             </span>
 
                         </div>
 
 
-                        <!-- =================================================
-                             SUBJECT
-                             ================================================= -->
+                        <!-- SUBJECT -->
 
-                        <div class="mb-3">
+                        <div class="message-reply-field">
 
                             <label asp-for="Subject"
-                                   class="form-label">
+                                   class="message-reply-label">
 
                                 Konu
 
                             </label>
 
 
-                            <input asp-for="Subject"
-                                   class="form-control"
-                                   autocomplete="off"
-                                   readonly />
+                            <div class="message-reply-input-wrapper is-readonly">
+
+                                <span class="message-reply-input-icon"
+                                      aria-hidden="true">
+                                    #
+                                </span>
+
+
+                                <input asp-for="Subject"
+                                       class="message-reply-input"
+                                       autocomplete="off"
+                                       readonly />
+
+                            </div>
 
 
                             <span asp-validation-for="Subject"
-                                  class="text-danger">
+                                  class="message-reply-field-error">
                             </span>
 
                         </div>
 
 
-                        <!-- =================================================
-                             MESSAGE
-                             ================================================= -->
+                        <!-- CONTENT -->
 
-                        <div class="mb-4">
+                        <div class="message-reply-field">
 
-                            <label asp-for="Content"
-                                   class="form-label">
+                            <div class="message-reply-label-row">
 
-                                Yanıtınız
+                                <label asp-for="Content"
+                                       class="message-reply-label">
 
-                            </label>
+                                    Yanıtınız
+
+                                </label>
+
+                                <span>
+                                    Güvenli mesaj
+                                </span>
+
+                            </div>
 
 
                             <textarea asp-for="Content"
-                                      class="form-control"
-                                      rows="6"
+                                      class="message-reply-textarea"
+                                      rows="8"
                                       placeholder="Yanıtınızı yazın..."></textarea>
 
 
                             <span asp-validation-for="Content"
-                                  class="text-danger">
+                                  class="message-reply-field-error">
                             </span>
 
                         </div>
 
 
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
+                        <!-- ACTIONS -->
 
-                        <div class="d-flex gap-2">
+                        <div class="message-reply-actions">
 
                             <button type="submit"
-                                    class="btn btn-primary">
+                                    class="message-reply-submit">
+
+                                <span aria-hidden="true">
+                                    ↩
+                                </span>
 
                                 Yanıtı Gönder
 
@@ -141,7 +355,7 @@
 
                             <a asp-controller="Message"
                                asp-action="Inbox"
-                               class="btn btn-outline-secondary">
+                               class="message-reply-cancel">
 
                                 Vazgeç
 
@@ -151,11 +365,97 @@
 
                     </form>
 
-                </div>
+                </section>
+
+
+                <!-- =================================================
+                     SIDE PANEL
+                     ================================================= -->
+
+                <aside class="message-reply-side">
+
+
+                    <section class="message-reply-side-card">
+
+                        <span class="message-reply-side-eyebrow">
+                            YANIT BİLGİLERİ
+                        </span>
+
+
+                        <h3>
+                            Yanıtınız doğrudan gönderilecek
+                        </h3>
+
+
+                        <p>
+                            Alıcı ve konu bilgileri mevcut mesajdan alınmıştır.
+                            Yanıt metninizi yazıp doğrudan gönderebilirsiniz.
+                        </p>
+
+
+                        <div class="message-reply-summary">
+
+
+                            <div class="message-reply-summary-item">
+
+                                <span>
+                                    ALICI
+                                </span>
+
+                                <strong>
+                                    @Model.ReceiverUserName
+                                </strong>
+
+                            </div>
+
+
+                            <div class="message-reply-summary-item">
+
+                                <span>
+                                    KONU
+                                </span>
+
+                                <strong>
+                                    @Model.Subject
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="message-reply-security">
+
+                        <div class="message-reply-security-icon"
+                             aria-hidden="true">
+
+                            🛡️
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Firma içi güvenli iletişim
+                            </strong>
+
+                            <p>
+                                Mesaj yalnızca yetkili firma kullanıcısına
+                                gönderilir ve sistem hareketi kayıt altında tutulur.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </aside>
 
             </div>
 
-        </div>
+        </main>
 
     </div>
 

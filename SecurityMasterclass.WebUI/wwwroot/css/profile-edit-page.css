@@ -1,0 +1,591 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   PROFILE EDIT PAGE
+   ========================================================= */
+
+.profile-edit-page {
+    --edit-bg: #f5f7fb;
+    --edit-surface: #ffffff;
+    --edit-surface-soft: #f8fafc;
+    --edit-text: #111827;
+    --edit-text-secondary: #64748b;
+    --edit-text-muted: #94a3b8;
+    --edit-border: #e5e7eb;
+    --edit-primary: #4f46e5;
+    --edit-primary-hover: #4338ca;
+    --edit-primary-soft: #eef2ff;
+    --edit-danger: #dc2626;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    min-height: calc(100vh - 115px);
+    padding: 42px 5vw 50px;
+    color: var(--edit-text);
+    background: radial-gradient( circle at top right, rgba(79, 70, 229, 0.07), transparent 30% ), var(--edit-bg);
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.profile-edit-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.profile-edit-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 26px;
+}
+
+
+.profile-edit-eyebrow,
+.profile-edit-card-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--edit-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+
+.profile-edit-header h1 {
+    margin: 0 0 8px;
+    color: var(--edit-text);
+    font-size: 38px;
+    font-weight: 760;
+    letter-spacing: -1.2px;
+}
+
+
+.profile-edit-header p {
+    margin: 0;
+    color: var(--edit-text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.profile-edit-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 17px;
+    color: var(--edit-text-secondary);
+    background: var(--edit-surface);
+    border: 1px solid var(--edit-border);
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+
+    .profile-edit-back-button:hover {
+        color: var(--edit-text);
+        border-color: #cbd5e1;
+        transform: translateY(-1px);
+    }
+
+
+/* =========================================================
+   MAIN GRID
+   ========================================================= */
+
+.profile-edit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.65fr);
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   MAIN FORM CARD
+   ========================================================= */
+
+.profile-edit-card {
+    padding: 30px;
+    background: var(--edit-surface);
+    border: 1px solid var(--edit-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.profile-edit-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--edit-border);
+}
+
+
+    .profile-edit-card-header h2 {
+        margin: 0 0 7px;
+        font-size: 21px;
+        font-weight: 730;
+        letter-spacing: -0.5px;
+    }
+
+
+    .profile-edit-card-header p {
+        max-width: 600px;
+        margin: 0;
+        color: var(--edit-text-secondary);
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+
+.profile-edit-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--edit-primary);
+    background: var(--edit-primary-soft);
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.profile-edit-form {
+    width: 100%;
+}
+
+
+.profile-edit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+
+.profile-edit-field {
+    margin-bottom: 20px;
+}
+
+
+.profile-edit-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--edit-text);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.profile-edit-input-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 52px;
+    background: #ffffff;
+    border: 1px solid var(--edit-border);
+    border-radius: 12px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+
+    .profile-edit-input-wrapper:hover {
+        border-color: #cbd5e1;
+    }
+
+
+    .profile-edit-input-wrapper:focus-within {
+        border-color: #818cf8;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+    }
+
+
+.profile-edit-input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    color: var(--edit-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.profile-edit-input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 15px 0 0;
+    color: var(--edit-text);
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+}
+
+
+    .profile-edit-input::placeholder {
+        color: #a7afbd;
+    }
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.profile-edit-validation {
+    margin-bottom: 20px;
+    color: var(--edit-danger);
+    font-size: 12px;
+}
+
+
+    .profile-edit-validation.validation-summary-valid {
+        display: none;
+    }
+
+
+    .profile-edit-validation ul {
+        margin-bottom: 0;
+        padding-left: 18px;
+    }
+
+
+.profile-edit-field-error {
+    display: block;
+    margin-top: 6px;
+    color: var(--edit-danger);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.profile-edit-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 23px;
+    border-top: 1px solid var(--edit-border);
+}
+
+
+.profile-edit-submit,
+.profile-edit-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+
+.profile-edit-submit {
+    color: #ffffff;
+    background: var(--edit-primary);
+    border: 1px solid var(--edit-primary);
+    cursor: pointer;
+}
+
+
+    .profile-edit-submit:hover {
+        color: #ffffff;
+        background: var(--edit-primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.18);
+    }
+
+
+.profile-edit-cancel {
+    color: var(--edit-text-secondary);
+    background: var(--edit-surface);
+    border: 1px solid var(--edit-border);
+}
+
+
+    .profile-edit-cancel:hover {
+        color: var(--edit-text);
+        border-color: #cbd5e1;
+    }
+
+
+/* =========================================================
+   SIDE PANEL
+   ========================================================= */
+
+.profile-edit-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+.profile-edit-side-card {
+    padding: 24px;
+    color: #ffffff;
+    background: radial-gradient( circle at 90% 10%, rgba(99, 102, 241, 0.25), transparent 30% ), linear-gradient( 145deg, #0f172a, #172033 55%, #1e293b );
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   SIDE HEADER
+   ========================================================= */
+
+.profile-edit-side-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+
+.profile-edit-side-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(165, 180, 252, 0.12);
+    border-radius: 11px;
+}
+
+
+.profile-edit-side-header span {
+    display: block;
+    margin-bottom: 4px;
+    color: #818cf8;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+
+.profile-edit-side-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SECURITY LIST
+   ========================================================= */
+
+.profile-edit-security-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.profile-edit-security-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 11px;
+}
+
+
+.profile-edit-security-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.13);
+    border-radius: 8px;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+
+.profile-edit-security-item strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #f8fafc;
+    font-size: 10px;
+}
+
+
+.profile-edit-security-item p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   INFO CARD
+   ========================================================= */
+
+.profile-edit-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    background: var(--edit-surface);
+    border: 1px solid var(--edit-border);
+    border-radius: 15px;
+}
+
+
+.profile-edit-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--edit-primary-soft);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+
+.profile-edit-info-card strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+
+.profile-edit-info-card p {
+    margin: 0;
+    color: var(--edit-text-secondary);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .profile-edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .profile-edit-side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .profile-edit-page {
+        padding: 25px 16px 35px;
+    }
+
+
+    .profile-edit-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    .profile-edit-back-button {
+        width: 100%;
+    }
+
+
+    .profile-edit-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+
+    .profile-edit-side {
+        display: flex;
+    }
+
+
+    .profile-edit-actions {
+        flex-direction: column;
+    }
+
+
+    .profile-edit-submit,
+    .profile-edit-cancel {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .profile-edit-header h1 {
+        font-size: 31px;
+    }
+
+
+    .profile-edit-card {
+        padding: 20px;
+    }
+
+
+    .profile-edit-card-header {
+        flex-direction: column;
+    }
+
+
+    .profile-edit-side-card {
+        padding: 20px;
+    }
+}

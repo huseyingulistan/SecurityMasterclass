@@ -1,0 +1,551 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   MESSAGE REPLY
+   ========================================================= */
+
+.message-reply-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+
+    .message-reply-page-header h1 {
+        margin: 0 0 7px;
+        color: var(--msg-text);
+        font-size: 36px;
+        font-weight: 760;
+        letter-spacing: -1.1px;
+    }
+
+
+    .message-reply-page-header p {
+        margin: 0;
+        color: var(--msg-text-secondary);
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   BACK
+   ========================================================= */
+
+.message-reply-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 15px;
+    color: var(--msg-text-secondary);
+    background: var(--msg-surface);
+    border: 1px solid var(--msg-border);
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+
+    .message-reply-back:hover {
+        color: var(--msg-primary);
+        border-color: #c7d2fe;
+        transform: translateX(-2px);
+    }
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.message-reply-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.message-reply-card {
+    background: var(--msg-surface);
+    border: 1px solid var(--msg-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+
+.message-reply-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 21px 24px;
+    background: linear-gradient( 180deg, #ffffff, #fbfcff );
+    border-bottom: 1px solid var(--msg-border);
+}
+
+
+.message-reply-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    color: var(--msg-primary);
+    background: var(--msg-primary-soft);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+.message-reply-card-header span,
+.message-reply-card-header strong {
+    display: block;
+}
+
+
+.message-reply-card-header span {
+    margin-bottom: 4px;
+    color: var(--msg-text-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+
+.message-reply-card-header strong {
+    color: var(--msg-text);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.message-reply-form {
+    padding: 26px;
+}
+
+
+.message-reply-field {
+    margin-bottom: 20px;
+}
+
+
+.message-reply-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+
+    .message-reply-label-row > span {
+        margin-bottom: 8px;
+        color: var(--msg-text-muted);
+        font-size: 9px;
+    }
+
+
+.message-reply-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--msg-text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.message-reply-input-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    background: #ffffff;
+    border: 1px solid var(--msg-border);
+    border-radius: 11px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .message-reply-input-wrapper:focus-within {
+        border-color: #818cf8;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.07);
+    }
+
+
+    .message-reply-input-wrapper.is-readonly {
+        background: #f8fafc;
+    }
+
+
+.message-reply-input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    color: var(--msg-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.message-reply-input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 14px 0 0;
+    color: var(--msg-text);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 12px;
+}
+
+
+    .message-reply-input[readonly] {
+        color: var(--msg-text-secondary);
+        cursor: default;
+    }
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.message-reply-textarea {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    padding: 17px;
+    color: var(--msg-text);
+    background: #ffffff;
+    border: 1px solid var(--msg-border);
+    border-radius: 12px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.7;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .message-reply-textarea:hover {
+        border-color: #cbd5e1;
+    }
+
+
+    .message-reply-textarea:focus {
+        border-color: #818cf8;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.07);
+    }
+
+
+    .message-reply-textarea::placeholder {
+        color: #a7afbd;
+    }
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.message-reply-validation {
+    margin-bottom: 20px;
+    color: #dc2626;
+    font-size: 11px;
+}
+
+
+    .message-reply-validation.validation-summary-valid {
+        display: none;
+    }
+
+
+    .message-reply-validation ul {
+        margin-bottom: 0;
+        padding-left: 18px;
+    }
+
+
+.message-reply-field-error {
+    display: block;
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.message-reply-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 6px;
+    padding-top: 22px;
+    border-top: 1px solid var(--msg-border);
+}
+
+
+.message-reply-submit,
+.message-reply-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 17px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.message-reply-submit {
+    color: #ffffff;
+    background: var(--msg-primary);
+    border: 1px solid var(--msg-primary);
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .message-reply-submit:hover {
+        background: var(--msg-primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.18);
+    }
+
+
+.message-reply-cancel {
+    color: var(--msg-text-secondary);
+    background: #ffffff;
+    border: 1px solid var(--msg-border);
+}
+
+
+    .message-reply-cancel:hover {
+        color: var(--msg-text);
+        border-color: #cbd5e1;
+    }
+
+
+/* =========================================================
+   SIDE
+   ========================================================= */
+
+.message-reply-side {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.message-reply-side-card {
+    padding: 23px;
+    color: #ffffff;
+    background: radial-gradient( circle at 90% 10%, rgba(99, 102, 241, 0.26), transparent 30% ), linear-gradient( 145deg, #0f172a, #172033 58%, #1e293b );
+    border-radius: 17px;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.07);
+}
+
+
+.message-reply-side-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: #818cf8;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+
+.message-reply-side-card h3 {
+    margin: 0 0 9px;
+    font-size: 17px;
+    font-weight: 720;
+    line-height: 1.35;
+}
+
+
+.message-reply-side-card > p {
+    margin: 0 0 20px;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.message-reply-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.message-reply-summary-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+}
+
+
+    .message-reply-summary-item span,
+    .message-reply-summary-item strong {
+        display: block;
+    }
+
+
+    .message-reply-summary-item span {
+        margin-bottom: 4px;
+        color: #64748b;
+        font-size: 7px;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+    }
+
+
+    .message-reply-summary-item strong {
+        color: #e2e8f0;
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+
+/* =========================================================
+   SECURITY
+   ========================================================= */
+
+.message-reply-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    background: var(--msg-surface);
+    border: 1px solid var(--msg-border);
+    border-radius: 14px;
+}
+
+
+.message-reply-security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--msg-primary-soft);
+    border-radius: 10px;
+}
+
+
+.message-reply-security strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--msg-text);
+    font-size: 10px;
+}
+
+
+.message-reply-security p {
+    margin: 0;
+    color: var(--msg-text-secondary);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .message-reply-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .message-reply-side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .message-reply-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    .message-reply-back {
+        width: 100%;
+    }
+
+
+    .message-reply-side {
+        display: flex;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .message-reply-page-header h1 {
+        font-size: 30px;
+    }
+
+
+    .message-reply-form {
+        padding: 20px;
+    }
+
+
+    .message-reply-card-header {
+        padding: 18px 20px;
+    }
+
+
+    .message-reply-actions {
+        flex-direction: column;
+    }
+
+
+    .message-reply-submit,
+    .message-reply-cancel {
+        width: 100%;
+    }
+
+
+    .message-reply-textarea {
+        min-height: 190px;
+    }
+}

@@ -4,141 +4,125 @@
     ViewData["Title"] = "Giriş Yap";
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-md-5">
-
-            <div class="card shadow">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/login-page.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         TITLE
-                         ===================================================== -->
+<div class="login-page">
 
-                    <h3 class="text-center mb-4">
-                        Giriş Yap
-                    </h3>
+    <div class="login-shell">
 
 
-                    <!-- =====================================================
-                         LOGIN FORM
-                         ===================================================== -->
+        <!-- =====================================================
+             LEFT SIDE
+             ===================================================== -->
 
-                    <form asp-controller="Login"
-                          asp-action="Index"
-                          method="post">
+        <section class="login-visual">
 
-                        @Html.AntiForgeryToken()
+            <div class="login-brand">
+
+                <div class="login-brand-icon"
+                     aria-hidden="true">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <div class="login-brand-name">
+                        SecurityMasterclass
+                    </div>
+
+                    <div class="login-brand-subtitle">
+                        Secure Workspace
+                    </div>
+
+                </div>
+
+            </div>
 
 
-                        <!-- VALIDATION SUMMARY -->
+            <div class="login-visual-content">
 
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
+                <span class="login-eyebrow">
+                    GÜVENLİ ÇALIŞMA ALANI
+                </span>
+
+
+                <h1>
+                    Güvenlik ve iletişim
+                    tek merkezde.
+                </h1>
+
+
+                <p>
+                    Firma kullanıcılarını yönetin,
+                    güvenli şekilde mesajlaşın ve
+                    sistem hareketlerini takip edin.
+                </p>
+
+
+                <div class="login-feature-list">
+
+                    <div class="login-feature">
+
+                        <div class="login-feature-number">
+                            01
                         </div>
 
+                        <div>
 
-                        <!-- USERNAME -->
+                            <strong>
+                                Güvenli Kimlik Doğrulama
+                            </strong>
 
-                        <div class="mb-3">
-
-                            <label asp-for="UserName"
-                                   class="form-label">
-
-                                Kullanıcı Adı
-
-                            </label>
-
-
-                            <input asp-for="UserName"
-                                   class="form-control"
-                                   autocomplete="username"
-                                   placeholder="Kullanıcı adınızı girin" />
-
-
-                            <span asp-validation-for="UserName"
-                                  class="text-danger">
+                            <span>
+                                ASP.NET Core Identity tabanlı giriş ve yetkilendirme.
                             </span>
 
                         </div>
 
-
-                        <!-- PASSWORD -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Password"
-                                   class="form-label">
-
-                                Şifre
-
-                            </label>
+                    </div>
 
 
-                            <input asp-for="Password"
-                                   type="password"
-                                   class="form-control"
-                                   autocomplete="current-password"
-                                   placeholder="Şifrenizi girin" />
+                    <div class="login-feature">
 
+                        <div class="login-feature-number">
+                            02
+                        </div>
 
-                            <span asp-validation-for="Password"
-                                  class="text-danger">
+                        <div>
+
+                            <strong>
+                                Tenant İzolasyonu
+                            </strong>
+
+                            <span>
+                                Firma kullanıcıları ve verileri birbirinden ayrılır.
                             </span>
 
                         </div>
 
+                    </div>
 
-                        <!-- LOGIN BUTTON -->
 
-                        <div class="d-grid">
+                    <div class="login-feature">
 
-                            <button type="submit"
-                                    class="btn btn-primary">
-
-                                Giriş Yap
-
-                            </button>
-
+                        <div class="login-feature-number">
+                            03
                         </div>
 
+                        <div>
 
-                        <!-- FORGOT PASSWORD -->
+                            <strong>
+                                Güvenlik Takibi
+                            </strong>
 
-                        <div class="text-center mt-3">
-
-                            <a asp-controller="Login"
-                               asp-action="ForgotPassword">
-
-                                Şifremi Unuttum?
-
-                            </a>
+                            <span>
+                                Audit Log ve Security Events ile kritik hareketleri izleyin.
+                            </span>
 
                         </div>
-
-                    </form>
-
-
-                    <!-- =====================================================
-                         REGISTER
-                         ===================================================== -->
-
-                    <div class="text-center mt-3">
-
-                        <span>
-                            Hesabın yok mu?
-                        </span>
-
-                        <a asp-controller="Register"
-                           asp-action="Index">
-
-                            Kayıt Ol
-
-                        </a>
 
                     </div>
 
@@ -146,7 +130,194 @@
 
             </div>
 
-        </div>
+
+            <div class="login-visual-footer">
+
+                <span class="login-status-dot"></span>
+
+                Güvenli bağlantı aktif
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             LOGIN FORM SIDE
+             ===================================================== -->
+
+        <section class="login-form-panel">
+
+            <div class="login-form-wrapper">
+
+
+                <div class="login-form-header">
+
+                    <span class="login-form-eyebrow">
+                        HOŞ GELDİNİZ
+                    </span>
+
+                    <h2>
+                        Hesabınıza giriş yapın
+                    </h2>
+
+                    <p>
+                        SecurityMasterclass çalışma alanınıza devam edin.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     LOGIN FORM
+                     ================================================= -->
+
+                <form asp-controller="Login"
+                      asp-action="Index"
+                      method="post"
+                      class="login-form">
+
+                    @Html.AntiForgeryToken()
+
+
+                    <!-- VALIDATION -->
+
+                    <div asp-validation-summary="All"
+                         class="login-validation">
+                    </div>
+
+
+                    <!-- USERNAME -->
+
+                    <div class="login-field">
+
+                        <label asp-for="UserName"
+                               class="login-label">
+                            Kullanıcı Adı
+                        </label>
+
+
+                        <div class="login-input-wrapper">
+
+                            <span class="login-input-icon"
+                                  aria-hidden="true">
+                                &#64;
+                            </span>
+
+
+                            <input asp-for="UserName"
+                                   class="login-input"
+                                   autocomplete="username"
+                                   placeholder="Kullanıcı adınızı girin" />
+
+                        </div>
+
+
+                        <span asp-validation-for="UserName"
+                              class="login-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="login-field">
+
+                        <div class="login-label-row">
+
+                            <label asp-for="Password"
+                                   class="login-label">
+                                Şifre
+                            </label>
+
+
+                            <a asp-controller="Login"
+                               asp-action="ForgotPassword"
+                               class="login-forgot-link">
+                                Şifremi unuttum
+                            </a>
+
+                        </div>
+
+
+                        <div class="login-input-wrapper">
+
+                            <span class="login-input-icon"
+                                  aria-hidden="true">
+                                •
+                            </span>
+
+
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="login-input"
+                                   autocomplete="current-password"
+                                   placeholder="Şifrenizi girin" />
+
+                        </div>
+
+
+                        <span asp-validation-for="Password"
+                              class="login-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button type="submit"
+                            class="login-submit-button">
+
+                        Giriş Yap
+
+                        <span aria-hidden="true">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- =================================================
+                     REGISTER
+                     ================================================= -->
+
+                <div class="login-register">
+
+                    <span>
+                        Henüz hesabınız yok mu?
+                    </span>
+
+                    <a asp-controller="Register"
+                       asp-action="Index">
+                        Hesap oluştur
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     SECURITY NOTE
+                     ================================================= -->
+
+                <div class="login-security-note">
+
+                    <span aria-hidden="true">
+                        🔒
+                    </span>
+
+                    <span>
+                        Oturum bilgileriniz güvenli şekilde korunmaktadır.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </div>
 

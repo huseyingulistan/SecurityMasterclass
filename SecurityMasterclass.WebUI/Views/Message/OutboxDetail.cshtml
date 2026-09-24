@@ -4,127 +4,414 @@
     ViewData["Title"] = "Gönderilen Mesaj Detayı";
 }
 
-<div class="container mt-5">
+<link rel="stylesheet"
+      href="~/css/message-inbox.css"
+      asp-append-version="true" />
 
-    <div class="row justify-content-center">
-
-        <div class="col-lg-9">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/message-detail.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         TITLE
-                         ===================================================== -->
+<div class="message-page">
 
-                    <h3 class="mb-4">
-                        Gönderilen Mesaj Detayı
-                    </h3>
+    <div class="message-layout">
 
 
-                    <!-- =====================================================
-                         SUBJECT
-                         ===================================================== -->
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
 
-                    <div class="mb-3">
+        <aside class="message-sidebar">
+
+
+            <!-- BRAND -->
+
+            <div class="message-sidebar-brand">
+
+                <div class="message-sidebar-brand-icon"
+                     aria-hidden="true">
+                    ✉
+                </div>
+
+                <div>
+
+                    <strong>
+                        Mesajlar
+                    </strong>
+
+                    <span>
+                        Secure Workspace
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW MESSAGE -->
+
+            <a asp-controller="Message"
+               asp-action="Create"
+               class="message-compose-button">
+
+                <span aria-hidden="true">
+                    +
+                </span>
+
+                Yeni Mesaj
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="message-sidebar-nav">
+
+
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   class="message-nav-item">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ↓
+                    </span>
+
+                    <span class="message-nav-text">
+                        Gelen Kutusu
+                    </span>
+
+                </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Outbox"
+                   class="message-nav-item active">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ↑
+                    </span>
+
+                    <span class="message-nav-text">
+                        Gönderilenler
+                    </span>
+
+                </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Starred"
+                   class="message-nav-item">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ★
+                    </span>
+
+                    <span class="message-nav-text">
+                        Yıldızlı
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- STATUS -->
+
+            <div class="message-sidebar-footer">
+
+                <div class="message-sidebar-status">
+
+                    <span class="message-sidebar-status-dot"></span>
+
+                    <div>
 
                         <strong>
-                            Konu:
+                            Mesaj sistemi aktif
                         </strong>
 
-                        <p class="mb-0">
-                            @Model.Subject
-                        </p>
+                        <span>
+                            SignalR bağlantısı hazır
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN
+             ===================================================== -->
+
+        <main class="message-main">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+                 ================================================= -->
+
+            <header class="message-detail-page-header">
+
+                <div>
+
+                    <span class="message-eyebrow">
+                        GÖNDERİLEN MESAJ
+                    </span>
+
+                    <h1>
+                        Mesaj Detayı
+                    </h1>
+
+                    <p>
+                        Gönderdiğiniz mesajın içeriğini ve okunma durumunu görüntüleyin.
+                    </p>
+
+                </div>
+
+
+                <a asp-controller="Message"
+                   asp-action="Outbox"
+                   class="message-detail-back">
+
+                    <span aria-hidden="true">
+                        ←
+                    </span>
+
+                    Gönderilenler
+
+                </a>
+
+            </header>
+
+
+            <!-- =================================================
+                 DETAIL CARD
+                 ================================================= -->
+
+            <section class="message-detail-card">
+
+
+                <!-- =================================================
+                     MESSAGE HEADER
+                     ================================================= -->
+
+                <div class="message-detail-header">
+
+
+                    <!-- ICON -->
+
+                    <div class="message-detail-avatar"
+                         aria-hidden="true">
+
+                        ↑
 
                     </div>
 
 
-                    <!-- =====================================================
-                         MESSAGE CONTENT
-                         ===================================================== -->
+                    <!-- SUBJECT / DATE -->
 
-                    <div class="mb-4">
+                    <div class="message-detail-identity">
 
-                        <strong>
-                            Mesaj:
-                        </strong>
+                        <div class="message-detail-sender">
 
-                        <div class="message-content
-                                    border
-                                    rounded
-                                    p-3
-                                    mt-2
-                                    bg-light">
+                            <span class="message-detail-label">
+                                GÖNDERİLEN MESAJ
+                            </span>
 
-                            @Model.Content
+                        </div>
+
+
+                        <h2>
+                            @Model.Subject
+                        </h2>
+
+
+                        <div class="message-detail-meta">
+
+                            <span>
+                                @Model.SentDate.ToString("dd.MM.yyyy")
+                            </span>
+
+                            <span class="message-detail-meta-dot">
+                                •
+                            </span>
+
+                            <span>
+                                @Model.SentDate.ToString("HH:mm")
+                            </span>
 
                         </div>
 
                     </div>
 
 
-                    <!-- =====================================================
-                         DATE
-                         ===================================================== -->
+                    <!-- STATUS -->
 
-                    <div class="mb-3">
-
-                        <strong>
-                            Tarih:
-                        </strong>
-
-                        <p class="mb-0">
-                            @Model.SentDate.ToString("dd.MM.yyyy HH:mm")
-                        </p>
-
-                    </div>
-
-
-                    <!-- =====================================================
-                         STATUS
-                         ===================================================== -->
-
-                    <div class="mb-4">
-
-                        <strong>
-                            Durum:
-                        </strong>
+                    <div>
 
                         @if (Model.IsRead)
                         {
-                            <span class="badge bg-success ms-2">
+                            <span class="message-detail-status">
+
+                                <span class="message-detail-status-dot"></span>
+
                                 Okundu
+
                             </span>
                         }
                         else
                         {
-                            <span class="badge bg-secondary ms-2">
+                            <span class="message-detail-pending-status">
+
+                                <span class="message-detail-pending-dot"></span>
+
                                 Okunmadı
+
                             </span>
                         }
 
                     </div>
 
+                </div>
 
-                    <!-- =====================================================
-                         ACTIONS
-                         ===================================================== -->
+
+                <!-- =================================================
+                     MESSAGE BODY
+                     ================================================= -->
+
+                <div class="message-detail-body">
+
+                    <div class="message-detail-body-label">
+
+                        <span>
+                            MESAJ
+                        </span>
+
+                    </div>
+
+
+                    <div class="message-detail-content">
+
+                        @Model.Content
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     DELIVERY INFORMATION
+                     ================================================= -->
+
+                <div class="message-delivery-grid">
+
+
+                    <div class="message-delivery-item">
+
+                        <span>
+                            GÖNDERİM TARİHİ
+                        </span>
+
+                        <strong>
+                            @Model.SentDate.ToString("dd.MM.yyyy")
+                        </strong>
+
+                    </div>
+
+
+                    <div class="message-delivery-item">
+
+                        <span>
+                            GÖNDERİM SAATİ
+                        </span>
+
+                        <strong>
+                            @Model.SentDate.ToString("HH:mm")
+                        </strong>
+
+                    </div>
+
+
+                    <div class="message-delivery-item">
+
+                        <span>
+                            DURUM
+                        </span>
+
+                        @if (Model.IsRead)
+                        {
+                            <strong class="message-delivery-success">
+                                Okundu
+                            </strong>
+                        }
+                        else
+                        {
+                            <strong class="message-delivery-pending">
+                                Okunmayı Bekliyor
+                            </strong>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACTIONS
+                     ================================================= -->
+
+                <div class="message-detail-actions">
 
                     <a asp-controller="Message"
                        asp-action="Outbox"
-                       class="btn btn-outline-secondary">
+                       class="message-detail-secondary">
 
-                        ← Giden Kutusuna Dön
+                        ← Gönderilenlere Dön
 
                     </a>
 
                 </div>
 
-            </div>
+            </section>
 
-        </div>
+
+            <!-- =================================================
+                 INFO
+                 ================================================= -->
+
+            <section class="message-detail-security">
+
+                <div class="message-detail-security-icon"
+                     aria-hidden="true">
+
+                    ✓
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Gönderim kaydı korunuyor
+                    </strong>
+
+                    <p>
+                        Mesajın gönderim tarihi ve okunma durumu
+                        sistem tarafından takip edilmektedir.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
 
     </div>
 

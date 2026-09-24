@@ -4,184 +4,408 @@
     ViewData["Title"] = "Profili Düzenle";
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-lg-7 col-md-9">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/profile-edit-page.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         TITLE
-                         ===================================================== -->
+<div class="profile-edit-page">
 
-                    <h3 class="mb-4">
-                        Profili Düzenle
-                    </h3>
+    <div class="profile-edit-container">
 
 
-                    <!-- =====================================================
-                         PROFILE UPDATE FORM
-                         ===================================================== -->
+        <!-- =====================================================
+             PAGE HEADER
+             ===================================================== -->
 
-                    <form asp-controller="Profile"
-                          asp-action="Edit"
-                          method="post">
+        <section class="profile-edit-header">
 
-                        @Html.AntiForgeryToken()
+            <div>
+
+                <span class="profile-edit-eyebrow">
+                    HESABIM
+                </span>
+
+                <h1>
+                    Profili Düzenle
+                </h1>
+
+                <p>
+                    Kişisel ve hesap bilgilerinizi güncelleyin.
+                </p>
+
+            </div>
 
 
-                        <!-- =================================================
-                             VALIDATION SUMMARY
-                             ================================================= -->
+            <a asp-controller="Profile"
+               asp-action="Index"
+               class="profile-edit-back-button">
 
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
-                        </div>
+                ← Profile Dön
+
+            </a>
+
+        </section>
 
 
-                        <!-- =================================================
-                             NAME
-                             ================================================= -->
+        <!-- =====================================================
+             CONTENT
+             ===================================================== -->
 
-                        <div class="mb-3">
+        <div class="profile-edit-grid">
+
+
+            <!-- =================================================
+                 FORM
+                 ================================================= -->
+
+            <section class="profile-edit-card">
+
+                <div class="profile-edit-card-header">
+
+                    <div>
+
+                        <span class="profile-edit-card-eyebrow">
+                            PROFİL BİLGİLERİ
+                        </span>
+
+                        <h2>
+                            Hesap Bilgileri
+                        </h2>
+
+                        <p>
+                            Aşağıdaki bilgileri güncelleyerek profilinizi
+                            güncel tutabilirsiniz.
+                        </p>
+
+                    </div>
+
+
+                    <div class="profile-edit-card-icon"
+                         aria-hidden="true">
+                        ◎
+                    </div>
+
+                </div>
+
+
+                <form asp-controller="Profile"
+                      asp-action="Edit"
+                      method="post"
+                      class="profile-edit-form">
+
+                    @Html.AntiForgeryToken()
+
+
+                    <!-- VALIDATION -->
+
+                    <div asp-validation-summary="All"
+                         class="profile-edit-validation">
+                    </div>
+
+
+                    <!-- NAME / SURNAME -->
+
+                    <div class="profile-edit-form-grid">
+
+
+                        <!-- NAME -->
+
+                        <div class="profile-edit-field">
 
                             <label asp-for="Name"
-                                   class="form-label">
-
+                                   class="profile-edit-label">
                                 Ad
-
                             </label>
 
 
-                            <input asp-for="Name"
-                                   class="form-control"
-                                   autocomplete="given-name"
-                                   placeholder="Adınızı girin" />
+                            <div class="profile-edit-input-wrapper">
+
+                                <span class="profile-edit-input-icon"
+                                      aria-hidden="true">
+                                    A
+                                </span>
+
+
+                                <input asp-for="Name"
+                                       class="profile-edit-input"
+                                       autocomplete="given-name"
+                                       placeholder="Adınızı girin" />
+
+                            </div>
 
 
                             <span asp-validation-for="Name"
-                                  class="text-danger">
+                                  class="profile-edit-field-error">
                             </span>
 
                         </div>
 
 
-                        <!-- =================================================
-                             SURNAME
-                             ================================================= -->
+                        <!-- SURNAME -->
 
-                        <div class="mb-3">
+                        <div class="profile-edit-field">
 
                             <label asp-for="Surname"
-                                   class="form-label">
-
+                                   class="profile-edit-label">
                                 Soyad
-
                             </label>
 
 
-                            <input asp-for="Surname"
-                                   class="form-control"
-                                   autocomplete="family-name"
-                                   placeholder="Soyadınızı girin" />
+                            <div class="profile-edit-input-wrapper">
+
+                                <span class="profile-edit-input-icon"
+                                      aria-hidden="true">
+                                    S
+                                </span>
+
+
+                                <input asp-for="Surname"
+                                       class="profile-edit-input"
+                                       autocomplete="family-name"
+                                       placeholder="Soyadınızı girin" />
+
+                            </div>
 
 
                             <span asp-validation-for="Surname"
-                                  class="text-danger">
+                                  class="profile-edit-field-error">
                             </span>
 
                         </div>
 
+                    </div>
 
-                        <!-- =================================================
-                             USERNAME
-                             ================================================= -->
 
-                        <div class="mb-3">
+                    <!-- USERNAME -->
 
-                            <label asp-for="UserName"
-                                   class="form-label">
+                    <div class="profile-edit-field">
 
-                                Kullanıcı Adı
+                        <label asp-for="UserName"
+                               class="profile-edit-label">
+                            Kullanıcı Adı
+                        </label>
 
-                            </label>
+
+                        <div class="profile-edit-input-wrapper">
+
+                            <span class="profile-edit-input-icon"
+                                  aria-hidden="true">
+                                &#64;
+                            </span>
 
 
                             <input asp-for="UserName"
-                                   class="form-control"
+                                   class="profile-edit-input"
                                    autocomplete="username"
                                    placeholder="Kullanıcı adınızı girin" />
-
-
-                            <span asp-validation-for="UserName"
-                                  class="text-danger">
-                            </span>
 
                         </div>
 
 
-                        <!-- =================================================
-                             EMAIL
-                             ================================================= -->
+                        <span asp-validation-for="UserName"
+                              class="profile-edit-field-error">
+                        </span>
 
-                        <div class="mb-3">
+                    </div>
 
-                            <label asp-for="Email"
-                                   class="form-label">
 
-                                Email
+                    <!-- EMAIL -->
 
-                            </label>
+                    <div class="profile-edit-field">
+
+                        <label asp-for="Email"
+                               class="profile-edit-label">
+                            Email Adresi
+                        </label>
+
+
+                        <div class="profile-edit-input-wrapper">
+
+                            <span class="profile-edit-input-icon"
+                                  aria-hidden="true">
+                                ✉
+                            </span>
 
 
                             <input asp-for="Email"
                                    type="email"
-                                   class="form-control"
+                                   class="profile-edit-input"
                                    autocomplete="email"
                                    placeholder="Email adresinizi girin" />
 
+                        </div>
 
-                            <span asp-validation-for="Email"
-                                  class="text-danger">
+
+                        <span asp-validation-for="Email"
+                              class="profile-edit-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="profile-edit-actions">
+
+                        <button type="submit"
+                                class="profile-edit-submit">
+
+                            Değişiklikleri Kaydet
+
+                            <span aria-hidden="true">
+                                →
                             </span>
 
+                        </button>
+
+
+                        <a asp-controller="Profile"
+                           asp-action="Index"
+                           class="profile-edit-cancel">
+
+                            Vazgeç
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================================
+                 SIDE PANEL
+                 ================================================= -->
+
+            <aside class="profile-edit-side">
+
+
+                <!-- SECURITY -->
+
+                <section class="profile-edit-side-card">
+
+                    <div class="profile-edit-side-header">
+
+                        <div class="profile-edit-side-icon"
+                             aria-hidden="true">
+                            🛡️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                HESAP GÜVENLİĞİ
+                            </span>
+
+                            <h3>
+                                Bilgilerinizi koruyun
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-edit-security-list">
+
+
+                        <div class="profile-edit-security-item">
+
+                            <span class="profile-edit-security-number">
+                                01
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Doğru bilgiler kullanın
+                                </strong>
+
+                                <p>
+                                    Hesap bilgilerinizin güncel olması
+                                    iletişim süreçlerini kolaylaştırır.
+                                </p>
+
+                            </div>
+
                         </div>
 
 
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
+                        <div class="profile-edit-security-item">
 
-                        <div class="d-flex gap-2">
+                            <span class="profile-edit-security-number">
+                                02
+                            </span>
 
-                            <button type="submit"
-                                    class="btn btn-primary">
+                            <div>
 
-                                Profili Güncelle
+                                <strong>
+                                    Email adresinizi kontrol edin
+                                </strong>
 
-                            </button>
+                                <p>
+                                    Hesap kurtarma işlemleri için erişebildiğiniz
+                                    bir email adresi kullanın.
+                                </p>
 
-
-                            <a asp-controller="Profile"
-                               asp-action="Index"
-                               class="btn btn-outline-secondary">
-
-                                Vazgeç
-
-                            </a>
+                            </div>
 
                         </div>
 
-                    </form>
 
-                </div>
+                        <div class="profile-edit-security-item">
 
-            </div>
+                            <span class="profile-edit-security-number">
+                                03
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Kullanıcı adınızı koruyun
+                                </strong>
+
+                                <p>
+                                    Giriş bilgilerinizin yalnızca size ait
+                                    olduğundan emin olun.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INFO -->
+
+                <section class="profile-edit-info-card">
+
+                    <div class="profile-edit-info-icon"
+                         aria-hidden="true">
+                        🔒
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Güvenli güncelleme
+                        </strong>
+
+                        <p>
+                            Profil değişiklikleri güvenli ve doğrulanmış
+                            bir oturum üzerinden gerçekleştirilir.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </aside>
 
         </div>
 

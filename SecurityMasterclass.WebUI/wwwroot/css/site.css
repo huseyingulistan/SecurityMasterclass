@@ -74,3 +74,17 @@ body {
     word-break: break-word;
     overflow-wrap: anywhere;
 }
+
+
+/* =========================================================
+   ASP.NET CORE VALIDATION SUMMARY
+   Strict CSP compatibility
+   ========================================================= */
+
+.validation-summary-valid {
+    display: none;
+}
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+}

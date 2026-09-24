@@ -13,304 +13,402 @@
     {
         currentFilter = "all";
     }
+
+    var totalCount =
+        Model?.Count ?? 0;
+
+    var unreadCount =
+        Model?.Count(x => !x.IsRead) ?? 0;
+
+    var starredCount =
+        Model?.Count(x => x.IsStarred) ?? 0;
 }
 
-<div class="container mt-5">
-
-    <!-- =====================================================
-         HEADER
-         ===================================================== -->
-
-    <div class="d-flex
-                justify-content-between
-                align-items-center
-                mb-4">
-
-        <h3 class="mb-0">
-            Gelen Kutusu
-        </h3>
-
-        <a asp-controller="Message"
-           asp-action="Create"
-           class="btn btn-primary">
-
-            Yeni Mesaj
-
-        </a>
-
-    </div>
+<link rel="stylesheet"
+      href="~/css/message-inbox.css"
+      asp-append-version="true" />
 
 
-    <!-- =====================================================
-         SUCCESS MESSAGE
-         ===================================================== -->
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success"
-             role="alert">
+<div class="message-page">
 
-            @TempData["SuccessMessage"]
-
-        </div>
-    }
+    <div class="message-layout">
 
 
-    <!-- =====================================================
-         SEARCH
-         ===================================================== -->
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
 
-    <form asp-controller="Message"
-          asp-action="Inbox"
-          method="get"
-          class="mb-3">
+        <aside class="message-sidebar">
 
-        <input type="hidden"
-               name="filter"
-               value="@currentFilter" />
 
-        <div class="input-group">
+            <!-- BRAND -->
 
-            <input type="search"
-                   name="search"
-                   class="form-control"
-                   placeholder="Gönderen veya konu ara..."
-                   value="@currentSearch"
-                   autocomplete="off" />
+            <div class="message-sidebar-brand">
 
-            <button type="submit"
-                    class="btn btn-outline-primary">
+                <div class="message-sidebar-brand-icon"
+                     aria-hidden="true">
+                    ✉
+                </div>
 
-                Ara
+                <div>
 
-            </button>
+                    <strong>
+                        Mesajlar
+                    </strong>
 
-            @if (!string.IsNullOrWhiteSpace(currentSearch))
-            {
+                    <span>
+                        Secure Workspace
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW MESSAGE -->
+
+            <a asp-controller="Message"
+               asp-action="Create"
+               class="message-compose-button">
+
+                <span aria-hidden="true">
+                    +
+                </span>
+
+                Yeni Mesaj
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="message-sidebar-nav">
+
+
                 <a asp-controller="Message"
                    asp-action="Inbox"
-                   asp-route-filter="@currentFilter"
-                   class="btn btn-outline-secondary">
+                   class="message-nav-item active">
 
-                    Temizle
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ↓
+                    </span>
+
+                    <span class="message-nav-text">
+                        Gelen Kutusu
+                    </span>
+
+                    @if (unreadCount > 0)
+                    {
+                        <span class="message-nav-count">
+                            @unreadCount
+                        </span>
+                    }
 
                 </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Outbox"
+                   class="message-nav-item">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ↑
+                    </span>
+
+                    <span class="message-nav-text">
+                        Gönderilenler
+                    </span>
+
+                </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Starred"
+                   class="message-nav-item">
+
+                    <span class="message-nav-icon"
+                          aria-hidden="true">
+                        ★
+                    </span>
+
+                    <span class="message-nav-text">
+                        Yıldızlı
+                    </span>
+
+                    @if (starredCount > 0)
+                    {
+                        <span class="message-nav-count">
+                            @starredCount
+                        </span>
+                    }
+
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR STATUS -->
+
+            <div class="message-sidebar-footer">
+
+                <div class="message-sidebar-status">
+
+                    <span class="message-sidebar-status-dot"></span>
+
+                    <div>
+
+                        <strong>
+                            Mesaj sistemi aktif
+                        </strong>
+
+                        <span>
+                            SignalR bağlantısı hazır
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+             ===================================================== -->
+
+        <main class="message-main">
+
+
+            <!-- HEADER -->
+
+            <header class="message-header">
+
+                <div>
+
+                    <span class="message-eyebrow">
+                        MESAJ MERKEZİ
+                    </span>
+
+                    <h1>
+                        Gelen Kutusu
+                    </h1>
+
+                    <p>
+                        Firmanızdaki kullanıcılarla gelen mesajları yönetin.
+                    </p>
+
+                </div>
+
+
+                <div class="message-header-stats">
+
+
+                    <div class="message-stat">
+
+                        <span>
+                            Toplam
+                        </span>
+
+                        <strong>
+                            @totalCount
+                        </strong>
+
+                    </div>
+
+
+                    <div class="message-stat">
+
+                        <span>
+                            Okunmamış
+                        </span>
+
+                        <strong>
+                            @unreadCount
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 SUCCESS MESSAGE
+                 ================================================= -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="message-success"
+                     role="alert">
+
+                    <span aria-hidden="true">
+                        ✓
+                    </span>
+
+                    <span>
+                        @TempData["SuccessMessage"]
+                    </span>
+
+                </div>
             }
 
-        </div>
-
-    </form>
-
-
-    <!-- =====================================================
-         FILTER
-         ===================================================== -->
-
-    <form asp-controller="Message"
-          asp-action="Inbox"
-          method="get"
-          class="mb-4">
-
-        <input type="hidden"
-               name="search"
-               value="@currentSearch" />
-
-        <div class="row g-2">
-
-            <div class="col-md-4">
-
-                <select name="filter"
-                        class="form-select">
-
-                    @if (currentFilter == "all")
-                    {
-                        <option value="all" selected>
-                            Tümü
-                        </option>
-                    }
-                    else
-                    {
-                        <option value="all">
-                            Tümü
-                        </option>
-                    }
-
-                    @if (currentFilter == "unread")
-                    {
-                        <option value="unread" selected>
-                            Okunmamış
-                        </option>
-                    }
-                    else
-                    {
-                        <option value="unread">
-                            Okunmamış
-                        </option>
-                    }
 
-                    @if (currentFilter == "read")
-                    {
-                        <option value="read" selected>
-                            Okunmuş
-                        </option>
-                    }
-                    else
-                    {
-                        <option value="read">
-                            Okunmuş
-                        </option>
-                    }
+            <!-- =================================================
+                 TOOLBAR
+                 ================================================= -->
 
-                    @if (currentFilter == "starred")
-                    {
-                        <option value="starred" selected>
-                            Yıldızlı
-                        </option>
-                    }
-                    else
-                    {
-                        <option value="starred">
-                            Yıldızlı
-                        </option>
-                    }
+            <section class="message-toolbar">
 
-                </select>
 
-            </div>
+                <!-- SEARCH -->
 
-            <div class="col-md-auto">
+                <form asp-controller="Message"
+                      asp-action="Inbox"
+                      method="get"
+                      class="message-search-form">
 
-                <button type="submit"
-                        class="btn btn-outline-primary">
+                    <input type="hidden"
+                           name="filter"
+                           value="@currentFilter" />
 
-                    Filtrele
 
-                </button>
+                    <div class="message-search">
 
-            </div>
+                        <span class="message-search-icon"
+                              aria-hidden="true">
+                            ⌕
+                        </span>
 
-        </div>
 
-    </form>
+                        <input type="search"
+                               name="search"
+                               value="@currentSearch"
+                               autocomplete="off"
+                               placeholder="Gönderen veya konu ara..." />
 
 
-    <!-- =====================================================
-         MESSAGE LIST
-         ===================================================== -->
-    @if (Model != null && Model.Any())
-    {
-        <div class="table-responsive">
+                        <button type="submit">
+                            Ara
+                        </button>
 
-            <table class="table
-                              table-bordered
-                              table-hover
-                              align-middle">
+                    </div>
 
-                <thead>
+                </form>
 
-                    <tr>
 
-                        <th>
-                            Gönderen
-                        </th>
+                @if (!string.IsNullOrWhiteSpace(currentSearch))
+                {
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       asp-route-filter="@currentFilter"
+                       class="message-clear-search">
 
-                        <th>
-                            Konu
-                        </th>
+                        Aramayı Temizle
 
-                        <th>
-                            Tarih
-                        </th>
+                    </a>
+                }
 
-                        <th>
-                            Durum
-                        </th>
+            </section>
 
-                        <th>
-                            İşlem
-                        </th>
 
-                    </tr>
+            <!-- =================================================
+                 FILTERS
+                 ================================================= -->
 
-                </thead>
+            <section class="message-filter-bar">
 
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   asp-route-search="@currentSearch"
+                   asp-route-filter="all"
+                   class="message-filter-chip @(currentFilter == "all" ? "active" : "")">
 
-                <tbody>
+                    Tümü
 
-                    @foreach (var item in Model)
-                    {
-                        <tr>
+                </a>
 
-                            <!-- SENDER -->
 
-                            <td>
-                                @item.SenderUserName
-                            </td>
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   asp-route-search="@currentSearch"
+                   asp-route-filter="unread"
+                   class="message-filter-chip @(currentFilter == "unread" ? "active" : "")">
 
+                    Okunmamış
 
-                            <!-- SUBJECT -->
+                </a>
 
-                            <td>
 
-                                <a asp-controller="Message"
-                                   asp-action="Detail"
-                                   asp-route-id="@item.MessageId">
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   asp-route-search="@currentSearch"
+                   asp-route-filter="read"
+                   class="message-filter-chip @(currentFilter == "read" ? "active" : "")">
 
-                                    @item.Subject
+                    Okunmuş
 
-                                </a>
+                </a>
 
-                            </td>
 
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   asp-route-search="@currentSearch"
+                   asp-route-filter="starred"
+                   class="message-filter-chip @(currentFilter == "starred" ? "active" : "")">
 
-                            <!-- DATE -->
+                    Yıldızlı
 
-                            <td>
-                                @item.SentDate.ToString("dd.MM.yyyy HH:mm")
-                            </td>
+                </a>
 
+            </section>
 
-                            <!-- STATUS -->
 
-                            <td>
+            <!-- =================================================
+                 MESSAGE LIST
+                 ================================================= -->
 
-                                @if (item.IsRead)
-                                {
-                                    <span class="badge bg-success">
-                                        Okundu
-                                    </span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-secondary">
-                                        Okunmadı
-                                    </span>
-                                }
+            <section class="message-list-container">
 
-                            </td>
 
+                <div class="message-list-header">
 
-                            <!-- ACTIONS -->
+                    <div>
 
-                            <td>
+                        <strong>
+                            Mesajlar
+                        </strong>
 
-                                <div class="d-flex
-                                                    flex-wrap
-                                                    gap-1">
+                        <span>
+                            @totalCount kayıt gösteriliyor
+                        </span>
 
+                    </div>
 
-                                    <!-- REPLY -->
+                </div>
 
-                                    <a asp-controller="Message"
-                                       asp-action="Reply"
-                                       asp-route-id="@item.MessageId"
-                                       class="btn btn-sm btn-primary">
 
-                                        Yanıtla
+                @if (Model != null && Model.Any())
+                {
+                    <div class="message-list">
 
-                                    </a>
+                        @foreach (var item in Model)
+                        {
+                            var senderInitial =
+                            !string.IsNullOrWhiteSpace(item.SenderUserName)
+                            ? item.SenderUserName.Substring(0, 1).ToUpper()
+                            : "?";
 
 
-                                    <!-- STAR -->
+                            <article class="message-item @(item.IsRead ? "" : "is-unread")">
+
+
+                                <!-- STAR -->
+
+                                <div class="message-star-column">
 
                                     <form asp-controller="Message"
                                           asp-action="ToggleStarInbox"
@@ -319,8 +417,9 @@
 
                                         @Html.AntiForgeryToken()
 
+
                                         <button type="submit"
-                                                class="btn btn-sm btn-warning"
+                                                class="message-star-button @(item.IsStarred ? "is-starred" : "")"
                                                 aria-label="Yıldız durumunu değiştir"
                                                 title="Yıldız durumunu değiştir">
 
@@ -341,8 +440,115 @@
 
                                     </form>
 
+                                </div>
 
-                                    <!-- DELETE -->
+
+                                <!-- AVATAR -->
+
+                                <div class="message-avatar">
+                                    @senderInitial
+                                </div>
+
+
+                                <!-- MESSAGE CONTENT -->
+
+                                <div class="message-content-area">
+
+                                    <div class="message-sender-row">
+
+                                        <strong>
+                                            @item.SenderUserName
+                                        </strong>
+
+
+                                        @if (!item.IsRead)
+                                        {
+                                            <span class="message-unread-badge">
+                                                Yeni
+                                            </span>
+                                        }
+
+                                    </div>
+
+
+                                    <a asp-controller="Message"
+                                       asp-action="Detail"
+                                       asp-route-id="@item.MessageId"
+                                       class="message-subject">
+
+                                        @item.Subject
+
+                                    </a>
+
+
+                                    <span class="message-date-mobile">
+                                        @item.SentDate.ToString("dd.MM.yyyy HH:mm")
+                                    </span>
+
+                                </div>
+
+
+                                <!-- DATE -->
+
+                                <div class="message-date">
+
+                                    <span>
+                                        @item.SentDate.ToString("dd.MM.yyyy")
+                                    </span>
+
+                                    <strong>
+                                        @item.SentDate.ToString("HH:mm")
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- STATUS -->
+
+                                <div class="message-status">
+
+                                    @if (item.IsRead)
+                                    {
+                                        <span class="message-status-badge is-read">
+                                            Okundu
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="message-status-badge is-unread">
+                                            Okunmadı
+                                        </span>
+                                    }
+
+                                </div>
+
+
+                                <!-- ACTIONS -->
+
+                                <div class="message-actions">
+
+
+                                    <a asp-controller="Message"
+                                       asp-action="Detail"
+                                       asp-route-id="@item.MessageId"
+                                       class="message-action-button"
+                                       title="Mesajı aç">
+
+                                        Aç
+
+                                    </a>
+
+
+                                    <a asp-controller="Message"
+                                       asp-action="Reply"
+                                       asp-route-id="@item.MessageId"
+                                       class="message-action-button"
+                                       title="Mesajı yanıtla">
+
+                                        Yanıtla
+
+                                    </a>
+
 
                                     <form asp-controller="Message"
                                           asp-action="DeleteFromInbox"
@@ -351,8 +557,9 @@
 
                                         @Html.AntiForgeryToken()
 
+
                                         <button type="submit"
-                                                class="btn btn-sm btn-danger">
+                                                class="message-delete-button">
 
                                             Sil
 
@@ -362,25 +569,59 @@
 
                                 </div>
 
-                            </td>
+                            </article>
+                        }
 
-                        </tr>
-                    }
+                    </div>
+                }
+                else
+                {
+                    <div class="message-empty-state">
 
-                </tbody>
+                        <div class="message-empty-icon"
+                             aria-hidden="true">
+                            ✉
+                        </div>
 
-            </table>
 
-        </div>
-    }
-    else
-    {
-        <div class="alert alert-light border"
-             role="status">
+                        <h3>
+                            Mesaj bulunamadı
+                        </h3>
 
-            Gelen kutusunda gösterilecek mesaj bulunamadı.
 
-        </div>
-    }
+                        <p>
+
+                            @if (!string.IsNullOrWhiteSpace(currentSearch))
+                            {
+                                <span>
+                                    Arama kriterlerinize uygun mesaj bulunamadı.
+                                </span>
+                            }
+                            else
+                            {
+                                <span>
+                                    Gelen kutunuzda şu anda gösterilecek mesaj bulunmuyor.
+                                </span>
+                            }
+
+                        </p>
+
+
+                        <a asp-controller="Message"
+                           asp-action="Create"
+                           class="message-empty-button">
+
+                            Yeni Mesaj Oluştur
+
+                        </a>
+
+                    </div>
+                }
+
+            </section>
+
+        </main>
+
+    </div>
 
 </div>

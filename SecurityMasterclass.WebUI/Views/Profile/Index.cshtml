@@ -2,91 +2,405 @@
 
 @{
     ViewData["Title"] = "Profilim";
+
+    var fullName = $"{Model.Name} {Model.Surname}".Trim();
+
+    var firstInitial =
+        !string.IsNullOrWhiteSpace(Model.Name)
+            ? Model.Name.Substring(0, 1).ToUpper()
+            : "";
+
+    var secondInitial =
+        !string.IsNullOrWhiteSpace(Model.Surname)
+            ? Model.Surname.Substring(0, 1).ToUpper()
+            : "";
+
+    var initials = $"{firstInitial}{secondInitial}";
 }
 
-<div class="container mt-5">
+<link rel="stylesheet"
+      href="~/css/profile-page.css"
+      asp-append-version="true" />
 
-    <div class="row justify-content-center">
 
-        <div class="col-lg-7 col-md-9">
+<div class="profile-page">
 
-            <div class="card shadow-sm border-0">
+    <div class="profile-container">
 
-                <div class="card-body p-4">
 
-                    <h3 class="mb-4">
-                        Profil Bilgilerim
-                    </h3>
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
 
-                    <div class="mb-3">
+        <section class="profile-header">
 
-                        <strong>
-                            Ad:
-                        </strong>
+            <div>
 
-                        <span>
-                            @Model.Name
+                <span class="profile-eyebrow">
+                    HESABIM
+                </span>
+
+                <h1>
+                    Profilim
+                </h1>
+
+                <p>
+                    Kişisel hesap bilgilerinizi görüntüleyin ve yönetin.
+                </p>
+
+            </div>
+
+
+            <div class="profile-header-actions">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="profile-secondary-button">
+
+                    ← Ana Sayfa
+
+                </a>
+
+
+                <a asp-controller="Profile"
+                   asp-action="Edit"
+                   class="profile-primary-button">
+
+                    Profili Düzenle
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PROFILE HERO
+             ===================================================== -->
+
+        <section class="profile-hero">
+
+            <div class="profile-avatar">
+                @initials
+            </div>
+
+
+            <div class="profile-identity">
+
+                <span class="profile-status">
+
+                    <span class="profile-status-dot"></span>
+
+                    Aktif Hesap
+
+                </span>
+
+
+                <h2>
+                    @fullName
+                </h2>
+
+
+                <p>
+                    &#64;@Model.UserName
+                </p>
+
+            </div>
+
+
+            <div class="profile-security">
+
+                <span class="profile-security-label">
+                    HESAP GÜVENLİĞİ
+                </span>
+
+                <strong>
+                    Güvenli oturum aktif
+                </strong>
+
+                <span>
+                    Hesabınız güvenli kimlik doğrulama sistemi ile korunuyor.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTENT GRID
+             ===================================================== -->
+
+        <div class="profile-grid">
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <section class="profile-card profile-information-card">
+
+                <div class="profile-card-header">
+
+                    <div>
+
+                        <span class="profile-card-eyebrow">
+                            HESAP BİLGİLERİ
                         </span>
+
+                        <h3>
+                            Kişisel Bilgiler
+                        </h3>
 
                     </div>
 
 
-                    <div class="mb-3">
+                    <div class="profile-card-icon"
+                         aria-hidden="true">
 
-                        <strong>
-                            Soyad:
-                        </strong>
-
-                        <span>
-                            @Model.Surname
-                        </span>
-
-                    </div>
-
-
-                    <div class="mb-3">
-
-                        <strong>
-                            Kullanıcı Adı:
-                        </strong>
-
-                        <span>
-                            @Model.UserName
-                        </span>
-
-                    </div>
-
-
-                    <div class="mb-3">
-
-                        <strong>
-                            Email:
-                        </strong>
-
-                        <span>
-                            @Model.Email
-                        </span>
-
-                    </div>
-
-
-                    <div class="mt-4">
-
-                        <a asp-controller="Profile"
-                           asp-action="Edit"
-                           class="btn btn-primary">
-
-                            Profili Düzenle
-
-                        </a>
+                        ◎
 
                     </div>
 
                 </div>
 
-            </div>
+
+                <div class="profile-info-list">
+
+
+                    <div class="profile-info-row">
+
+                        <div>
+
+                            <span class="profile-info-label">
+                                Ad
+                            </span>
+
+                            <strong>
+                                @Model.Name
+                            </strong>
+
+                        </div>
+
+                        <span class="profile-info-index">
+                            01
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info-row">
+
+                        <div>
+
+                            <span class="profile-info-label">
+                                Soyad
+                            </span>
+
+                            <strong>
+                                @Model.Surname
+                            </strong>
+
+                        </div>
+
+                        <span class="profile-info-index">
+                            02
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info-row">
+
+                        <div>
+
+                            <span class="profile-info-label">
+                                Kullanıcı Adı
+                            </span>
+
+                            <strong>
+                                @Model.UserName
+                            </strong>
+
+                        </div>
+
+                        <span class="profile-info-index">
+                            03
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info-row">
+
+                        <div>
+
+                            <span class="profile-info-label">
+                                Email
+                            </span>
+
+                            <strong>
+                                @Model.Email
+                            </strong>
+
+                        </div>
+
+                        <span class="profile-info-index">
+                            04
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY PANEL -->
+
+            <aside class="profile-card profile-side-card">
+
+                <div class="profile-card-header">
+
+                    <div>
+
+                        <span class="profile-card-eyebrow">
+                            GÜVENLİK
+                        </span>
+
+                        <h3>
+                            Hesap Koruması
+                        </h3>
+
+                    </div>
+
+
+                    <div class="profile-card-icon"
+                         aria-hidden="true">
+
+                        🛡️
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-security-list">
+
+
+                    <div class="profile-security-item">
+
+                        <div class="profile-security-item-icon">
+                            01
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Kimlik Doğrulama
+                            </strong>
+
+                            <span>
+                                Güvenli Identity altyapısı
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-security-item">
+
+                        <div class="profile-security-item-icon">
+                            02
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Oturum Güvenliği
+                            </strong>
+
+                            <span>
+                                Güvenli cookie ve oturum politikaları
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-security-item">
+
+                        <div class="profile-security-item-icon">
+                            03
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                İstek Koruması
+                            </strong>
+
+                            <span>
+                                Anti-forgery ve CSP koruması
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <a asp-controller="Profile"
+                   asp-action="Edit"
+                   class="profile-edit-card-button">
+
+                    Profil Bilgilerini Düzenle
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </aside>
 
         </div>
+
+
+        <!-- =====================================================
+             BOTTOM INFO
+             ===================================================== -->
+
+        <section class="profile-bottom-banner">
+
+            <div class="profile-bottom-icon"
+                 aria-hidden="true">
+
+                🔒
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Hesap bilgileriniz korunuyor
+                </strong>
+
+                <p>
+                    Kişisel bilgilerinizi güncel tutmanız hesap güvenliği
+                    ve iletişim süreçleri açısından önemlidir.
+                </p>
+
+            </div>
+
+        </section>
 
     </div>
 

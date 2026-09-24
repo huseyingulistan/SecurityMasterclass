@@ -4,245 +4,125 @@
     ViewData["Title"] = "Kayıt Ol";
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-md-6">
-
-            <div class="card shadow">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/register-page.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         TITLE
-                         ===================================================== -->
+<div class="register-page">
 
-                    <h3 class="text-center mb-4">
-                        Kayıt Ol
-                    </h3>
+    <div class="register-shell">
 
 
-                    <!-- =====================================================
-                         REGISTER FORM
-                         ===================================================== -->
+        <!-- =====================================================
+             LEFT PANEL
+             ===================================================== -->
 
-                    <form asp-controller="Register"
-                          asp-action="Index"
-                          method="post">
+        <section class="register-visual">
 
-                        @Html.AntiForgeryToken()
+            <div class="register-brand">
+
+                <div class="register-brand-icon"
+                     aria-hidden="true">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <div class="register-brand-name">
+                        SecurityMasterclass
+                    </div>
+
+                    <div class="register-brand-subtitle">
+                        Secure Workspace
+                    </div>
+
+                </div>
+
+            </div>
 
 
-                        <!-- =================================================
-                             VALIDATION SUMMARY
-                             ================================================= -->
+            <div class="register-visual-content">
 
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
+                <span class="register-eyebrow">
+                    GÜVENLİ ÇALIŞMA ALANI
+                </span>
+
+
+                <h1>
+                    Güvenli çalışma alanına katılın.
+                </h1>
+
+
+                <p>
+                    Hesabınızı oluşturun, firmanızdaki kullanıcılarla
+                    güvenli şekilde iletişim kurun ve organizasyon
+                    süreçlerinizi tek merkezden yönetin.
+                </p>
+
+
+                <div class="register-feature-list">
+
+
+                    <div class="register-feature">
+
+                        <div class="register-feature-number">
+                            01
                         </div>
 
+                        <div>
 
-                        <!-- =================================================
-                             NAME
-                             ================================================= -->
+                            <strong>
+                                Güvenli Hesap
+                            </strong>
 
-                        <div class="mb-3">
-
-                            <label asp-for="Name"
-                                   class="form-label">
-
-                                Ad
-
-                            </label>
-
-
-                            <input asp-for="Name"
-                                   class="form-control"
-                                   autocomplete="given-name"
-                                   placeholder="Adınızı girin" />
-
-
-                            <span asp-validation-for="Name"
-                                  class="text-danger">
+                            <span>
+                                Güçlü parola politikaları ve güvenli kimlik doğrulama.
                             </span>
 
                         </div>
 
-
-                        <!-- =================================================
-                             SURNAME
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Surname"
-                                   class="form-label">
-
-                                Soyad
-
-                            </label>
+                    </div>
 
 
-                            <input asp-for="Surname"
-                                   class="form-control"
-                                   autocomplete="family-name"
-                                   placeholder="Soyadınızı girin" />
+                    <div class="register-feature">
 
+                        <div class="register-feature-number">
+                            02
+                        </div>
 
-                            <span asp-validation-for="Surname"
-                                  class="text-danger">
+                        <div>
+
+                            <strong>
+                                Firma Bazlı Yapı
+                            </strong>
+
+                            <span>
+                                Kullanıcılar ve veriler organizasyon bazında ayrılır.
                             </span>
 
                         </div>
 
-
-                        <!-- =================================================
-                             USERNAME
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="UserName"
-                                   class="form-label">
-
-                                Kullanıcı Adı
-
-                            </label>
+                    </div>
 
 
-                            <input asp-for="UserName"
-                                   class="form-control"
-                                   autocomplete="username"
-                                   placeholder="Kullanıcı adınızı girin" />
+                    <div class="register-feature">
 
+                        <div class="register-feature-number">
+                            03
+                        </div>
 
-                            <span asp-validation-for="UserName"
-                                  class="text-danger">
+                        <div>
+
+                            <strong>
+                                Güvenlik İzleme
+                            </strong>
+
+                            <span>
+                                Kritik hareketler ve güvenlik olayları kayıt altında tutulur.
                             </span>
 
                         </div>
-
-
-                        <!-- =================================================
-                             EMAIL
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Email"
-                                   class="form-label">
-
-                                Email
-
-                            </label>
-
-
-                            <input asp-for="Email"
-                                   type="email"
-                                   class="form-control"
-                                   autocomplete="email"
-                                   placeholder="Email adresinizi girin" />
-
-
-                            <span asp-validation-for="Email"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             PASSWORD
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Password"
-                                   class="form-label">
-
-                                Şifre
-
-                            </label>
-
-
-                            <input asp-for="Password"
-                                   type="password"
-                                   class="form-control"
-                                   autocomplete="new-password"
-                                   placeholder="Şifrenizi girin" />
-
-
-                            <span asp-validation-for="Password"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             CONFIRM PASSWORD
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="ConfirmPassword"
-                                   class="form-label">
-
-                                Şifre Tekrar
-
-                            </label>
-
-
-                            <input asp-for="ConfirmPassword"
-                                   type="password"
-                                   class="form-control"
-                                   autocomplete="new-password"
-                                   placeholder="Şifrenizi tekrar girin" />
-
-
-                            <span asp-validation-for="ConfirmPassword"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             SUBMIT
-                             ================================================= -->
-
-                        <div class="d-grid">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-
-                                Kayıt Ol
-
-                            </button>
-
-                        </div>
-
-                    </form>
-
-
-                    <!-- =====================================================
-                         LOGIN LINK
-                         ===================================================== -->
-
-                    <div class="text-center mt-3">
-
-                        <span>
-                            Zaten hesabın var mı?
-                        </span>
-
-                        <a asp-controller="Login"
-                           asp-action="Index">
-
-                            Giriş Yap
-
-                        </a>
 
                     </div>
 
@@ -250,7 +130,353 @@
 
             </div>
 
-        </div>
+
+            <div class="register-visual-footer">
+
+                <span class="register-status-dot"></span>
+
+                Güvenli kayıt sistemi aktif
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             REGISTER PANEL
+             ===================================================== -->
+
+        <section class="register-form-panel">
+
+            <div class="register-form-wrapper">
+
+
+                <div class="register-form-header">
+
+                    <span class="register-form-eyebrow">
+                        HESAP OLUŞTUR
+                    </span>
+
+                    <h2>
+                        Kayıt olun
+                    </h2>
+
+                    <p>
+                        SecurityMasterclass hesabınızı oluşturmak için
+                        bilgilerinizi girin.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     REGISTER FORM
+                     ================================================= -->
+
+                <form asp-controller="Register"
+                      asp-action="Index"
+                      method="post"
+                      class="register-form">
+
+                    @Html.AntiForgeryToken()
+
+
+                    <!-- VALIDATION SUMMARY -->
+
+                    <div asp-validation-summary="All"
+                         class="register-validation">
+                    </div>
+
+
+                    <!-- NAME / SURNAME -->
+
+                    <div class="register-grid">
+
+
+                        <div class="register-field">
+
+                            <label asp-for="Name"
+                                   class="register-label">
+
+                                Ad
+
+                            </label>
+
+
+                            <div class="register-input-wrapper">
+
+                                <span class="register-input-icon"
+                                      aria-hidden="true">
+                                    A
+                                </span>
+
+
+                                <input asp-for="Name"
+                                       class="register-input"
+                                       autocomplete="given-name"
+                                       placeholder="Adınızı girin" />
+
+                            </div>
+
+
+                            <span asp-validation-for="Name"
+                                  class="register-field-error">
+                            </span>
+
+                        </div>
+
+
+                        <div class="register-field">
+
+                            <label asp-for="Surname"
+                                   class="register-label">
+
+                                Soyad
+
+                            </label>
+
+
+                            <div class="register-input-wrapper">
+
+                                <span class="register-input-icon"
+                                      aria-hidden="true">
+                                    S
+                                </span>
+
+
+                                <input asp-for="Surname"
+                                       class="register-input"
+                                       autocomplete="family-name"
+                                       placeholder="Soyadınızı girin" />
+
+                            </div>
+
+
+                            <span asp-validation-for="Surname"
+                                  class="register-field-error">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- USERNAME -->
+
+                    <div class="register-field">
+
+                        <label asp-for="UserName"
+                               class="register-label">
+
+                            Kullanıcı Adı
+
+                        </label>
+
+
+                        <div class="register-input-wrapper">
+
+                            <span class="register-input-icon"
+                                  aria-hidden="true">
+                                &#64;
+                            </span>
+
+
+                            <input asp-for="UserName"
+                                   class="register-input"
+                                   autocomplete="username"
+                                   placeholder="Kullanıcı adınızı girin" />
+
+                        </div>
+
+
+                        <span asp-validation-for="UserName"
+                              class="register-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="register-field">
+
+                        <label asp-for="Email"
+                               class="register-label">
+
+                            Email
+
+                        </label>
+
+
+                        <div class="register-input-wrapper">
+
+                            <span class="register-input-icon"
+                                  aria-hidden="true">
+                                ✉
+                            </span>
+
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="register-input"
+                                   autocomplete="email"
+                                   placeholder="Email adresinizi girin" />
+
+                        </div>
+
+
+                        <span asp-validation-for="Email"
+                              class="register-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PASSWORDS -->
+
+                    <div class="register-grid">
+
+
+                        <div class="register-field">
+
+                            <label asp-for="Password"
+                                   class="register-label">
+
+                                Şifre
+
+                            </label>
+
+
+                            <div class="register-input-wrapper">
+
+                                <span class="register-input-icon"
+                                      aria-hidden="true">
+                                    •
+                                </span>
+
+
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="register-input"
+                                       autocomplete="new-password"
+                                       placeholder="Şifrenizi girin" />
+
+                            </div>
+
+
+                            <span asp-validation-for="Password"
+                                  class="register-field-error">
+                            </span>
+
+                        </div>
+
+
+                        <div class="register-field">
+
+                            <label asp-for="ConfirmPassword"
+                                   class="register-label">
+
+                                Şifre Tekrar
+
+                            </label>
+
+
+                            <div class="register-input-wrapper">
+
+                                <span class="register-input-icon"
+                                      aria-hidden="true">
+                                    •
+                                </span>
+
+
+                                <input asp-for="ConfirmPassword"
+                                       type="password"
+                                       class="register-input"
+                                       autocomplete="new-password"
+                                       placeholder="Şifrenizi tekrar girin" />
+
+                            </div>
+
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="register-field-error">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD INFO -->
+
+                    <div class="register-password-note">
+
+                        <span aria-hidden="true">
+                            🔒
+                        </span>
+
+                        <span>
+                            Şifreniz büyük harf, küçük harf, rakam ve özel karakter içermelidir.
+                        </span>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit"
+                            class="register-submit-button">
+
+                        Hesap Oluştur
+
+                        <span aria-hidden="true">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- =================================================
+                     LOGIN
+                     ================================================= -->
+
+                <div class="register-login">
+
+                    <span>
+                        Zaten hesabınız var mı?
+                    </span>
+
+                    <a asp-controller="Login"
+                       asp-action="Index">
+
+                        Giriş yap
+
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     FOOTER
+                     ================================================= -->
+
+                <div class="register-security-note">
+
+                    <span aria-hidden="true">
+                        🛡️
+                    </span>
+
+                    <span>
+                        Hesap bilgileriniz güvenli şekilde korunmaktadır.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </div>
 
