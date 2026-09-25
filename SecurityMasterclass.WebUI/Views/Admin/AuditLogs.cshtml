@@ -18,12 +18,9 @@
         Model.Count(x => x.CreatedDate >= last24Hours);
 }
 
-
 <link rel="stylesheet"
       href="~/css/admin-audit-logs.css"
       asp-append-version="true" />
-
-
 
 
 <div id="adminAuditPage"
@@ -34,57 +31,71 @@
     <div class="admin-layout">
 
 
-        <!-- =====================================
+        <!-- =====================================================
              SIDEBAR
-             ===================================== -->
+             ===================================================== -->
         @await Html.PartialAsync("_AdminSidebar")
 
 
-        <!-- =====================================
-             MAIN CONTENT
-             ===================================== -->
+        <!-- =====================================================
+             MAIN
+             ===================================================== -->
 
         <main class="admin-main-content">
 
 
-            <!-- =================================
+            <!-- =================================================
                  HEADER
-                 ================================= -->
+                 ================================================= -->
 
-            <div class="page-header">
+            <header class="admin-audit-header">
 
 
-                <div>
+                <div class="admin-audit-header-content">
 
-                    <h2>
+                    <span class="admin-audit-eyebrow">
+                        SECURITY OPERATIONS
+                    </span>
+
+
+                    <h1>
                         Audit Logs
-                    </h2>
+                    </h1>
+
 
                     <p>
-                        Sistemde gerçekleşen kullanıcı ve yönetim hareketlerini inceleyin.
+                        Sistem içerisindeki kullanıcı hareketlerini,
+                        yönetim aksiyonlarını ve işlem sonuçlarını inceleyin.
                     </p>
 
                 </div>
 
 
-                <div class="page-actions">
+                <div class="admin-audit-header-actions">
 
 
                     <a asp-controller="Admin"
                        asp-action="Index"
-                       class="admin-button">
+                       class="admin-audit-back">
 
-                        ← Dashboard'a Dön
+                        <span aria-hidden="true">
+                            ←
+                        </span>
+
+                        Dashboard
 
                     </a>
 
 
                     <button id="themeToggle"
                             type="button"
-                            class="theme-toggle">
+                            class="admin-audit-theme">
 
-                        <span id="themeIcon">
-                            ☀️
+                        <span id="themeIcon"
+                              aria-hidden="true">
+
+                            ☀
+
                         </span>
 
                         <span id="themeText">
@@ -93,157 +104,197 @@
 
                     </button>
 
-
                 </div>
 
-            </div>
+            </header>
 
 
-            <!-- =================================
-                 SUMMARY CARDS
-                 ================================= -->
+            <!-- =================================================
+                 STATS
+                 ================================================= -->
 
-            <div class="row g-4">
+            <section class="admin-audit-stats">
 
 
                 <!-- TOTAL -->
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-audit-stat-card">
 
-                    <div class="audit-stat-card">
+                    <div class="admin-audit-stat-top">
 
-                        <div class="audit-stat-label">
-                            Toplam Audit Log
+                        <div class="admin-audit-stat-icon is-total">
+                            A
                         </div>
 
-                        <div class="audit-stat-value metric-info">
-                            @totalLogs
-                        </div>
-
-                        <div class="audit-stat-description">
-                            Sistemde kayıt altına alınan tüm işlemler
-                        </div>
+                        <span>
+                            TOPLAM KAYIT
+                        </span>
 
                     </div>
 
-                </div>
+
+                    <strong>
+                        @totalLogs
+                    </strong>
+
+
+                    <p>
+                        Sistemde kayıt altına alınan tüm işlemler
+                    </p>
+
+                </article>
 
 
                 <!-- SUCCESS -->
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-audit-stat-card">
 
-                    <div class="audit-stat-card">
+                    <div class="admin-audit-stat-top">
 
-                        <div class="audit-stat-label">
-                            Başarılı İşlem
+                        <div class="admin-audit-stat-icon is-success">
+                            ✓
                         </div>
 
-                        <div class="audit-stat-value metric-success">
-                            @successfulLogs
-                        </div>
-
-                        <div class="audit-stat-description">
-                            Başarıyla tamamlanan işlemler
-                        </div>
+                        <span>
+                            BAŞARILI
+                        </span>
 
                     </div>
 
-                </div>
+
+                    <strong class="is-success-text">
+                        @successfulLogs
+                    </strong>
+
+
+                    <p>
+                        Başarıyla tamamlanan sistem hareketleri
+                    </p>
+
+                </article>
 
 
                 <!-- FAILED -->
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-audit-stat-card">
 
-                    <div class="audit-stat-card">
+                    <div class="admin-audit-stat-top">
 
-                        <div class="audit-stat-label">
-                            Başarısız İşlem
+                        <div class="admin-audit-stat-icon is-danger">
+                            !
                         </div>
 
-                        <div class="audit-stat-value metric-danger">
-                            @failedLogs
-                        </div>
-
-                        <div class="audit-stat-description">
-                            Başarısız veya reddedilen işlemler
-                        </div>
+                        <span>
+                            BAŞARISIZ
+                        </span>
 
                     </div>
 
-                </div>
+
+                    <strong class="is-danger-text">
+                        @failedLogs
+                    </strong>
+
+
+                    <p>
+                        Başarısız veya reddedilen sistem işlemleri
+                    </p>
+
+                </article>
 
 
                 <!-- LAST 24 HOURS -->
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-audit-stat-card">
 
-                    <div class="audit-stat-card">
+                    <div class="admin-audit-stat-top">
 
-                        <div class="audit-stat-label">
-                            Son 24 Saat
+                        <div class="admin-audit-stat-icon is-warning">
+                            24
                         </div>
 
-                        <div class="audit-stat-value metric-warning">
-                            @last24HourLogs
-                        </div>
-
-                        <div class="audit-stat-description">
-                            Son 24 saatte oluşan hareketler
-                        </div>
+                        <span>
+                            SON 24 SAAT
+                        </span>
 
                     </div>
 
-                </div>
+
+                    <strong class="is-warning-text">
+                        @last24HourLogs
+                    </strong>
 
 
-            </div>
+                    <p>
+                        Son 24 saat içerisinde oluşturulan kayıtlar
+                    </p>
+
+                </article>
+
+            </section>
 
 
-            <!-- =================================
-                 AUDIT LOG TABLE
-                 ================================= -->
+            <!-- =================================================
+                 AUDIT TABLE
+                 ================================================= -->
 
-            <div class="audit-table-card">
+            <section class="admin-audit-table-card">
 
 
-                <div class="table-card-header">
+                <!-- TABLE HEADER -->
+
+                <div class="admin-audit-table-header">
 
 
                     <div>
 
-                        <div class="table-card-title">
-                            Sistem Hareketleri
-                        </div>
+                        <span class="admin-audit-table-eyebrow">
+                            ACTIVITY MONITOR
+                        </span>
 
-                        <div class="table-card-subtitle">
-                            Kullanıcı işlemleri, giriş hareketleri ve yönetim aksiyonları.
-                        </div>
+
+                        <h2>
+                            Sistem Hareketleri
+                        </h2>
+
+
+                        <p>
+                            Kullanıcı işlemleri, giriş hareketleri ve
+                            yönetim aksiyonları.
+                        </p>
 
                     </div>
 
 
                     <!-- SEARCH -->
 
-                    <input id="auditSearch"
-                           type="text"
-                           class="audit-search"
-                           placeholder="Kullanıcı, işlem, IP veya açıklama ara..." />
+                    <div class="admin-audit-search-wrapper">
 
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+
+
+                        <input id="auditSearch"
+                               type="search"
+                               class="admin-audit-search"
+                               autocomplete="off"
+                               placeholder="Kullanıcı, işlem, IP veya açıklama ara..." />
+
+                    </div>
 
                 </div>
 
 
+                <!-- =================================================
+                     TABLE
+                     ================================================= -->
                 @if (Model.Any())
                 {
-
-                    <div class="table-responsive">
-
+                    <div class="admin-audit-table-responsive">
 
                         <table id="auditTable"
-                               class="table audit-table">
-
+                               class="admin-audit-table">
 
                             <thead>
 
@@ -288,18 +339,24 @@
 
                             <tbody>
 
-
                                 @foreach (var item in Model)
                                 {
+                                    var userInitial =
+                                    !string.IsNullOrWhiteSpace(item.UserName)
+                                    ? item.UserName.Substring(0, 1).ToUpper()
+                                    : "?";
+
 
                                     <tr>
 
 
                                         <!-- ID -->
 
-                                        <td class="audit-id">
+                                        <td>
 
-                                            #@item.AuditLogId
+                                            <span class="admin-audit-id">
+                                                #@item.AuditLogId
+                                            </span>
 
                                         </td>
 
@@ -308,9 +365,18 @@
 
                                         <td>
 
-                                            <strong>
-                                                @item.UserName
-                                            </strong>
+                                            <div class="admin-audit-user">
+
+                                                <div class="admin-audit-user-avatar">
+                                                    @userInitial
+                                                </div>
+
+
+                                                <strong>
+                                                    @item.UserName
+                                                </strong>
+
+                                            </div>
 
                                         </td>
 
@@ -319,25 +385,31 @@
 
                                         <td>
 
-                                            @item.Action
+                                            <span class="admin-audit-action">
+                                                @item.Action
+                                            </span>
 
                                         </td>
 
 
                                         <!-- CONTROLLER -->
 
-                                        <td class="audit-controller">
+                                        <td>
 
-                                            @item.ControllerName
+                                            <span class="admin-audit-controller">
+                                                @item.ControllerName
+                                            </span>
 
                                         </td>
 
 
                                         <!-- IP -->
 
-                                        <td class="audit-ip">
+                                        <td>
 
-                                            @item.IpAddress
+                                            <span class="admin-audit-ip">
+                                                @item.IpAddress
+                                            </span>
 
                                         </td>
 
@@ -346,7 +418,17 @@
 
                                         <td>
 
-                                            @item.CreatedDate.ToString("dd.MM.yyyy HH:mm:ss")
+                                            <div class="admin-audit-date">
+
+                                                <strong>
+                                                    @item.CreatedDate.ToString("dd.MM.yyyy")
+                                                </strong>
+
+                                                <span>
+                                                    @item.CreatedDate.ToString("HH:mm:ss")
+                                                </span>
+
+                                            </div>
 
                                         </td>
 
@@ -357,24 +439,23 @@
 
                                             @if (item.IsSuccess)
                                             {
+                                                <span class="admin-audit-status is-success">
 
-                                                <span class="badge bg-success">
+                                                    <span></span>
 
                                                     Başarılı
 
                                                 </span>
-
                                             }
-
                                             else
                                             {
+                                                <span class="admin-audit-status is-danger">
 
-                                                <span class="badge bg-danger">
+                                                    <span></span>
 
                                                     Başarısız
 
                                                 </span>
-
                                             }
 
                                     </td>
@@ -382,72 +463,151 @@
 
                                     <!-- DESCRIPTION -->
 
-                                    <td class="audit-description">
+                                    <td>
 
-                                        @(string.IsNullOrWhiteSpace(item.Description)
-                                                                            ? "-"
-                                                                            : item.Description)
+                                        <span class="admin-audit-description">
 
-                                </td>
+                                            @(string.IsNullOrWhiteSpace(item.Description)
+                                                                                    ? "-"
+                                                                                    : item.Description)
 
+                                    </span>
+
+                                        </td>
 
                                     </tr>
-
                                                         }
-
 
                             </tbody>
 
-
                         </table>
 
-
                     </div>
-
                 }
-
                 else
                 {
+                    <div class="admin-audit-empty-state">
 
-                    <div class="empty-state">
+                        <div class="admin-audit-empty-icon"
+                             aria-hidden="true">
 
-                        <div class="empty-state-icon">
-                            📋
+                            A
+
                         </div>
 
-                        <div>
-                            Henüz Audit Log bulunmuyor.
-                        </div>
+
+                        <span>
+                            AUDIT LOGS
+                        </span>
+
+
+                        <h3>
+                            Henüz kayıt bulunmuyor
+                        </h3>
+
+
+                        <p>
+                            Sistem hareketleri oluştuğunda
+                            bu alanda görüntülenecektir.
+                        </p>
 
                     </div>
-
                 }
 
 
-                <!-- SEARCH NO RESULT -->
+                <!-- =================================================
+                     SEARCH EMPTY
+                     ================================================= -->
 
                 <div id="noSearchResult"
-                     class="empty-state d-none">
+                     class="admin-audit-empty-state d-none">
 
-                    <div class="empty-state-icon">
-                        🔎
+                    <div class="admin-audit-empty-icon"
+                         aria-hidden="true">
+
+                        ?
+
                     </div>
 
-                    <div>
-                        Aramanızla eşleşen Audit Log bulunamadı.
-                    </div>
+
+                    <span>
+                        SEARCH
+                    </span>
+
+
+                    <h3>
+                        Eşleşen kayıt bulunamadı
+                    </h3>
+
+
+                    <p>
+                        Arama kriterlerinize uygun bir Audit Log bulunamadı.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 INFO
+                 ================================================= -->
+
+            <section class="admin-audit-info">
+
+                <div class="admin-audit-info-icon"
+                     aria-hidden="true">
+
+                    S
 
                 </div>
 
 
-            </div>
+                <div>
 
+                    <span>
+                        AUDIT TRAIL
+                    </span>
+
+                    <strong>
+                        Sistem hareketleri kayıt altında tutulur.
+                    </strong>
+
+                    <p>
+                        Audit kayıtları; işlem türü, kullanıcı,
+                        controller, IP adresi, tarih ve işlem sonucunun
+                        incelenebilmesini sağlar.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="admin-audit-footer">
+
+                <div>
+
+                    <span class="admin-audit-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+
+                <span>
+                    Administration / Audit Logs
+                </span>
+
+            </footer>
 
         </main>
 
-
     </div>
-
 
 </div>
 

@@ -25,92 +25,161 @@
         <aside class="message-sidebar">
 
 
-            <div class="message-sidebar-brand">
+            <div class="message-sidebar-top">
 
-                <div class="message-sidebar-brand-icon"
-                     aria-hidden="true">
-                    ✉
+
+                <!-- BRAND -->
+
+                <div class="message-sidebar-brand">
+
+                    <div class="message-sidebar-brand-icon"
+                         aria-hidden="true">
+
+                        S
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            SecurityMasterclass
+                        </strong>
+
+                        <span>
+                            Secure Communication
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <div>
 
-                    <strong>
-                        Mesajlar
-                    </strong>
+                <!-- NEW MESSAGE -->
 
-                    <span>
-                        Secure Workspace
+                <a asp-controller="Message"
+                   asp-action="Create"
+                   class="message-compose-button message-compose-button-active">
+
+                    <span aria-hidden="true">
+                        +
                     </span>
 
-                </div>
+                    Yeni Mesaj
+
+                </a>
+
+
+                <!-- NAVIGATION -->
+
+                <nav class="message-sidebar-nav">
+
+
+                    <span class="message-nav-label">
+                        MESAJLAR
+                    </span>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ↓
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gelen Kutusu
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Outbox"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ↑
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gönderilenler
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Starred"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ★
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Yıldızlı
+                        </span>
+
+                    </a>
+
+
+                    <span class="message-nav-label message-nav-second-label">
+                        ÇALIŞMA ALANI
+                    </span>
+
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ◫
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Ana Sayfa
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Profile"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ◎
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Profilim
+                        </span>
+
+                    </a>
+
+                </nav>
 
             </div>
 
 
-            <a asp-controller="Message"
-               asp-action="Create"
-               class="message-compose-button">
-
-                <span aria-hidden="true">
-                    +
-                </span>
-
-                Yeni Mesaj
-
-            </a>
-
-
-            <nav class="message-sidebar-nav">
-
-                <a asp-controller="Message"
-                   asp-action="Inbox"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↓
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gelen Kutusu
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Outbox"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↑
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gönderilenler
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Starred"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ★
-                    </span>
-
-                    <span class="message-nav-text">
-                        Yıldızlı
-                    </span>
-
-                </a>
-
-            </nav>
-
+            <!-- SIDEBAR FOOTER -->
 
             <div class="message-sidebar-footer">
 
@@ -125,7 +194,7 @@
                         </strong>
 
                         <span>
-                            SignalR bağlantısı hazır
+                            Güvenli iletişim hazır
                         </span>
 
                     </div>
@@ -148,20 +217,24 @@
                  HEADER
                  ================================================= -->
 
-            <header class="message-create-page-header">
+            <header class="message-create-header">
+
 
                 <div>
 
                     <span class="message-eyebrow">
-                        MESAJ MERKEZİ
+                        SECURE COMMUNICATION
                     </span>
+
 
                     <h1>
                         Yeni Mesaj
                     </h1>
 
+
                     <p>
-                        Firmanızdaki bir kullanıcıya güvenli mesaj gönderin.
+                        Firmanızdaki başka bir kullanıcıya
+                        güvenli mesaj gönderin.
                     </p>
 
                 </div>
@@ -183,14 +256,14 @@
 
 
             <!-- =================================================
-                 GRID
+                 CONTENT
                  ================================================= -->
 
-            <div class="message-create-grid">
+            <div class="message-create-layout">
 
 
                 <!-- =================================================
-                     FORM CARD
+                     FORM AREA
                      ================================================= -->
 
                 <section class="message-create-card">
@@ -198,23 +271,28 @@
 
                     <div class="message-create-card-header">
 
-                        <div class="message-create-card-icon"
-                             aria-hidden="true">
-
-                            ✉
-
-                        </div>
-
 
                         <div>
 
                             <span>
-                                YENİ MESAJ
+                                MESAJ OLUŞTUR
                             </span>
 
                             <h2>
-                                Mesajınızı oluşturun
+                                Mesaj bilgileri
                             </h2>
+
+                            <p>
+                                Alıcıyı belirleyin, konu ekleyin ve mesajınızı yazın.
+                            </p>
+
+                        </div>
+
+
+                        <div class="message-create-card-icon"
+                             aria-hidden="true">
+
+                            ✉
 
                         </div>
 
@@ -229,18 +307,14 @@
                         @Html.AntiForgeryToken()
 
 
-                        <!-- =================================================
-                             VALIDATION
-                             ================================================= -->
+                        <!-- VALIDATION -->
 
                         <div asp-validation-summary="All"
                              class="message-create-validation">
                         </div>
 
 
-                        <!-- =================================================
-                             RECEIVER
-                             ================================================= -->
+                        <!-- RECEIVER -->
 
                         <div class="message-create-field">
 
@@ -256,14 +330,16 @@
 
                                 <span class="message-create-input-icon"
                                       aria-hidden="true">
+
                                     &#64;
+
                                 </span>
 
 
                                 <input asp-for="ReceiverUserName"
                                        class="message-create-input"
-                                       placeholder="Örn: roletest1"
-                                       autocomplete="off" />
+                                       autocomplete="off"
+                                       placeholder="Örn: roletest1" />
 
                             </div>
 
@@ -275,9 +351,7 @@
                         </div>
 
 
-                        <!-- =================================================
-                             SUBJECT
-                             ================================================= -->
+                        <!-- SUBJECT -->
 
                         <div class="message-create-field">
 
@@ -293,14 +367,16 @@
 
                                 <span class="message-create-input-icon"
                                       aria-hidden="true">
+
                                     #
+
                                 </span>
 
 
                                 <input asp-for="Subject"
                                        class="message-create-input"
-                                       placeholder="Mesaj konusu"
-                                       autocomplete="off" />
+                                       autocomplete="off"
+                                       placeholder="Mesaj konusu" />
 
                             </div>
 
@@ -312,9 +388,7 @@
                         </div>
 
 
-                        <!-- =================================================
-                             CONTENT
-                             ================================================= -->
+                        <!-- CONTENT -->
 
                         <div class="message-create-field">
 
@@ -329,7 +403,7 @@
 
 
                                 <span>
-                                    Firma içi güvenli mesaj
+                                    Güvenli firma içi iletişim
                                 </span>
 
                             </div>
@@ -337,7 +411,7 @@
 
                             <textarea asp-for="Content"
                                       class="message-create-textarea"
-                                      rows="9"
+                                      rows="10"
                                       placeholder="Mesajınızı yazın..."></textarea>
 
 
@@ -348,20 +422,19 @@
                         </div>
 
 
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
+                        <!-- ACTIONS -->
 
                         <div class="message-create-actions">
+
 
                             <button type="submit"
                                     class="message-create-submit">
 
-                                <span aria-hidden="true">
-                                    ↑
-                                </span>
-
                                 Mesaj Gönder
+
+                                <span aria-hidden="true">
+                                    →
+                                </span>
 
                             </button>
 
@@ -382,13 +455,14 @@
 
 
                 <!-- =================================================
-                     RIGHT SIDE
+                     SIDE AREA
                      ================================================= -->
 
                 <aside class="message-create-side">
 
 
                     <section class="message-create-side-card">
+
 
                         <span class="message-create-side-eyebrow">
                             GÜVENLİ İLETİŞİM
@@ -401,8 +475,8 @@
 
 
                         <p>
-                            Mesajlar yalnızca aynı firma içerisindeki
-                            aktif kullanıcılar arasında gönderilebilir.
+                            Mesajlar firma sınırları içerisinde,
+                            yetkilendirme kontrollerinden geçirilerek gönderilir.
                         </p>
 
 
@@ -411,7 +485,7 @@
 
                             <div class="message-create-feature">
 
-                                <span class="message-create-feature-number">
+                                <span>
                                     01
                                 </span>
 
@@ -423,7 +497,7 @@
 
                                     <p>
                                         Farklı firmalardaki kullanıcılar arasında
-                                        mesajlaşma engellenir.
+                                        mesaj gönderimi engellenir.
                                     </p>
 
                                 </div>
@@ -433,19 +507,19 @@
 
                             <div class="message-create-feature">
 
-                                <span class="message-create-feature-number">
+                                <span>
                                     02
                                 </span>
 
                                 <div>
 
                                     <strong>
-                                        Canlı bildirim
+                                        Gerçek zamanlı bildirim
                                     </strong>
 
                                     <p>
                                         Yeni mesajlar SignalR üzerinden
-                                        gerçek zamanlı bildirilebilir.
+                                        anlık olarak iletilebilir.
                                     </p>
 
                                 </div>
@@ -455,7 +529,7 @@
 
                             <div class="message-create-feature">
 
-                                <span class="message-create-feature-number">
+                                <span>
                                     03
                                 </span>
 
@@ -466,8 +540,8 @@
                                     </strong>
 
                                     <p>
-                                        Gönderilen mesajların okunma durumu
-                                        sistem üzerinden takip edilir.
+                                        Mesajın alıcı tarafından okunup
+                                        okunmadığını takip edebilirsiniz.
                                     </p>
 
                                 </div>
@@ -479,12 +553,14 @@
                     </section>
 
 
+                    <!-- SECURITY NOTE -->
+
                     <section class="message-create-security">
 
                         <div class="message-create-security-icon"
                              aria-hidden="true">
 
-                            🛡️
+                            S
 
                         </div>
 
@@ -492,12 +568,12 @@
                         <div>
 
                             <strong>
-                                Güvenli mesaj gönderimi
+                                Güvenli gönderim
                             </strong>
 
                             <p>
-                                Mesaj içeriği yetkilendirme ve tenant
-                                kontrollerinden geçirilerek kaydedilir.
+                                Mesaj içeriği mevcut yetkilendirme ve tenant
+                                politikalarınız üzerinden işlenir.
                             </p>
 
                         </div>
@@ -507,6 +583,27 @@
                 </aside>
 
             </div>
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="message-footer">
+
+                <div>
+
+                    <span class="message-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+                <span>
+                    Secure Communication
+                </span>
+
+            </footer>
 
         </main>
 

@@ -3,7 +3,8 @@
 @{
     ViewData["Title"] = "Kullanıcı Yönetimi";
 
-    var totalUsers = Model.Count;
+    var totalUsers =
+        Model.Count;
 
     var confirmedUsers =
         Model.Count(x => x.EmailConfirmed);
@@ -15,11 +16,9 @@
         Model.Count(x => x.Role == "Admin");
 }
 
-
 <link rel="stylesheet"
       href="~/css/admin-users.css"
       asp-append-version="true" />
-
 
 
 <div id="adminUsersPage"
@@ -28,50 +27,56 @@
 
     <div class="admin-layout">
 
-
-        <!-- SIDEBAR -->
         @await Html.PartialAsync("_AdminSidebar")
 
-
-        <!-- CONTENT -->
 
         <main class="admin-main-content">
 
 
             <!-- HEADER -->
 
-            <div class="page-header">
+            <header class="admin-users-header">
 
                 <div>
 
-                    <h2>
+                    <span class="admin-users-eyebrow">
+                        IDENTITY MANAGEMENT
+                    </span>
+
+                    <h1>
                         Kullanıcı Yönetimi
-                    </h2>
+                    </h1>
 
                     <p>
-                        Sisteme kayıtlı kullanıcıları, rollerini ve hesap durumlarını inceleyin.
+                        Sisteme kayıtlı kullanıcıları, rollerini,
+                        doğrulama durumlarını ve hesap erişimlerini inceleyin.
                     </p>
 
                 </div>
 
 
-                <div class="page-actions">
+                <div class="admin-users-header-actions">
 
                     <a asp-controller="Admin"
                        asp-action="Index"
-                       class="admin-button">
+                       class="admin-users-back">
 
-                        ← Dashboard'a Dön
+                        <span aria-hidden="true">
+                            ←
+                        </span>
+
+                        Dashboard
 
                     </a>
 
 
                     <button id="themeToggle"
                             type="button"
-                            class="theme-toggle">
+                            class="admin-users-theme">
 
-                        <span id="themeIcon">
-                            ☀️
+                        <span id="themeIcon"
+                              aria-hidden="true">
+                            ☀
                         </span>
 
                         <span id="themeText">
@@ -82,172 +87,174 @@
 
                 </div>
 
-            </div>
+            </header>
 
 
             <!-- SUMMARY -->
 
-            <div class="row g-4">
+            <section class="admin-users-stats">
 
+                <article class="admin-users-stat-card">
 
-                <div class="col-xl-3 col-md-6">
+                    <div class="admin-users-stat-top">
 
-                    <div class="user-stat-card">
-
-                        <div class="user-stat-label">
-                            Toplam Kullanıcı
+                        <div class="admin-users-stat-icon">
+                            U
                         </div>
 
-                        <div class="user-stat-value metric-info">
-                            @totalUsers
-                        </div>
-
-                        <div class="user-stat-description">
-                            Sisteme kayıtlı tüm hesaplar
-                        </div>
+                        <span>
+                            TOPLAM KULLANICI
+                        </span>
 
                     </div>
 
-                </div>
+                    <strong>
+                        @totalUsers
+                    </strong>
+
+                    <p>
+                        Sisteme kayıtlı tüm kullanıcı hesapları
+                    </p>
+
+                </article>
 
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-users-stat-card">
 
-                    <div class="user-stat-card">
+                    <div class="admin-users-stat-top">
 
-                        <div class="user-stat-label">
-                            E-posta Onaylı
+                        <div class="admin-users-stat-icon is-success">
+                            ✓
                         </div>
 
-                        <div class="user-stat-value metric-success">
-                            @confirmedUsers
-                        </div>
-
-                        <div class="user-stat-description">
-                            Doğrulama işlemini tamamlayanlar
-                        </div>
+                        <span>
+                            E-POSTA ONAYLI
+                        </span>
 
                     </div>
 
-                </div>
+                    <strong class="is-success-text">
+                        @confirmedUsers
+                    </strong>
+
+                    <p>
+                        E-posta doğrulamasını tamamlayan hesaplar
+                    </p>
+
+                </article>
 
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-users-stat-card">
 
-                    <div class="user-stat-card">
+                    <div class="admin-users-stat-top">
 
-                        <div class="user-stat-label">
-                            Kilitli Hesap
+                        <div class="admin-users-stat-icon is-danger">
+                            !
                         </div>
 
-                        <div class="user-stat-value metric-danger">
-                            @lockedUsers
-                        </div>
-
-                        <div class="user-stat-description">
-                            Şu anda giriş yapamayan hesaplar
-                        </div>
+                        <span>
+                            KİLİTLİ HESAP
+                        </span>
 
                     </div>
 
-                </div>
+                    <strong class="is-danger-text">
+                        @lockedUsers
+                    </strong>
+
+                    <p>
+                        Şu anda giriş erişimi kilitli hesaplar
+                    </p>
+
+                </article>
 
 
-                <div class="col-xl-3 col-md-6">
+                <article class="admin-users-stat-card">
 
-                    <div class="user-stat-card">
+                    <div class="admin-users-stat-top">
 
-                        <div class="user-stat-label">
-                            Admin
+                        <div class="admin-users-stat-icon is-warning">
+                            A
                         </div>
 
-                        <div class="user-stat-value metric-warning">
-                            @adminUsers
-                        </div>
-
-                        <div class="user-stat-description">
-                            Admin rolüne sahip kullanıcılar
-                        </div>
+                        <span>
+                            ADMIN
+                        </span>
 
                     </div>
 
-                </div>
+                    <strong class="is-warning-text">
+                        @adminUsers
+                    </strong>
 
-            </div>
+                    <p>
+                        Admin sistem rolüne sahip kullanıcılar
+                    </p>
+
+                </article>
+
+            </section>
 
 
             <!-- TABLE -->
 
-            <div class="users-table-card">
+            <section class="admin-users-table-card">
 
-
-                <div class="table-card-header">
+                <div class="admin-users-table-header">
 
                     <div>
 
-                        <div class="table-card-title">
-                            Kullanıcılar
-                        </div>
+                        <span class="admin-users-table-eyebrow">
+                            USER DIRECTORY
+                        </span>
 
-                        <div class="table-card-subtitle">
-                            Kullanıcı hesapları ve erişim durumları
-                        </div>
+                        <h2>
+                            Kullanıcılar
+                        </h2>
+
+                        <p>
+                            Kullanıcı hesapları, roller ve erişim durumları.
+                        </p>
 
                     </div>
 
 
-                    <input id="userSearch"
-                           type="text"
-                           class="user-search"
-                           placeholder="Kullanıcı, e-posta veya rol ara..." />
+                    <div class="admin-users-search-wrapper">
+
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+
+                        <input id="userSearch"
+                               type="search"
+                               class="admin-users-search"
+                               autocomplete="off"
+                               aria-label="Kullanıcı ara"
+                               placeholder="Kullanıcı, e-posta veya rol ara..." />
+
+                    </div>
 
                 </div>
 
 
                 @if (Model.Any())
                 {
-
-                    <div class="table-responsive">
+                    <div class="admin-users-table-responsive">
 
                         <table id="usersTable"
-                               class="table users-table">
+                               class="admin-users-table">
 
                             <thead>
 
                                 <tr>
-
-                                    <th>
-                                        Kullanıcı
-                                    </th>
-
-                                    <th>
-                                        Ad Soyad
-                                    </th>
-
-                                    <th>
-                                        Rol
-                                    </th>
-
-                                    <th>
-                                        E-posta
-                                    </th>
-
-                                    <th>
-                                        E-posta Onayı
-                                    </th>
-
-                                    <th>
-                                        Hesap Durumu
-                                    </th>
-
-                                    <th>
-                                        Failed Login
-                                    </th>
-
-                                    <th>
-                                        İşlem
-                                    </th>
-
+                                    <th>Kullanıcı</th>
+                                    <th>Ad Soyad</th>
+                                    <th>Rol</th>
+                                    <th>E-posta</th>
+                                    <th>E-posta Onayı</th>
+                                    <th>Hesap Durumu</th>
+                                    <th>Failed Login</th>
+                                    <th>İşlem</th>
                                 </tr>
 
                             </thead>
@@ -257,13 +264,28 @@
 
                                 @foreach (var item in Model)
                                 {
+                                    var userInitial =
+                                    !string.IsNullOrWhiteSpace(item.UserName)
+                                    ? item.UserName.Substring(0, 1).ToUpper()
+                                    : "?";
+
+                                    var fullName =
+                                    $"{item.Name} {item.Surname}".Trim();
 
                                     <tr>
 
                                         <td>
 
-                                            <div class="user-name">
-                                                @item.UserName
+                                            <div class="admin-users-user">
+
+                                                <div class="admin-users-avatar">
+                                                    @userInitial
+                                                </div>
+
+                                                <strong class="user-name">
+                                                    @item.UserName
+                                                </strong>
+
                                             </div>
 
                                         </td>
@@ -271,26 +293,37 @@
 
                                         <td>
 
-                                            @(string.IsNullOrWhiteSpace(
-                                                                                $"{item.Name} {item.Surname}".Trim())
-                                                                                ? "-"
-                                                                                : $"{item.Name} {item.Surname}".Trim())
+                                            <span class="admin-users-fullname">
 
-                                </td>
+                                                @(string.IsNullOrWhiteSpace(fullName)
+                                                                                        ? "-"
+                                                                                        : fullName)
+
+                                    </span>
+
+                                        </td>
 
 
                                         <td>
 
                                     @if (item.Role == "Admin")
                                             {
-                                                <span class="badge bg-warning text-dark">
+                                                <span class="admin-users-role is-admin">
+
+                                                    <span></span>
+
                                                     Admin
+
                                                 </span>
                                             }
                                             else
                                             {
-                                                <span class="badge bg-secondary">
+                                                <span class="admin-users-role">
+
+                                                    <span></span>
+
                                                     @item.Role
+
                                                 </span>
                                             }
 
@@ -299,9 +332,9 @@
 
                                         <td>
 
-                                            <div class="user-email">
+                                            <span class="user-email admin-users-email">
                                                 @item.Email
-                                            </div>
+                                            </span>
 
                                         </td>
 
@@ -310,14 +343,22 @@
 
                                             @if (item.EmailConfirmed)
                                             {
-                                                <span class="badge bg-success">
+                                                <span class="admin-users-status is-success">
+
+                                                    <span></span>
+
                                                     Onaylı
+
                                                 </span>
                                             }
                                             else
                                             {
-                                                <span class="badge bg-warning text-dark">
+                                                <span class="admin-users-status is-warning">
+
+                                                    <span></span>
+
                                                     Onaysız
+
                                                 </span>
                                             }
 
@@ -328,14 +369,22 @@
 
                                             @if (item.IsLocked)
                                             {
-                                                <span class="badge bg-danger">
+                                                <span class="admin-users-status is-danger">
+
+                                                    <span></span>
+
                                                     Kilitli
+
                                                 </span>
                                             }
                                             else
                                             {
-                                                <span class="badge bg-success">
+                                                <span class="admin-users-status is-success">
+
+                                                    <span></span>
+
                                                     Aktif
+
                                                 </span>
                                             }
 
@@ -346,13 +395,13 @@
 
                                             @if (item.AccessFailedCount > 0)
                                             {
-                                                <span class="badge bg-danger">
+                                                <span class="admin-users-failed is-danger">
                                                     @item.AccessFailedCount
                                                 </span>
                                             }
                                             else
                                             {
-                                                <span class="badge bg-secondary">
+                                                <span class="admin-users-failed">
                                                     0
                                                 </span>
                                             }
@@ -365,16 +414,19 @@
                                             <a asp-controller="Admin"
                                                asp-action="UserDetail"
                                                asp-route-id="@item.Id"
-                                               class="btn btn-sm btn-outline-primary">
+                                               class="admin-users-detail">
 
                                                 Detay
+
+                                                <span aria-hidden="true">
+                                                    →
+                                                </span>
 
                                             </a>
 
                                         </td>
 
                                     </tr>
-
                                 }
 
                             </tbody>
@@ -382,26 +434,100 @@
                         </table>
 
                     </div>
-
                 }
                 else
                 {
+                    <div class="admin-users-empty-state">
 
-                    <div class="empty-state">
-                        Henüz kullanıcı bulunmuyor.
+                        <div class="admin-users-empty-icon">
+                            U
+                        </div>
+
+                        <span>
+                            USERS
+                        </span>
+
+                        <h3>
+                            Henüz kullanıcı bulunmuyor
+                        </h3>
+
+                        <p>
+                            Sisteme kullanıcı eklendiğinde bu alanda
+                            görüntülenecektir.
+                        </p>
+
                     </div>
-
                 }
 
 
                 <div id="noSearchResult"
-                     class="empty-state d-none">
+                     class="admin-users-empty-state d-none">
 
-                    Aramanızla eşleşen kullanıcı bulunamadı.
+                    <div class="admin-users-empty-icon">
+                        ?
+                    </div>
+
+                    <span>
+                        SEARCH
+                    </span>
+
+                    <h3>
+                        Eşleşen kullanıcı bulunamadı
+                    </h3>
+
+                    <p>
+                        Arama kriterlerinize uygun bir kullanıcı hesabı bulunamadı.
+                    </p>
 
                 </div>
 
-            </div>
+            </section>
+
+
+            <!-- INFO -->
+
+            <section class="admin-users-info">
+
+                <div class="admin-users-info-icon">
+                    S
+                </div>
+
+                <div>
+
+                    <span>
+                        IDENTITY SECURITY
+                    </span>
+
+                    <strong>
+                        Kullanıcı erişimleri merkezi olarak izlenir.
+                    </strong>
+
+                    <p>
+                        Kullanıcı detay ekranı üzerinden rol,
+                        e-posta doğrulaması, başarısız giriş sayısı
+                        ve hesap kilidi gibi güvenlik bilgileri incelenebilir.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <footer class="admin-users-footer">
+
+                <div>
+
+                    <span class="admin-users-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+                <span>
+                    Administration / Users
+                </span>
+
+            </footer>
 
         </main>
 

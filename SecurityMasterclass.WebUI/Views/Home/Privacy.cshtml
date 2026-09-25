@@ -1,6 +1,437 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Gizlilik";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<link rel="stylesheet"
+      href="~/css/home-privacy.css"
+      asp-append-version="true" />
+
+
+<div class="privacy-workspace">
+
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="privacy-hero">
+
+        <div class="privacy-hero-inner">
+
+
+            <!-- LEFT -->
+
+            <div class="privacy-hero-content">
+
+                <span class="privacy-eyebrow">
+                    PRIVACY & SECURITY
+                </span>
+
+
+                <h1>
+                    Gizlilik.
+                    <span>
+                        Kontrollü veri erişimi.
+                    </span>
+                </h1>
+
+
+                <p>
+                    SecurityMasterclass; kullanıcı hesabı, kimlik doğrulama,
+                    yetkilendirme ve firma içi çalışma alanı verilerini
+                    kontrollü erişim yaklaşımıyla yönetir.
+                </p>
+
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="privacy-primary-button">
+
+                    Ana Sayfaya Dön
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT VISUAL -->
+
+            <div class="privacy-hero-visual"
+                 aria-hidden="true">
+
+
+                <div class="privacy-orbit privacy-orbit-one">
+                </div>
+
+                <div class="privacy-orbit privacy-orbit-two">
+                </div>
+
+                <div class="privacy-orbit privacy-orbit-three">
+                </div>
+
+
+                <div class="privacy-core">
+
+                    <span>
+                        S
+                    </span>
+
+                </div>
+
+
+                <div class="privacy-floating privacy-floating-one">
+
+                    <span>
+                        IDENTITY
+                    </span>
+
+                    <strong>
+                        Protected
+                    </strong>
+
+                </div>
+
+
+                <div class="privacy-floating privacy-floating-two">
+
+                    <span>
+                        ACCESS
+                    </span>
+
+                    <strong>
+                        Controlled
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             STATUS STRIP
+             ================================================= -->
+
+        <div class="privacy-status-strip">
+
+
+            <div class="privacy-status-item">
+
+                <div class="privacy-status-number">
+                    01
+                </div>
+
+                <div>
+
+                    <span>
+                        KİMLİK
+                    </span>
+
+                    <strong>
+                        Hesap doğrulama
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="privacy-status-divider"></div>
+
+
+            <div class="privacy-status-item">
+
+                <div class="privacy-status-number">
+                    02
+                </div>
+
+                <div>
+
+                    <span>
+                        YETKİ
+                    </span>
+
+                    <strong>
+                        Rol bazlı erişim
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="privacy-status-divider"></div>
+
+
+            <div class="privacy-status-item">
+
+                <div class="privacy-status-number">
+                    03
+                </div>
+
+                <div>
+
+                    <span>
+                        FİRMA
+                    </span>
+
+                    <strong>
+                        Tenant izolasyonu
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT
+         ===================================================== -->
+
+    <main class="privacy-content">
+
+
+        <!-- INTRO -->
+
+        <section class="privacy-intro">
+
+            <span class="privacy-section-eyebrow">
+                GİZLİLİK YAKLAŞIMI
+            </span>
+
+
+            <h2>
+                Veriler nasıl kullanılıyor?
+            </h2>
+
+
+            <p>
+                Platform içerisinde işlenen bilgiler; kullanıcı hesabının
+                çalışması, kimlik doğrulama, yetkilendirme ve firma içi
+                özelliklerin kullanılabilmesi amacıyla değerlendirilir.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             CARDS
+             ================================================= -->
+
+        <section class="privacy-grid">
+
+
+            <!-- ACCOUNT -->
+
+            <article class="privacy-card">
+
+                <div class="privacy-card-number">
+                    01
+                </div>
+
+
+                <span>
+                    HESAP BİLGİLERİ
+                </span>
+
+
+                <h3>
+                    Kimlik ve kullanıcı hesabı
+                </h3>
+
+
+                <p>
+                    Kullanıcı adı, e-posta ve profil bilgileri;
+                    hesap oluşturma, giriş ve kullanıcı yönetimi
+                    işlemlerinde kullanılır.
+                </p>
+
+            </article>
+
+
+            <!-- AUTHORIZATION -->
+
+            <article class="privacy-card">
+
+                <div class="privacy-card-number">
+                    02
+                </div>
+
+
+                <span>
+                    YETKİLENDİRME
+                </span>
+
+
+                <h3>
+                    Erişim kontrolü
+                </h3>
+
+
+                <p>
+                    Roller, firma rolleri ve yetkilendirme politikaları;
+                    kullanıcıların yalnızca erişim izni bulunan alanlarda
+                    işlem yapmasını sağlamak için kullanılır.
+                </p>
+
+            </article>
+
+
+            <!-- COMPANY -->
+
+            <article class="privacy-card">
+
+                <div class="privacy-card-number">
+                    03
+                </div>
+
+
+                <span>
+                    FİRMA VERİLERİ
+                </span>
+
+
+                <h3>
+                    Firma sınırları
+                </h3>
+
+
+                <p>
+                    Firma bağlantılı kullanıcı ve mesaj verileri,
+                    ilgili organizasyon sınırları içerisinde
+                    erişim kontrollerine tabi tutulur.
+                </p>
+
+            </article>
+
+
+            <!-- MESSAGING -->
+
+            <article class="privacy-card">
+
+                <div class="privacy-card-number">
+                    04
+                </div>
+
+
+                <span>
+                    MESAJLAŞMA
+                </span>
+
+
+                <h3>
+                    Firma içi iletişim
+                </h3>
+
+
+                <p>
+                    Mesajlaşma özelliği firma içerisindeki yetkili
+                    kullanıcılar arasında iletişim kurulması için
+                    kullanılmaktadır.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             SECURITY
+             ================================================= -->
+
+        <section class="privacy-security">
+
+
+            <div class="privacy-security-icon"
+                 aria-hidden="true">
+
+                S
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    SECURITYMASTERCLASS
+                </span>
+
+
+                <h3>
+                    Güvenlik ve gizlilik birlikte ele alınır.
+                </h3>
+
+
+                <p>
+                    Kimlik doğrulama, rol bazlı yetkilendirme ve firma
+                    sınırlandırmaları; uygulama içerisindeki erişim
+                    kontrolünün temel parçalarıdır.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             NOTE
+             ================================================= -->
+
+        <section class="privacy-note">
+
+            <div>
+
+                <span>
+                    BİLGİLENDİRME
+                </span>
+
+
+                <strong>
+                    Bu sayfa platformun teknik gizlilik yaklaşımını açıklar.
+                </strong>
+
+            </div>
+
+
+            <p>
+                Ürünün gerçek kullanıcılarla canlı ortamda kullanılması
+                durumunda resmi gizlilik politikası ve gerekli hukuki
+                metinlerin ayrıca hazırlanması gerekir.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer class="privacy-footer">
+
+            <div>
+
+                <span class="privacy-footer-dot"></span>
+
+                SecurityMasterclass
+
+            </div>
+
+
+            <span>
+                Privacy & Security
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>

@@ -4,94 +4,111 @@
     ViewData["Title"] = "Bir Hata Oluştu";
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-lg-7">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-5 text-center">
+<link rel="stylesheet"
+      href="~/css/home-error.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         ERROR ICON
-                         ===================================================== -->
+<div class="error-workspace">
 
-                    <div class="mb-4">
 
-                        <span class="display-4"
-                              aria-hidden="true">
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
 
-                            ⚠️
+    <section class="error-hero">
 
+        <div class="error-hero-inner">
+
+
+            <!-- LEFT -->
+
+            <div class="error-hero-content">
+
+                <span class="error-eyebrow">
+                    SYSTEM STATUS
+                </span>
+
+
+                <h1>
+                    Bir şeyler
+                    <span>ters gitti.</span>
+                </h1>
+
+
+                <p>
+                    İşleminiz sırasında beklenmeyen bir hata oluştu.
+                    Ana çalışma alanına dönebilir veya işlemi daha sonra
+                    tekrar deneyebilirsiniz.
+                </p>
+
+
+                <div class="error-actions">
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="error-primary-button">
+
+                        Ana Sayfaya Dön
+
+                        <span aria-hidden="true">
+                            →
                         </span>
 
-                    </div>
+                    </a>
+
+                </div>
+
+            </div>
 
 
-                    <!-- =====================================================
-                         ERROR MESSAGE
-                         ===================================================== -->
+            <!-- RIGHT VISUAL -->
 
-                    <h2 class="mb-3">
-                        Bir şeyler ters gitti
-                    </h2>
+            <div class="error-hero-visual"
+                 aria-hidden="true">
 
 
-                    <p class="text-muted mb-4">
+                <div class="error-orbit error-orbit-one">
+                </div>
 
-                        İşleminiz sırasında beklenmeyen bir hata oluştu.
-                        Lütfen kısa bir süre sonra tekrar deneyin.
+                <div class="error-orbit error-orbit-two">
+                </div>
 
-                    </p>
-
-
-                    <!-- =====================================================
-                         REQUEST ID
-                         ===================================================== -->
-                    @if (
-                                        Model != null &&
-                                        !string.IsNullOrWhiteSpace(Model.RequestId)
-                                        )
-                    {
-                        <div class="alert
-                                        alert-light
-                                        border
-                                        mb-4"
-                             role="status">
-
-                            <small class="text-muted">
-
-                                Hata Referans No:
-
-                                <strong>
-                                    @Model.RequestId
-                                </strong>
-
-                            </small>
-
-                        </div>
-                    }
+                <div class="error-orbit error-orbit-three">
+                </div>
 
 
-                    <!-- =====================================================
-                         ACTION
-                         ===================================================== -->
+                <div class="error-core">
 
-                    <div class="d-flex
-                                justify-content-center">
+                    <span>
+                        !
+                    </span>
 
-                        <a asp-controller="Home"
-                           asp-action="Index"
-                           class="btn btn-primary">
+                </div>
 
-                            Ana Sayfaya Dön
 
-                        </a>
+                <div class="error-floating error-floating-one">
 
-                    </div>
+                    <span>
+                        STATUS
+                    </span>
+
+                    <strong>
+                        Error
+                    </strong>
+
+                </div>
+
+
+                <div class="error-floating error-floating-two">
+
+                    <span>
+                        RECOVERY
+                    </span>
+
+                    <strong>
+                        Available
+                    </strong>
 
                 </div>
 
@@ -99,6 +116,216 @@
 
         </div>
 
-    </div>
+
+        <!-- =================================================
+             STATUS STRIP
+             ================================================= -->
+
+        <div class="error-status-strip">
+
+
+            <div class="error-status-item">
+
+                <span class="error-status-dot"></span>
+
+                <div>
+
+                    <span>
+                        DURUM
+                    </span>
+
+                    <strong>
+                        İşlem tamamlanamadı
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="error-status-divider"></div>
+
+
+            <div class="error-status-item">
+
+                <div class="error-status-number">
+                    01
+                </div>
+
+                <div>
+
+                    <span>
+                        GÜVENLİK
+                    </span>
+
+                    <strong>
+                        Oturum korunuyor
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="error-status-divider"></div>
+
+
+            <div class="error-status-item">
+
+                <div class="error-status-number">
+                    02
+                </div>
+
+                <div>
+
+                    <span>
+                        İŞLEM
+                    </span>
+
+                    <strong>
+                        Tekrar denenebilir
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT
+         ===================================================== -->
+
+    <main class="error-content">
+
+
+        <section class="error-card">
+
+
+            <div class="error-card-icon"
+                 aria-hidden="true">
+
+                !
+
+            </div>
+
+
+            <div class="error-card-content">
+
+                <span class="error-card-eyebrow">
+                    BEKLENMEYEN HATA
+                </span>
+
+
+                <h2>
+                    İşleminiz tamamlanamadı
+                </h2>
+
+
+                <p>
+                    Sistem isteğinizi işlerken beklenmeyen bir durumla
+                    karşılaştı. Kısa bir süre sonra tekrar deneyebilirsiniz.
+                </p>
+
+
+                @if (
+                                Model != null &&
+                                !string.IsNullOrWhiteSpace(Model.RequestId)
+                                )
+                {
+                    <div class="error-reference"
+                         role="status">
+
+                        <div>
+
+                            <span>
+                                HATA REFERANS NO
+                            </span>
+
+                            <strong>
+                                @Model.RequestId
+                            </strong>
+
+                        </div>
+
+                    </div>
+                }
+
+
+                <div class="error-card-actions">
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="error-card-primary">
+
+                        Ana Sayfaya Dön
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INFO
+             ================================================= -->
+
+        <section class="error-info">
+
+            <div class="error-info-icon"
+                 aria-hidden="true">
+
+                S
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    SECURITYMASTERCLASS
+                </span>
+
+                <strong>
+                    Hata referansını saklayabilirsiniz.
+                </strong>
+
+                <p>
+                    Destek veya hata incelemesi gerektiğinde referans numarası
+                    ilgili isteğin takibini kolaylaştırabilir.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer class="error-footer">
+
+            <div>
+
+                <span class="error-footer-dot"></span>
+
+                SecurityMasterclass
+
+            </div>
+
+            <span>
+                System Recovery
+            </span>
+
+        </footer>
+
+    </main>
 
 </div>

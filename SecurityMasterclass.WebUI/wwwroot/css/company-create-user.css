@@ -1,0 +1,897 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   CREATE COMPANY USER
+   ========================================================= */
+
+.company-create-workspace {
+    --cc-bg: #f5f6f8;
+    --cc-surface: #ffffff;
+    --cc-text: #182233;
+    --cc-secondary: #6b7482;
+    --cc-muted: #9ba3ae;
+    --cc-border: #e4e7eb;
+    --cc-brown: #4f382f;
+    --cc-brown-dark: #35231d;
+    --cc-indigo: #818cf8;
+    --cc-green: #22c55e;
+    width: 100vw;
+    min-height: 100vh;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    color: var(--cc-text);
+    background: var(--cc-bg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.company-create-hero {
+    width: 100%;
+    color: #ffffff;
+    background: radial-gradient( circle at 82% 30%, rgba(99, 102, 241, 0.18), transparent 25% ), linear-gradient( 140deg, #07101f 0%, #0d1729 55%, #18263d 100% );
+}
+
+
+.company-create-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
+    width: min(1600px, 100%);
+    min-height: 455px;
+    margin: 0 auto;
+    padding: 58px clamp(45px, 6vw, 110px);
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.company-create-hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 720px;
+    position: relative;
+    z-index: 3;
+}
+
+
+.company-create-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--cc-indigo);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+
+.company-create-hero-content h1 {
+    margin: 0 0 19px;
+    color: #ffffff;
+    font-size: clamp( 45px, 4.8vw, 70px );
+    font-weight: 730;
+    line-height: 1;
+    letter-spacing: -2.7px;
+}
+
+
+    .company-create-hero-content h1 span {
+        display: block;
+        color: #cbd3ff;
+    }
+
+
+.company-create-hero-content > p {
+    max-width: 590px;
+    margin: 0 0 25px;
+    color: #9eaaba;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   BACK
+   ========================================================= */
+
+.company-create-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 16px;
+    color: #d0d7e2;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+    .company-create-back:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.075);
+    }
+
+
+/* =========================================================
+   VISUAL
+   ========================================================= */
+
+.company-create-hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    position: relative;
+}
+
+
+.company-create-orbit {
+    position: absolute;
+    border: 1px solid rgba(129, 140, 248, 0.12);
+    border-radius: 50%;
+}
+
+
+.company-create-orbit-one {
+    width: 350px;
+    height: 350px;
+}
+
+
+.company-create-orbit-two {
+    width: 260px;
+    height: 260px;
+    border-color: rgba(129, 140, 248, 0.17);
+}
+
+
+.company-create-orbit-three {
+    width: 165px;
+    height: 165px;
+    border-color: rgba(129, 140, 248, 0.22);
+}
+
+
+.company-create-core {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    height: 132px;
+    background: radial-gradient( circle, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.04) 55%, transparent 75% );
+    border-radius: 50%;
+}
+
+
+    .company-create-core span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        color: #d6dcff;
+        background: rgba(99, 102, 241, 0.15);
+        border: 1px solid rgba(165, 180, 252, 0.18);
+        border-radius: 20px;
+        font-size: 30px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   FLOATING CARDS
+   ========================================================= */
+
+.company-create-floating {
+    min-width: 125px;
+    position: absolute;
+    padding: 11px 13px;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 11px;
+    backdrop-filter: blur(12px);
+}
+
+
+    .company-create-floating span,
+    .company-create-floating strong {
+        display: block;
+    }
+
+
+    .company-create-floating span {
+        margin-bottom: 4px;
+        color: #65748c;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+
+    .company-create-floating strong {
+        color: #d4dae3;
+        font-size: 11px;
+    }
+
+
+.company-create-floating-one {
+    top: 19%;
+    left: 5%;
+}
+
+
+.company-create-floating-two {
+    right: 5%;
+    bottom: 18%;
+}
+
+
+/* =========================================================
+   STATUS BAR
+   ========================================================= */
+
+.company-create-status-bar {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    align-items: center;
+    justify-content: center;
+    min-height: 88px;
+    padding: 16px 40px;
+    background: rgba(6, 13, 25, 0.72);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.company-create-status-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 210px;
+    padding: 0 30px;
+}
+
+
+    .company-create-status-item > div:last-child span,
+    .company-create-status-item > div:last-child strong {
+        display: block;
+    }
+
+
+    .company-create-status-item > div:last-child span {
+        margin-bottom: 3px;
+        color: #637188;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+
+    .company-create-status-item > div:last-child strong {
+        color: #c7ced8;
+        font-size: 11px;
+    }
+
+
+.company-create-status-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.11);
+    border-radius: 9px;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+
+.company-create-status-divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.company-create-content {
+    width: min(1600px, 100%);
+    margin: 0 auto;
+    padding: 53px clamp(30px, 5vw, 82px) 32px;
+}
+
+
+.company-create-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.company-create-card {
+    background: #ffffff;
+    border: 1px solid var(--cc-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 7px 28px rgba(15, 23, 42, 0.03);
+}
+
+
+.company-create-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 26px 28px;
+    background: linear-gradient( 180deg, #ffffff, #fafbfc );
+    border-bottom: 1px solid var(--cc-border);
+}
+
+
+    .company-create-card-header > div:first-child > span {
+        display: block;
+        margin-bottom: 6px;
+        color: #927b70;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+
+    .company-create-card-header h2 {
+        margin: 0 0 7px;
+        color: var(--cc-text);
+        font-size: 25px;
+        font-weight: 720;
+    }
+
+
+    .company-create-card-header p {
+        margin: 0;
+        color: var(--cc-secondary);
+        font-size: 12px;
+    }
+
+
+.company-create-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: #5c4439;
+    background: #f4f0ed;
+    border: 1px solid #e6dfda;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.company-create-form {
+    padding: 28px;
+}
+
+
+.company-create-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+.company-create-field {
+    margin-bottom: 19px;
+}
+
+
+.company-create-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #3f4856;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.company-create-input-wrapper,
+.company-create-select-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 51px;
+    background: #f7f8fa;
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .company-create-input-wrapper:focus-within,
+    .company-create-select-wrapper:focus-within {
+        background: #ffffff;
+        border-color: #a99a93;
+        box-shadow: 0 0 0 4px rgba(94, 67, 56, 0.06);
+    }
+
+
+.company-create-input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    color: #8d98a8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.company-create-input,
+.company-create-select {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 14px 0 0;
+    color: #202938;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 13px;
+}
+
+
+    .company-create-input::placeholder {
+        color: #9ba5b3;
+    }
+
+
+.company-create-select {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.company-create-validation {
+    margin-bottom: 18px;
+    color: #b42318;
+    font-size: 11px;
+}
+
+
+    .company-create-validation.validation-summary-valid {
+        display: none;
+    }
+
+
+    .company-create-validation ul {
+        margin: 0;
+        padding-left: 17px;
+    }
+
+
+.company-create-field-error {
+    display: block;
+    margin-top: 6px;
+    color: #b42318;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.company-create-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cc-border);
+}
+
+
+.company-create-submit,
+.company-create-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.company-create-submit {
+    color: #ffffff;
+    background: linear-gradient( 135deg, #553b30, #35231d );
+    border: 1px solid #67493d;
+    cursor: pointer;
+}
+
+
+.company-create-cancel {
+    color: var(--cc-secondary);
+    background: #ffffff;
+    border: 1px solid var(--cc-border);
+}
+
+
+    .company-create-cancel:hover {
+        color: var(--cc-text);
+    }
+
+
+/* =========================================================
+   SIDE PANEL
+   ========================================================= */
+
+.company-create-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+.company-create-side-card {
+    padding: 25px;
+    color: #ffffff;
+    background: radial-gradient( circle at 90% 10%, rgba(99, 102, 241, 0.21), transparent 28% ), linear-gradient( 145deg, #07101f, #17243a );
+    border-radius: 17px;
+}
+
+
+.company-create-side-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #818cf8;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+
+.company-create-side-card h3 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 720;
+}
+
+
+.company-create-side-card > p {
+    margin: 0 0 22px;
+    color: #8f9cac;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FEATURES
+   ========================================================= */
+
+.company-create-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+
+.company-create-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 10px;
+}
+
+
+    .company-create-feature > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 31px;
+        height: 31px;
+        color: #a5b4fc;
+        background: rgba(99, 102, 241, 0.12);
+        border-radius: 8px;
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+
+    .company-create-feature strong {
+        display: block;
+        margin-bottom: 3px;
+        color: #eef2f7;
+        font-size: 10px;
+    }
+
+
+    .company-create-feature p {
+        margin: 0;
+        color: #8996a8;
+        font-size: 9px;
+        line-height: 1.55;
+    }
+
+
+/* =========================================================
+   INFO CARD
+   ========================================================= */
+
+.company-create-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    background: #ffffff;
+    border: 1px solid var(--cc-border);
+    border-radius: 14px;
+}
+
+
+.company-create-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    color: #ffffff;
+    background: #657285;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.company-create-info-card span {
+    display: block;
+    margin-bottom: 3px;
+    color: #9c938e;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.company-create-info-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--cc-text);
+    font-size: 11px;
+}
+
+
+.company-create-info-card p {
+    margin: 0;
+    color: var(--cc-secondary);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.company-create-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 31px;
+    padding-top: 19px;
+    color: #9ba2ac;
+    border-top: 1px solid #e1e4e8;
+    font-size: 9px;
+}
+
+
+    .company-create-footer > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+
+.company-create-footer-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--cc-green);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .company-create-hero-inner {
+        grid-template-columns: 1fr;
+        padding: 55px 40px 35px;
+    }
+
+
+    .company-create-hero-visual {
+        min-height: 300px;
+    }
+
+
+    .company-create-status-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 17px 30px;
+    }
+
+
+    .company-create-status-divider {
+        display: none;
+    }
+
+
+    .company-create-status-item {
+        min-width: 0;
+        padding: 14px 18px;
+    }
+
+
+    .company-create-layout {
+        grid-template-columns: 1fr;
+    }
+
+
+    .company-create-side {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .company-create-hero-inner {
+        padding: 44px 22px 26px;
+    }
+
+
+    .company-create-hero-content h1 {
+        font-size: 41px;
+        letter-spacing: -1.7px;
+    }
+
+
+    .company-create-back {
+        width: 100%;
+    }
+
+
+    .company-create-hero-visual {
+        min-height: 250px;
+    }
+
+
+    .company-create-orbit-one {
+        width: 235px;
+        height: 235px;
+    }
+
+
+    .company-create-orbit-two {
+        width: 175px;
+        height: 175px;
+    }
+
+
+    .company-create-orbit-three {
+        width: 110px;
+        height: 110px;
+    }
+
+
+    .company-create-status-bar {
+        grid-template-columns: 1fr;
+        padding: 14px 18px;
+    }
+
+
+    .company-create-status-item {
+        padding: 13px 5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+
+        .company-create-status-item:last-child {
+            border-bottom: 0;
+        }
+
+
+    .company-create-content {
+        padding: 38px 15px 24px;
+    }
+
+
+    .company-create-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .company-create-card-header {
+        padding: 22px 20px;
+    }
+
+
+    .company-create-form {
+        padding: 22px 20px;
+    }
+
+
+    .company-create-actions {
+        flex-direction: column;
+    }
+
+
+    .company-create-submit,
+    .company-create-cancel {
+        width: 100%;
+    }
+
+
+    .company-create-side {
+        display: flex;
+    }
+
+
+    .company-create-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}

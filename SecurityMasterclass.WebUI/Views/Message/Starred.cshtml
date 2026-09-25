@@ -11,9 +11,6 @@
 
     var outgoingCount =
         Model?.Count(x => x.MessageType != "Gelen") ?? 0;
-
-    var unreadCount =
-        Model?.Count(x => !x.IsRead) ?? 0;
 }
 
 <link rel="stylesheet"
@@ -33,114 +30,186 @@
         <aside class="message-sidebar">
 
 
-            <!-- BRAND -->
+            <div class="message-sidebar-top">
 
-            <div class="message-sidebar-brand">
 
-                <div class="message-sidebar-brand-icon"
-                     aria-hidden="true">
-                    ✉
+                <!-- BRAND -->
+
+                <div class="message-sidebar-brand">
+
+                    <div class="message-sidebar-brand-icon"
+                         aria-hidden="true">
+
+                        S
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            SecurityMasterclass
+                        </strong>
+
+                        <span>
+                            Secure Communication
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <div>
 
-                    <strong>
-                        Mesajlar
-                    </strong>
+                <!-- NEW MESSAGE -->
 
-                    <span>
-                        Secure Workspace
+                <a asp-controller="Message"
+                   asp-action="Create"
+                   class="message-compose-button">
+
+                    <span aria-hidden="true">
+                        +
                     </span>
 
-                </div>
+                    Yeni Mesaj
+
+                </a>
+
+
+                <!-- NAVIGATION -->
+
+                <nav class="message-sidebar-nav">
+
+
+                    <span class="message-nav-label">
+                        MESAJLAR
+                    </span>
+
+
+                    <!-- INBOX -->
+
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ↓
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gelen Kutusu
+                        </span>
+
+                    </a>
+
+
+                    <!-- OUTBOX -->
+
+                    <a asp-controller="Message"
+                       asp-action="Outbox"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ↑
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gönderilenler
+                        </span>
+
+                    </a>
+
+
+                    <!-- STARRED -->
+
+                    <a asp-controller="Message"
+                       asp-action="Starred"
+                       class="message-nav-item active">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ★
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Yıldızlı
+                        </span>
+
+
+                        @if (totalCount > 0)
+                        {
+                            <span class="message-nav-count">
+                                @totalCount
+                            </span>
+                        }
+
+                    </a>
+
+
+                    <!-- WORKSPACE -->
+
+                    <span class="message-nav-label message-nav-second-label">
+                        ÇALIŞMA ALANI
+                    </span>
+
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ◫
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Ana Sayfa
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Profile"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+
+                            ◎
+
+                        </span>
+
+                        <span class="message-nav-text">
+                            Profilim
+                        </span>
+
+                    </a>
+
+                </nav>
 
             </div>
 
 
-            <!-- NEW MESSAGE -->
-
-            <a asp-controller="Message"
-               asp-action="Create"
-               class="message-compose-button">
-
-                <span aria-hidden="true">
-                    +
-                </span>
-
-                Yeni Mesaj
-
-            </a>
-
-
-            <!-- NAVIGATION -->
-
-            <nav class="message-sidebar-nav">
-
-
-                <a asp-controller="Message"
-                   asp-action="Inbox"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↓
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gelen Kutusu
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Outbox"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↑
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gönderilenler
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Starred"
-                   class="message-nav-item active">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ★
-                    </span>
-
-                    <span class="message-nav-text">
-                        Yıldızlı
-                    </span>
-
-                    @if (totalCount > 0)
-                    {
-                        <span class="message-nav-count">
-                            @totalCount
-                        </span>
-                    }
-
-                </a>
-
-            </nav>
-
-
-            <!-- STATUS -->
+            <!-- =================================================
+                 SIDEBAR FOOTER
+                 ================================================= -->
 
             <div class="message-sidebar-footer">
 
                 <div class="message-sidebar-status">
 
                     <span class="message-sidebar-status-dot"></span>
+
 
                     <div>
 
@@ -149,7 +218,7 @@
                         </strong>
 
                         <span>
-                            SignalR bağlantısı hazır
+                            Güvenli iletişim hazır
                         </span>
 
                     </div>
@@ -174,23 +243,28 @@
 
             <header class="message-header">
 
-                <div>
+
+                <div class="message-header-content">
 
                     <span class="message-eyebrow">
-                        MESAJ MERKEZİ
+                        SECURE COMMUNICATION
                     </span>
+
 
                     <h1>
                         Yıldızlı Mesajlar
                     </h1>
 
+
                     <p>
-                        Önemli olarak işaretlediğiniz gelen ve giden mesajlara
-                        hızlıca erişin.
+                        Önemli olarak işaretlediğiniz gelen ve
+                        gönderilen mesajlara tek yerden ulaşın.
                     </p>
 
                 </div>
 
+
+                <!-- STATS -->
 
                 <div class="message-header-stats">
 
@@ -198,7 +272,7 @@
                     <div class="message-stat">
 
                         <span>
-                            Toplam
+                            TOPLAM
                         </span>
 
                         <strong>
@@ -211,7 +285,7 @@
                     <div class="message-stat">
 
                         <span>
-                            Gelen
+                            GELEN
                         </span>
 
                         <strong>
@@ -224,7 +298,7 @@
                     <div class="message-stat">
 
                         <span>
-                            Giden
+                            GİDEN
                         </span>
 
                         <strong>
@@ -239,6 +313,41 @@
 
 
             <!-- =================================================
+                 TOOLBAR
+                 ================================================= -->
+
+            <section class="message-toolbar">
+
+
+                <div>
+
+                    <span class="message-eyebrow">
+                        ÖNEMLİ MESAJLAR
+                    </span>
+
+                </div>
+
+
+                <div class="message-toolbar-actions">
+
+                    <a asp-controller="Message"
+                       asp-action="Create"
+                       class="message-toolbar-compose">
+
+                        <span aria-hidden="true">
+                            +
+                        </span>
+
+                        Yeni Mesaj
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
                  LIST
                  ================================================= -->
 
@@ -247,17 +356,23 @@
 
                 <div class="message-list-header">
 
+
                     <div>
 
-                        <strong>
-                            Önemli Mesajlar
-                        </strong>
-
                         <span>
-                            @totalCount yıldızlı mesaj gösteriliyor
+                            YILDIZLI MESAJLAR
                         </span>
 
+                        <strong>
+                            Önemli mesajlar
+                        </strong>
+
                     </div>
+
+
+                    <span class="message-list-count">
+                        @totalCount kayıt
+                    </span>
 
                 </div>
 
@@ -265,6 +380,7 @@
                 @if (Model != null && Model.Any())
                 {
                     <div class="message-list">
+
 
                         @foreach (var item in Model)
                         {
@@ -309,25 +425,27 @@
 
                                 <div class="message-content-area">
 
+
                                     <div class="message-sender-row">
+
 
                                         <strong>
                                             @item.OtherUserName
                                         </strong>
 
 
-                                        <span class="message-unread-badge">
-
-                                            @if (item.MessageType == "Gelen")
-                                            {
-                                                <text>Gelen</text>
-                                            }
-                                            else
-                                            {
-                                                <text>Giden</text>
-                                            }
-
-                                        </span>
+                                        @if (item.MessageType == "Gelen")
+                                        {
+                                            <span class="message-unread-badge">
+                                                Gelen
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="message-unread-badge">
+                                                Giden
+                                            </span>
+                                        }
 
 
                                         @if (!item.IsRead)
@@ -416,6 +534,7 @@
 
                                 <div class="message-actions">
 
+
                                     @if (item.MessageType == "Gelen")
                                     {
                                         <a asp-controller="Message"
@@ -454,10 +573,18 @@
 
                     <div class="message-empty-state">
 
+
                         <div class="message-empty-icon"
                              aria-hidden="true">
+
                             ★
+
                         </div>
+
+
+                        <span>
+                            YILDIZLI
+                        </span>
 
 
                         <h3>
@@ -483,6 +610,27 @@
                 }
 
             </section>
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="message-footer">
+
+                <div>
+
+                    <span class="message-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+                <span>
+                    Secure Communication
+                </span>
+
+            </footer>
 
         </main>
 

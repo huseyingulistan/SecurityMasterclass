@@ -2,530 +2,856 @@
 
 @{
     ViewData["Title"] = "Firma Detayı";
+
+    var userCount =
+        Model.Users.Count;
+
+    var roleCount =
+        Model.Roles.Count;
+
+    var activeRoleCount =
+        Model.Roles.Count(x => x.IsActive);
+
+    var companyInitial =
+        !string.IsNullOrWhiteSpace(Model.Name)
+            ? Model.Name.Substring(0, 1).ToUpper()
+            : "?";
 }
 
-<div class="container-fluid mt-4">
+<link rel="stylesheet"
+      href="~/css/admin-company-detail.css"
+      asp-append-version="true" />
 
 
-    <!-- =====================================================
-         HEADER
-         ===================================================== -->
+<div class="admin-company-detail-page"
+     data-theme="dark">
 
-    <div class="d-flex
-                justify-content-between
-                align-items-center
-                flex-wrap
-                gap-3
-                mb-4">
-
-        <div>
-
-            <h2 class="mb-1">
-                @Model.Name
-            </h2>
-
-            <p class="text-muted mb-0">
-                Firma kullanıcılarını ve özel rollerini yönetin.
-            </p>
-
-        </div>
+    <div class="admin-layout">
 
 
-        <div class="d-flex
-                    flex-wrap
-                    gap-2">
-
-            <a asp-controller="Admin"
-               asp-action="Companies"
-               class="btn btn-outline-secondary">
-
-                ← Firmalara Dön
-
-            </a>
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
+        @await Html.PartialAsync("_AdminSidebar")
 
 
-            <a asp-controller="Admin"
-               asp-action="CreateCompanyUser"
-               asp-route-companyId="@Model.CompanyId"
-               class="btn btn-success">
+        <!-- =====================================================
+             MAIN
+             ===================================================== -->
 
-                + Yeni Kullanıcı
-
-            </a>
+        <main class="admin-main-content">
 
 
-            <a asp-controller="Admin"
-               asp-action="CreateCompanyRole"
-               asp-route-companyId="@Model.CompanyId"
-               class="btn btn-primary">
+            <!-- =================================================
+                 HEADER
+                 ================================================= -->
 
-                + Yeni Rol
+            <header class="company-detail-header">
 
-            </a>
+                <div class="company-detail-heading">
 
-        </div>
-
-    </div>
-
-
-    <!-- =====================================================
-         SUMMARY
-         ===================================================== -->
-
-    <div class="row g-4 mb-4">
+                    <span class="company-detail-eyebrow">
+                        TENANT MANAGEMENT
+                    </span>
 
 
-        <!-- STATUS -->
+                    <div class="company-detail-title-row">
 
-        <div class="col-md-4">
+                        <div class="company-detail-company-logo"
+                             aria-hidden="true">
 
-            <div class="card border-0 shadow-sm h-100">
+                            @companyInitial
 
-                <div class="card-body">
-
-                    <div class="text-muted small">
-                        Durum
-                    </div>
+                        </div>
 
 
-                    <div class="mt-2">
+                        <div>
 
-                        @if (Model.IsActive)
-                        {
-                            <span class="badge bg-success">
+                            <h1>
+                                @Model.Name
+                            </h1>
 
-                                Aktif
 
-                            </span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-danger">
+                            <p>
+                                Firma kullanıcılarını, özel rollerini
+                                ve organizasyon yapısını yönetin.
+                            </p>
 
-                                Pasif
-
-                            </span>
-                        }
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
-        </div>
+                <div class="company-detail-header-actions">
 
+                    <a asp-controller="Admin"
+                       asp-action="Companies"
+                       class="company-detail-back-button">
 
-        <!-- USER COUNT -->
+                        <span aria-hidden="true">
+                            ←
+                        </span>
 
-        <div class="col-md-4">
+                        Firmalara Dön
 
-            <div class="card border-0 shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <div class="text-muted small">
-                        Kullanıcı Sayısı
-                    </div>
+                    </a>
 
 
-                    <h3 class="mt-2 mb-0">
-                        @Model.Users.Count
-                    </h3>
+                    <a asp-controller="Admin"
+                       asp-action="CreateCompanyUser"
+                       asp-route-companyId="@Model.CompanyId"
+                       class="company-detail-user-button">
 
-                </div>
+                        <span aria-hidden="true">
+                            +
+                        </span>
 
-            </div>
+                        Yeni Kullanıcı
 
-        </div>
-
-
-        <!-- ROLE COUNT -->
-
-        <div class="col-md-4">
-
-            <div class="card border-0 shadow-sm h-100">
-
-                <div class="card-body">
-
-                    <div class="text-muted small">
-                        Özel Rol Sayısı
-                    </div>
+                    </a>
 
 
-                    <h3 class="mt-2 mb-0">
-                        @Model.Roles.Count
-                    </h3>
+                    <a asp-controller="Admin"
+                       asp-action="CreateCompanyRole"
+                       asp-route-companyId="@Model.CompanyId"
+                       class="company-detail-role-button">
+
+                        <span aria-hidden="true">
+                            +
+                        </span>
+
+                        Yeni Rol
+
+                    </a>
 
                 </div>
 
-            </div>
-
-        </div>
-
-    </div>
+            </header>
 
 
-    <!-- =====================================================
-         COMPANY USERS
-         ===================================================== -->
+            <!-- =================================================
+                 STATS
+                 ================================================= -->
 
-    <div class="card border-0 shadow-sm mb-4">
-
-        <div class="card-body">
+            <section class="company-detail-stats">
 
 
-            <div class="d-flex
-                        justify-content-between
-                        align-items-center
-                        mb-3">
+                <!-- STATUS -->
 
-                <h5 class="mb-0">
-                    Firma Kullanıcıları
-                </h5>
+                <article class="company-detail-stat-card">
 
+                    <div class="company-detail-stat-top">
 
-                <span class="badge bg-secondary">
+                        <div class="company-detail-stat-icon
+                                    @(Model.IsActive ? "is-success" : "is-danger")">
 
-                    @Model.Users.Count kullanıcı
+                            @(Model.IsActive ? "✓" : "!")
 
-                </span>
-
-            </div>
+                        </div>
 
 
-            @if (Model.Users.Any())
-            {
-                <div class="table-responsive">
+                        <span>
+                            FİRMA DURUMU
+                        </span>
 
-                    <table class="table
-                                      table-hover
-                                      align-middle">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Kullanıcı
-                                </th>
-
-                                <th>
-                                    Ad Soyad
-                                </th>
-
-                                <th>
-                                    E-posta
-                                </th>
-
-                                <th>
-                                    Firma Rolü
-                                </th>
-
-                                <th>
-                                    İşlem
-                                </th>
-
-                            </tr>
-
-                        </thead>
+                    </div>
 
 
-                        <tbody>
+                    @if (Model.IsActive)
+                    {
+                        <strong class="company-detail-status-value is-success">
+                            Aktif
+                        </strong>
+                    }
+                    else
+                    {
+                        <strong class="company-detail-status-value is-danger">
+                            Pasif
+                        </strong>
+                    }
 
-                            @foreach (var user in Model.Users)
-                            {
-                                var companyRole =
-                                Model.Roles.FirstOrDefault(
-                                x =>
-                                x.CompanyRoleId ==
-                                user.CompanyRoleId
-                                );
+
+                    <p>
+                        Organizasyonun platform kullanım durumu
+                    </p>
+
+                </article>
+
+
+                <!-- USERS -->
+
+                <article class="company-detail-stat-card">
+
+                    <div class="company-detail-stat-top">
+
+                        <div class="company-detail-stat-icon">
+                            U
+                        </div>
+
+                        <span>
+                            KULLANICI SAYISI
+                        </span>
+
+                    </div>
+
+
+                    <strong>
+                        @userCount
+                    </strong>
+
+
+                    <p>
+                        Firmaya bağlı kullanıcı hesabı
+                    </p>
+
+                </article>
+
+
+                <!-- ROLES -->
+
+                <article class="company-detail-stat-card">
+
+                    <div class="company-detail-stat-top">
+
+                        <div class="company-detail-stat-icon is-role">
+                            R
+                        </div>
+
+                        <span>
+                            ÖZEL ROL SAYISI
+                        </span>
+
+                    </div>
+
+
+                    <strong>
+                        @roleCount
+                    </strong>
+
+
+                    <p>
+                        Firma için tanımlanan özel rol
+                    </p>
+
+                </article>
+
+
+                <!-- ACTIVE ROLES -->
+
+                <article class="company-detail-stat-card">
+
+                    <div class="company-detail-stat-top">
+
+                        <div class="company-detail-stat-icon is-info">
+                            A
+                        </div>
+
+                        <span>
+                            AKTİF ROL
+                        </span>
+
+                    </div>
+
+
+                    <strong>
+                        @activeRoleCount
+                    </strong>
+
+
+                    <p>
+                        Kullanıma açık firma rolü
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================================
+                 COMPANY INFO
+                 ================================================= -->
+
+            <section class="company-detail-overview">
+
+                <div>
+
+                    <span class="company-detail-section-eyebrow">
+                        ORGANIZATION
+                    </span>
+
+
+                    <h2>
+                        Firma çalışma alanı
+                    </h2>
+
+
+                    <p>
+                        Kullanıcı ve rol ilişkileri bu organizasyon
+                        kapsamında yönetilir.
+                    </p>
+
+                </div>
+
+
+                <div class="company-detail-overview-meta">
+
+                    <div>
+
+                        <span>
+                            COMPANY ID
+                        </span>
+
+                        <strong>
+                            @Model.CompanyId
+                        </strong>
+
+                    </div>
+
+
+                    <div class="company-detail-overview-divider"></div>
+
+
+                    <div>
+
+                        <span>
+                            DURUM
+                        </span>
+
+                        <strong>
+                            @(Model.IsActive ? "Aktif" : "Pasif")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 USERS
+                 ================================================= -->
+
+            <section class="company-detail-card">
+
+
+                <div class="company-detail-card-header">
+
+                    <div>
+
+                        <span class="company-detail-section-eyebrow">
+                            COMPANY USERS
+                        </span>
+
+
+                        <h2>
+                            Firma Kullanıcıları
+                        </h2>
+
+
+                        <p>
+                            Bu organizasyona bağlı kullanıcı hesapları
+                            ve firma rolleri.
+                        </p>
+
+                    </div>
+
+
+                    <div class="company-detail-count">
+
+                        <span>
+                            TOPLAM
+                        </span>
+
+                        <strong>
+                            @userCount kullanıcı
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                @if (Model.Users.Any())
+                {
+                    <div class="company-detail-table-responsive">
+
+                        <table class="company-detail-table">
+
+                            <thead>
 
                                 <tr>
-
-
-                                    <!-- USERNAME -->
-
-                                    <td>
-
-                                        <strong>
-                                            @user.UserName
-                                        </strong>
-
-                                    </td>
-
-
-                                    <!-- FULL NAME -->
-
-                                    <td>
-
-                                        @{
-                                            var fullName =
-                                            $"{user.Name} {user.Surname}".Trim();
-                                        }
-
-                                    @(string.IsNullOrWhiteSpace(fullName)
-                                                                    ? "-"
-                                                                    : fullName)
-
-                            </td>
-
-
-                                    <!-- EMAIL -->
-
-                                    <td>
-                                        @user.Email
-                                    </td>
-
-
-                                    <!-- COMPANY ROLE -->
-
-                                    <td>
-
-                                @if (companyRole != null)
-                                        {
-                                            <span class="badge
-                                                                     bg-info
-                                                                     text-dark">
-
-                                                @companyRole.Name
-
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-secondary">
-
-                                                Rol Yok
-
-                                            </span>
-                                        }
-
-                                    </td>
-
-
-                                    <!-- ACTION -->
-
-                                    <td>
-
-                                        <a asp-controller="Admin"
-                                           asp-action="UserDetail"
-                                           asp-route-id="@user.Id"
-                                           class="btn
-                                                          btn-sm
-                                                          btn-outline-primary">
-
-                                            Detay
-
-                                        </a>
-
-                                    </td>
-
+                                    <th>Kullanıcı</th>
+                                    <th>Ad Soyad</th>
+                                    <th>E-posta</th>
+                                    <th>Firma Rolü</th>
+                                    <th>İşlem</th>
                                 </tr>
-                            }
 
-                        </tbody>
+                            </thead>
 
-                    </table>
+
+                            <tbody>
+
+                                @foreach (var user in Model.Users)
+                                {
+                                    var companyRole =
+                                    Model.Roles.FirstOrDefault(
+                                    x =>
+                                    x.CompanyRoleId ==
+                                    user.CompanyRoleId
+                                    );
+
+                                    var fullName =
+                                    $"{user.Name} {user.Surname}".Trim();
+
+                                    var userInitial =
+                                    !string.IsNullOrWhiteSpace(user.UserName)
+                                    ? user.UserName.Substring(0, 1).ToUpper()
+                                    : "?";
+
+
+                                    <tr>
+
+
+                                        <!-- USERNAME -->
+
+                                        <td>
+
+                                            <div class="company-detail-user">
+
+                                                <div class="company-detail-user-avatar">
+                                                    @userInitial
+                                                </div>
+
+
+                                                <strong>
+                                                    @user.UserName
+                                                </strong>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <!-- FULL NAME -->
+
+                                        <td>
+
+                                            <span class="company-detail-text">
+
+                                                @(string.IsNullOrWhiteSpace(fullName)
+                                                                                        ? "-"
+                                                                                        : fullName)
+
+                                    </span>
+
+                                        </td>
+
+
+                                        <!-- EMAIL -->
+
+                                        <td>
+
+                                            <span class="company-detail-email">
+                                                @user.Email
+                                            </span>
+
+                                        </td>
+
+
+                                        <!-- ROLE -->
+
+                                        <td>
+
+                                    @if (companyRole != null)
+                                            {
+                                                <span class="company-detail-role-badge">
+
+                                                    <span></span>
+
+                                                    @companyRole.Name
+
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="company-detail-role-badge is-empty">
+
+                                                    <span></span>
+
+                                                    Rol Yok
+
+                                                </span>
+                                            }
+
+                                        </td>
+
+
+                                        <!-- ACTION -->
+
+                                        <td>
+
+                                            <a asp-controller="Admin"
+                                               asp-action="UserDetail"
+                                               asp-route-id="@user.Id"
+                                               class="company-detail-action">
+
+                                                Detay
+
+                                                <span aria-hidden="true">
+                                                    →
+                                                </span>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="company-detail-empty">
+
+                        <div class="company-detail-empty-icon"
+                             aria-hidden="true">
+
+                            U
+
+                        </div>
+
+
+                        <span>
+                            COMPANY USERS
+                        </span>
+
+
+                        <h3>
+                            Kullanıcı bulunmuyor
+                        </h3>
+
+
+                        <p>
+                            Bu firmaya henüz bir kullanıcı hesabı bağlanmamış.
+                        </p>
+
+
+                        <a asp-controller="Admin"
+                           asp-action="CreateCompanyUser"
+                           asp-route-companyId="@Model.CompanyId"
+                           class="company-detail-empty-button">
+
+                            İlk Kullanıcıyı Oluştur
+
+                        </a>
+
+                    </div>
+                }
+
+            </section>
+
+
+            <!-- =================================================
+                 ROLES
+                 ================================================= -->
+
+            <section class="company-detail-card">
+
+
+                <div class="company-detail-card-header">
+
+                    <div>
+
+                        <span class="company-detail-section-eyebrow">
+                            COMPANY ROLES
+                        </span>
+
+
+                        <h2>
+                            Firma Rolleri
+                        </h2>
+
+
+                        <p>
+                            Organizasyon içerisinde kullanılabilecek
+                            özel yetki rolleri.
+                        </p>
+
+                    </div>
+
+
+                    <div class="company-detail-count">
+
+                        <span>
+                            TOPLAM
+                        </span>
+
+                        <strong>
+                            @roleCount rol
+                        </strong>
+
+                    </div>
 
                 </div>
-            }
-            else
-            {
-                <div class="alert
-                                alert-light
-                                border
-                                mb-0"
-                     role="status">
 
-                    Bu firmaya bağlı kullanıcı bulunmuyor.
+
+                @if (Model.Roles.Any())
+                {
+                    <div class="company-detail-table-responsive">
+
+                        <table class="company-detail-table role-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Rol</th>
+                                    <th>Açıklama</th>
+                                    <th>Firma Yönetimi</th>
+                                    <th>Durum</th>
+                                    <th>Oluşturulma</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                @foreach (var role in Model.Roles)
+                                {
+                                    <tr>
+
+
+                                        <!-- ROLE NAME -->
+
+                                        <td>
+
+                                            <div class="company-detail-role-name">
+
+                                                <div class="company-detail-role-icon"
+                                                     aria-hidden="true">
+
+                                                    R
+
+                                                </div>
+
+
+                                                <strong>
+                                                    @role.Name
+                                                </strong>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <!-- DESCRIPTION -->
+
+                                        <td>
+
+                                            <span class="company-detail-description">
+
+                                                @(string.IsNullOrWhiteSpace(role.Description)
+                                                                                        ? "-"
+                                                                                        : role.Description)
+
+                                    </span>
+
+                                        </td>
+
+
+                                        <!-- MANAGEMENT -->
+
+                                        <td>
+
+                                    @if (role.CanManageCompany)
+                                            {
+                                                <span class="company-detail-permission is-allowed">
+
+                                                    <span></span>
+
+                                                    Yönetebilir
+
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="company-detail-permission">
+
+                                                    <span></span>
+
+                                                    Yönetemez
+
+                                                </span>
+                                            }
+
+                                        </td>
+
+
+                                        <!-- STATUS -->
+
+                                        <td>
+
+                                            @if (role.IsActive)
+                                            {
+                                                <span class="company-detail-status is-active">
+
+                                                    <span></span>
+
+                                                    Aktif
+
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="company-detail-status is-passive">
+
+                                                    <span></span>
+
+                                                    Pasif
+
+                                                </span>
+                                            }
+
+                                        </td>
+
+
+                                        <!-- CREATED -->
+
+                                        <td>
+
+                                            <div class="company-detail-date">
+
+                                                <strong>
+                                                    @role.CreatedDate.ToString("dd.MM.yyyy")
+                                                </strong>
+
+                                                <span>
+                                                    @role.CreatedDate.ToString("HH:mm")
+                                                </span>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="company-detail-empty">
+
+                        <div class="company-detail-empty-icon"
+                             aria-hidden="true">
+
+                            R
+
+                        </div>
+
+
+                        <span>
+                            COMPANY ROLES
+                        </span>
+
+
+                        <h3>
+                            Özel rol bulunmuyor
+                        </h3>
+
+
+                        <p>
+                            Bu firma için henüz özel bir organizasyon rolü oluşturulmamış.
+                        </p>
+
+
+                        <a asp-controller="Admin"
+                           asp-action="CreateCompanyRole"
+                           asp-route-companyId="@Model.CompanyId"
+                           class="company-detail-empty-button">
+
+                            İlk Rolü Oluştur
+
+                        </a>
+
+                    </div>
+                }
+
+            </section>
+
+
+            <!-- =================================================
+                 INFO
+                 ================================================= -->
+
+            <section class="company-detail-info">
+
+                <div class="company-detail-info-icon"
+                     aria-hidden="true">
+
+                    S
 
                 </div>
-            }
-
-        </div>
-
-    </div>
 
 
-    <!-- =====================================================
-         COMPANY ROLES
-         ===================================================== -->
+                <div>
 
-    <div class="card border-0 shadow-sm">
-
-        <div class="card-body">
+                    <span>
+                        TENANT BOUNDARY
+                    </span>
 
 
-            <div class="d-flex
-                        justify-content-between
-                        align-items-center
-                        mb-3">
-
-                <h5 class="mb-0">
-                    Firma Rolleri
-                </h5>
+                    <strong>
+                        Kullanıcı ve roller firma sınırları içerisinde yönetilir.
+                    </strong>
 
 
-                <span class="badge bg-secondary">
+                    <p>
+                        Bu ekran üzerinden firmanın organizasyon yapısı,
+                        kullanıcı ilişkileri ve özel rol tanımları
+                        merkezi olarak görüntülenebilir.
+                    </p>
 
-                    @Model.Roles.Count rol
+                </div>
 
+            </section>
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="company-detail-footer">
+
+                <div>
+
+                    <span class="company-detail-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+
+                <span>
+                    Administration / Company Detail
                 </span>
 
-            </div>
+            </footer>
 
-
-            @if (Model.Roles.Any())
-            {
-                <div class="table-responsive">
-
-                    <table class="table
-                                      table-hover
-                                      align-middle">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Rol
-                                </th>
-
-                                <th>
-                                    Açıklama
-                                </th>
-
-                                <th>
-                                    Firma Yönetimi
-                                </th>
-
-                                <th>
-                                    Durum
-                                </th>
-
-                                <th>
-                                    Oluşturulma
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody>
-
-                            @foreach (var role in Model.Roles)
-                            {
-                                <tr>
-
-
-                                    <!-- ROLE NAME -->
-
-                                    <td>
-
-                                        <strong>
-                                            @role.Name
-                                        </strong>
-
-                                    </td>
-
-
-                                    <!-- DESCRIPTION -->
-
-                                    <td>
-
-                                        @(string.IsNullOrWhiteSpace(
-                                                                        role.Description
-                                                                        )
-                                                                        ? "-"
-                                                                        : role.Description)
-
-                            </td>
-
-
-                                    <!-- COMPANY MANAGEMENT -->
-
-                                    <td>
-
-                                @if (role.CanManageCompany)
-                                        {
-                                            <span class="badge bg-primary">
-
-                                                Yönetebilir
-
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-secondary">
-
-                                                Yönetemez
-
-                                            </span>
-                                        }
-
-                                    </td>
-
-
-                                    <!-- STATUS -->
-
-                                    <td>
-
-                                        @if (role.IsActive)
-                                        {
-                                            <span class="badge bg-success">
-
-                                                Aktif
-
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-danger">
-
-                                                Pasif
-
-                                            </span>
-                                        }
-
-                                    </td>
-
-
-                                    <!-- CREATED DATE -->
-
-                                    <td>
-
-                                        @role.CreatedDate.ToString(
-                                        "dd.MM.yyyy HH:mm"
-                                                                )
-
-                            </td>
-
-                        </tr>
-                                                }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-            }
-            else
-            {
-                <div class="alert
-                                alert-light
-                                border
-                                mb-0"
-                     role="status">
-
-                    Bu firma için henüz özel rol oluşturulmamış.
-
-                </div>
-            }
-
-        </div>
+        </main>
 
     </div>
 

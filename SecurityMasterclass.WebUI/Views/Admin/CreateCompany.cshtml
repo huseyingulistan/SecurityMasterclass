@@ -4,127 +4,411 @@
     ViewData["Title"] = "Yeni Firma Oluştur";
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-lg-7">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/admin-create-company.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         HEADER
-                         ===================================================== -->
+<div class="admin-create-company-page"
+     data-theme="dark">
 
-                    <div class="mb-4">
 
-                        <h3 class="mb-1">
-                            Yeni Firma Oluştur
-                        </h3>
+    <div class="admin-layout">
 
-                        <p class="text-muted mb-0">
-                            Sisteme yeni bir firma hesabı ekleyin.
-                        </p>
+
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
+        @await Html.PartialAsync("_AdminSidebar")
+
+
+        <!-- =====================================================
+             MAIN
+             ===================================================== -->
+
+        <main class="admin-main-content">
+
+
+            <!-- =================================================
+                 HEADER
+                 ================================================= -->
+
+            <header class="admin-create-header">
+
+
+                <div>
+
+                    <span class="admin-create-eyebrow">
+                        ADMINISTRATION
+                    </span>
+
+
+                    <h1>
+                        Yeni Firma Oluştur
+                    </h1>
+
+
+                    <p>
+                        Platforma yeni bir organizasyon ekleyin ve
+                        firma çalışma alanını oluşturun.
+                    </p>
+
+                </div>
+
+
+                <a asp-controller="Admin"
+                   asp-action="Companies"
+                   class="admin-create-back">
+
+                    <span aria-hidden="true">
+                        ←
+                    </span>
+
+                    Firma Yönetimi
+
+                </a>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+                 ================================================= -->
+
+            <div class="admin-create-layout">
+
+
+                <!-- =================================================
+                     FORM
+                     ================================================= -->
+
+                <section class="admin-create-card">
+
+
+                    <div class="admin-create-card-header">
+
+
+                        <div>
+
+                            <span>
+                                COMPANY CREATION
+                            </span>
+
+
+                            <h2>
+                                Firma bilgileri
+                            </h2>
+
+
+                            <p>
+                                Sisteme eklenecek organizasyonun
+                                temel firma bilgilerini tanımlayın.
+                            </p>
+
+                        </div>
+
+
+                        <div class="admin-create-card-icon"
+                             aria-hidden="true">
+
+                            C
+
+                        </div>
 
                     </div>
 
 
-                    <!-- =====================================================
-                         SUCCESS MESSAGE
-                         ===================================================== -->
-                    @if (TempData["CompanySuccess"] != null)
-                    {
-                        <div class="alert alert-success"
-                             role="alert">
+                    <div class="admin-create-card-body">
 
-                            @TempData["CompanySuccess"]
+
+                        <!-- SUCCESS -->
+                        @if (TempData["CompanySuccess"] != null)
+                        {
+                            <div class="admin-create-alert is-success"
+                                 role="alert">
+
+
+                                <div class="admin-create-alert-icon"
+                                     aria-hidden="true">
+
+                                    ✓
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        İşlem başarılı
+                                    </strong>
+
+                                    <p>
+                                        @TempData["CompanySuccess"]
+                                    </p>
+
+                                </div>
+
+                            </div>
+                        }
+
+
+                        <!-- FORM -->
+
+                        <form asp-controller="Admin"
+                              asp-action="CreateCompany"
+                              method="post"
+                              class="admin-create-form">
+
+                            @Html.AntiForgeryToken()
+
+
+                            <!-- VALIDATION -->
+
+                            <div asp-validation-summary="All"
+                                 class="admin-create-validation">
+                            </div>
+
+
+                            <!-- COMPANY NAME -->
+
+                            <div class="admin-create-field">
+
+                                <label asp-for="Name"
+                                       class="admin-create-label">
+
+                                    Firma Adı
+
+                                </label>
+
+
+                                <div class="admin-create-input-wrapper">
+
+                                    <span class="admin-create-input-icon"
+                                          aria-hidden="true">
+
+                                        C
+
+                                    </span>
+
+
+                                    <input asp-for="Name"
+                                           class="admin-create-input"
+                                           autocomplete="organization"
+                                           placeholder="Örn: ABC Hukuk Bürosu" />
+
+                                </div>
+
+
+                                <span asp-validation-for="Name"
+                                      class="admin-create-field-error">
+                                </span>
+
+                            </div>
+
+
+                            <!-- ACTIONS -->
+
+                            <div class="admin-create-actions">
+
+
+                                <button type="submit"
+                                        class="admin-create-submit">
+
+                                    Firma Oluştur
+
+                                    <span aria-hidden="true">
+                                        →
+                                    </span>
+
+                                </button>
+
+
+                                <a asp-controller="Admin"
+                                   asp-action="Companies"
+                                   class="admin-create-cancel">
+
+                                    Vazgeç
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     SIDE
+                     ================================================= -->
+
+                <aside class="admin-create-side">
+
+
+                    <!-- PROCESS -->
+
+                    <section class="admin-create-side-card">
+
+                        <span class="admin-create-side-eyebrow">
+                            TENANT CREATION
+                        </span>
+
+
+                        <h3>
+                            Yeni firma çalışma alanı
+                        </h3>
+
+
+                        <p>
+                            Oluşturulan firma, platform içerisinde
+                            bağımsız bir organizasyon alanı olarak yönetilir.
+                        </p>
+
+
+                        <div class="admin-create-steps">
+
+
+                            <div class="admin-create-step">
+
+                                <span>
+                                    01
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        Firma oluşturulur
+                                    </strong>
+
+                                    <p>
+                                        Organizasyon platforma kaydedilir.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="admin-create-step">
+
+                                <span>
+                                    02
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        Firma alanı oluşur
+                                    </strong>
+
+                                    <p>
+                                        Kullanıcı ve rol yönetimi firma bazında yürütülür.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="admin-create-step">
+
+                                <span>
+                                    03
+                                </span>
+
+
+                                <div>
+
+                                    <strong>
+                                        Yönetim başlar
+                                    </strong>
+
+                                    <p>
+                                        Firma detay ekranından organizasyon yönetilebilir.
+                                    </p>
+
+                                </div>
+
+                            </div>
 
                         </div>
-                    }
+
+                    </section>
 
 
-                    <!-- =====================================================
-                         CREATE COMPANY FORM
-                         ===================================================== -->
+                    <!-- SECURITY -->
 
-                    <form asp-controller="Admin"
-                          asp-action="CreateCompany"
-                          method="post">
-
-                        @Html.AntiForgeryToken()
+                    <section class="admin-create-security">
 
 
-                        <!-- =================================================
-                             VALIDATION
-                             ================================================= -->
+                        <div class="admin-create-security-icon"
+                             aria-hidden="true">
 
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
+                            S
+
                         </div>
 
 
-                        <!-- =================================================
-                             COMPANY NAME
-                             ================================================= -->
+                        <div>
 
-                        <div class="mb-4">
-
-                            <label asp-for="Name"
-                                   class="form-label">
-
-                                Firma Adı
-
-                            </label>
-
-
-                            <input asp-for="Name"
-                                   class="form-control"
-                                   autocomplete="organization"
-                                   placeholder="Örn: ABC Hukuk Bürosu" />
-
-
-                            <span asp-validation-for="Name"
-                                  class="text-danger">
+                            <span>
+                                TENANT SECURITY
                             </span>
 
-                        </div>
+
+                            <strong>
+                                Firma sınırları korunur
+                            </strong>
 
 
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
-
-                        <div class="d-flex gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-
-                                Firma Oluştur
-
-                            </button>
-
-
-                            <a asp-controller="Admin"
-                               asp-action="Companies"
-                               class="btn btn-outline-secondary">
-
-                                Vazgeç
-
-                            </a>
+                            <p>
+                                Firma kullanıcıları ve firma rolleri
+                                organizasyon bazlı olarak yönetilir.
+                            </p>
 
                         </div>
 
-                    </form>
+                    </section>
 
-                </div>
+                </aside>
 
             </div>
 
-        </div>
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="admin-create-footer">
+
+
+                <div>
+
+                    <span class="admin-create-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+
+                <span>
+                    Administration / Create Company
+                </span>
+
+            </footer>
+
+        </main>
 
     </div>
 
 </div>
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -2,185 +2,473 @@
 
 @{
     ViewData["Title"] = "Kullanıcı Detayı";
+
+    var userInitial =
+        !string.IsNullOrWhiteSpace(Model.UserName)
+            ? Model.UserName.Substring(0, 1).ToUpper()
+            : "?";
+
+    var currentRole =
+        Model.AvailableRoles
+            .FirstOrDefault(x => x.CompanyRoleId == Model.CompanyRoleId);
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-lg-7">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/company-user-detail.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         NOTIFICATIONS
-                         ===================================================== -->
-                    @if (TempData["CompanyUserError"] != null)
-                    {
-                        <div class="alert
-                                        alert-danger
-                                        alert-dismissible
-                                        fade
-                                        show"
-                             role="alert">
+<div class="company-user-workspace">
 
-                            <strong>
-                                İşlem yapılamadı:
-                            </strong>
 
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="company-user-hero">
+
+        <div class="company-user-hero-inner">
+
+
+            <!-- LEFT -->
+
+            <div class="company-user-hero-content">
+
+                <span class="company-user-eyebrow">
+                    ORGANIZATION MANAGEMENT
+                </span>
+
+
+                <div class="company-user-identity">
+
+                    <div class="company-user-avatar">
+                        @userInitial
+                    </div>
+
+
+                    <div>
+
+                        <div class="company-user-status-line">
+
+                            @if (Model.IsActive)
+                            {
+                                <span class="company-user-status-dot"></span>
+
+                                <span>
+                                    Aktif Kullanıcı
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="company-user-status-dot is-passive"></span>
+
+                                <span>
+                                    Pasif Kullanıcı
+                                </span>
+                            }
+
+                        </div>
+
+
+                        <h1>
+                            @Model.Name @Model.Surname
+                        </h1>
+
+
+                        <strong class="company-user-username">
+                            &#64;@Model.UserName
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-user-description">
+                    Firma kullanıcısının organizasyon rolünü ve
+                    hesap erişim durumunu yönetin.
+                </p>
+
+
+                <a asp-controller="CompanyManagement"
+                   asp-action="MyCompany"
+                   class="company-user-back">
+
+                    <span aria-hidden="true">
+                        ←
+                    </span>
+
+                    Firma Yönetimine Dön
+
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="company-user-hero-visual"
+                 aria-hidden="true">
+
+
+                <div class="company-user-orbit company-user-orbit-one">
+                </div>
+
+                <div class="company-user-orbit company-user-orbit-two">
+                </div>
+
+                <div class="company-user-orbit company-user-orbit-three">
+                </div>
+
+
+                <div class="company-user-core">
+
+                    <span>
+                        @userInitial
+                    </span>
+
+                </div>
+
+
+                <div class="company-user-floating company-user-floating-one">
+
+                    <span>
+                        ROLE
+                    </span>
+
+                    <strong>
+                        @(currentRole?.Name ?? "Rol Yok")
+                    </strong>
+
+                </div>
+
+
+                <div class="company-user-floating company-user-floating-two">
+
+                    <span>
+                        STATUS
+                    </span>
+
+                    <strong>
+                        @(Model.IsActive ? "Active" : "Passive")
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             STATUS BAR
+             ================================================= -->
+
+        <div class="company-user-status-bar">
+
+
+            <div class="company-user-status-item">
+
+                @if (Model.IsActive)
+                {
+                    <span class="company-user-strip-dot"></span>
+                }
+                else
+                {
+                    <span class="company-user-strip-dot is-passive"></span>
+                }
+
+                <div>
+
+                    <span>
+                        HESAP DURUMU
+                    </span>
+
+                    <strong>
+                        @(Model.IsActive ? "Aktif" : "Pasif")
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="company-user-status-divider"></div>
+
+
+            <div class="company-user-status-item">
+
+                <div class="company-user-status-number">
+                    01
+                </div>
+
+                <div>
+
+                    <span>
+                        FİRMA ROLÜ
+                    </span>
+
+                    <strong>
+                        @(currentRole?.Name ?? "Rol Atanmamış")
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="company-user-status-divider"></div>
+
+
+            <div class="company-user-status-item">
+
+                <div class="company-user-status-number">
+                    02
+                </div>
+
+                <div>
+
+                    <span>
+                        KULLANICI
+                    </span>
+
+                    <strong>
+                        @Model.UserName
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT
+         ===================================================== -->
+
+    <main class="company-user-content">
+
+
+        <!-- =================================================
+             NOTIFICATIONS
+             ================================================= -->
+        @if (TempData["CompanyUserError"] != null)
+        {
+            <div class="company-user-alert is-error"
+                 role="alert">
+
+                <div>
+
+                    <span class="company-user-alert-icon">
+                        !
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            İşlem yapılamadı
+                        </strong>
+
+                        <p>
                             @TempData["CompanyUserError"]
+                        </p>
 
-                            <button type="button"
-                                    class="btn-close"
-                                    data-bs-dismiss="alert"
-                                    aria-label="Kapat">
-                            </button>
+                    </div>
 
-                        </div>
-                    }
+                </div>
 
 
-                    @if (TempData["CompanyUserSuccess"] != null)
-                    {
-                        <div class="alert
-                                        alert-success
-                                        alert-dismissible
-                                        fade
-                                        show"
-                             role="alert">
+                <button type="button"
+                        class="company-user-alert-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Kapat">
 
-                            <strong>
-                                Başarılı:
-                            </strong>
+                    ×
 
+                </button>
+
+            </div>
+        }
+
+
+        @if (TempData["CompanyUserSuccess"] != null)
+        {
+            <div class="company-user-alert is-success"
+                 role="alert">
+
+                <div>
+
+                    <span class="company-user-alert-icon">
+                        ✓
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            İşlem başarılı
+                        </strong>
+
+                        <p>
                             @TempData["CompanyUserSuccess"]
+                        </p>
 
-                            <button type="button"
-                                    class="btn-close"
-                                    data-bs-dismiss="alert"
-                                    aria-label="Kapat">
-                            </button>
+                    </div>
 
-                        </div>
-                    }
+                </div>
 
 
-                    <!-- =====================================================
-                         HEADER
-                         ===================================================== -->
+                <button type="button"
+                        class="company-user-alert-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Kapat">
 
-                    <div class="d-flex
-                                justify-content-between
-                                align-items-start
-                                mb-4">
+                    ×
+
+                </button>
+
+            </div>
+        }
+
+
+        <div class="company-user-layout">
+
+
+            <!-- =================================================
+                 LEFT
+                 ================================================= -->
+
+            <div class="company-user-main-column">
+
+
+                <!-- USER INFORMATION -->
+
+                <section class="company-user-card">
+
+
+                    <div class="company-user-card-header">
 
                         <div>
 
-                            <h3 class="mb-1">
-                                Kullanıcı Detayı
-                            </h3>
+                            <span>
+                                KULLANICI BİLGİLERİ
+                            </span>
 
-                            <p class="text-muted mb-0">
-                                Firma kullanıcısının rolünü ve hesap durumunu yönetin.
+                            <h2>
+                                Hesap bilgileri
+                            </h2>
+
+                            <p>
+                                Kullanıcının firma hesabına ait temel bilgileri.
                             </p>
 
                         </div>
 
 
-                        <div>
+                        <div class="company-user-card-icon"
+                             aria-hidden="true">
 
-                            @if (Model.IsActive)
-                            {
-                                <span class="badge bg-success">
-                                    Aktif
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-danger">
-                                    Pasif
-                                </span>
-                            }
+                            @userInitial
 
                         </div>
 
                     </div>
 
 
-                    <!-- =====================================================
-                         USER INFORMATION
-                         ===================================================== -->
-
-                    <div class="mb-3">
-
-                        <label class="form-label"
-                               for="companyUserName">
-
-                            Kullanıcı
-
-                        </label>
-
-                        <input id="companyUserName"
-                               class="form-control"
-                               value="@Model.UserName"
-                               disabled />
-
-                    </div>
+                    <div class="company-user-info-grid">
 
 
-                    <div class="mb-3">
+                        <!-- USERNAME -->
 
-                        <label class="form-label"
-                               for="companyUserFullName">
+                        <div class="company-user-info-item">
 
-                            Ad Soyad
+                            <span>
+                                KULLANICI ADI
+                            </span>
 
-                        </label>
+                            <strong>
+                                @Model.UserName
+                            </strong>
 
-                        <input id="companyUserFullName"
-                               class="form-control"
-                               value="@Model.Name @Model.Surname"
-                               disabled />
-
-                    </div>
+                        </div>
 
 
-                    <div class="mb-4">
+                        <!-- FULL NAME -->
 
-                        <label class="form-label"
-                               for="companyUserEmail">
+                        <div class="company-user-info-item">
 
-                            E-posta
+                            <span>
+                                AD SOYAD
+                            </span>
 
-                        </label>
+                            <strong>
+                                @Model.Name @Model.Surname
+                            </strong>
 
-                        <input id="companyUserEmail"
-                               type="email"
-                               class="form-control"
-                               value="@Model.Email"
-                               disabled />
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="company-user-info-item company-user-info-wide">
+
+                            <span>
+                                E-POSTA
+                            </span>
+
+                            <strong>
+                                @Model.Email
+                            </strong>
+
+                        </div>
 
                     </div>
 
+                </section>
 
-                    <hr class="my-4" />
+
+                <!-- =================================================
+                     ROLE MANAGEMENT
+                     ================================================= -->
+
+                <section class="company-user-card">
 
 
-                    <!-- =====================================================
-                         ROLE MANAGEMENT
-                         ===================================================== -->
+                    <div class="company-user-card-header">
 
-                    <h5 class="mb-3">
-                        Firma Rolü
-                    </h5>
+                        <div>
+
+                            <span>
+                                ORGANİZASYON ROLÜ
+                            </span>
+
+                            <h2>
+                                Firma rolünü yönetin
+                            </h2>
+
+                            <p>
+                                Kullanıcının firma içerisindeki rolünü değiştirin.
+                            </p>
+
+                        </div>
+
+
+                        <div class="company-user-card-icon"
+                             aria-hidden="true">
+
+                            R
+
+                        </div>
+
+                    </div>
 
 
                     <form asp-controller="CompanyManagement"
                           asp-action="UpdateUserRole"
-                          method="post">
+                          method="post"
+                          class="company-user-form">
 
                         @Html.AntiForgeryToken()
 
@@ -190,85 +478,167 @@
                                value="@Model.UserId" />
 
 
-                        <div class="mb-3">
+                        <div class="company-user-field">
 
                             <label for="companyRoleId"
-                                   class="form-label">
+                                   class="company-user-label">
 
                                 Kullanıcı Rolü
 
                             </label>
 
 
-                            <select id="companyRoleId"
-                                    name="companyRoleId"
-                                    class="form-select"
-                                    required>
+                            <div class="company-user-select-wrapper">
 
-                                <option value="">
-                                    Rol seçiniz...
-                                </option>
+                                <span class="company-user-input-icon"
+                                      aria-hidden="true">
+
+                                    R
+
+                                </span>
 
 
-                                @foreach (var role in Model.AvailableRoles)
-                                {
-                                    if (Model.CompanyRoleId == role.CompanyRoleId)
+                                <select id="companyRoleId"
+                                        name="companyRoleId"
+                                        class="company-user-select"
+                                        required>
+
+                                    <option value="">
+                                        Rol seçiniz...
+                                    </option>
+
+
+                                    @foreach (var role in Model.AvailableRoles)
                                     {
-                                        <option value="@role.CompanyRoleId"
-                                                selected>
+                                        if (Model.CompanyRoleId == role.CompanyRoleId)
+                                        {
+                                            <option value="@role.CompanyRoleId"
+                                                    selected>
 
-                                            @role.Name
+                                                @role.Name
 
-                                        </option>
+                                            </option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@role.CompanyRoleId">
+
+                                                @role.Name
+
+                                            </option>
+                                        }
                                     }
-                                    else
-                                    {
-                                        <option value="@role.CompanyRoleId">
 
-                                            @role.Name
+                                </select>
 
-                                        </option>
-                                    }
-                                }
-
-                            </select>
+                            </div>
 
                         </div>
 
 
-                        <button type="submit"
-                                class="btn btn-primary">
+                        <div class="company-user-form-actions">
 
-                            Rolü Güncelle
+                            <button type="submit"
+                                    class="company-user-primary-button">
 
-                        </button>
+                                Rolü Güncelle
+
+                                <span aria-hidden="true">
+                                    →
+                                </span>
+
+                            </button>
+
+                        </div>
 
                     </form>
 
+                </section>
 
-                    <hr class="my-4" />
-
-
-                    <!-- =====================================================
-                         ACCOUNT STATUS
-                         ===================================================== -->
-
-                    <h5 class="mb-2">
-                        Hesap Durumu
-                    </h5>
+            </div>
 
 
-                    <p class="text-muted">
+            <!-- =================================================
+                 RIGHT
+                 ================================================= -->
 
-                        Pasif kullanıcılar sisteme giriş yapamaz.
-                        Kullanıcının geçmiş verileri silinmez.
+            <aside class="company-user-side">
 
+
+                <!-- CURRENT STATUS -->
+
+                <section class="company-user-side-card">
+
+                    <span class="company-user-side-eyebrow">
+                        HESAP DURUMU
+                    </span>
+
+
+                    <h3>
+                        Kullanıcı erişimi
+                    </h3>
+
+
+                    <p>
+                        Kullanıcının sisteme giriş erişimini
+                        buradan yönetebilirsiniz.
                     </p>
+
+
+                    <div class="company-user-current-status">
+
+                        @if (Model.IsActive)
+                        {
+                            <div class="company-user-status-icon is-active">
+                                ✓
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    MEVCUT DURUM
+                                </span>
+
+                                <strong>
+                                    Hesap aktif
+                                </strong>
+
+                                <p>
+                                    Kullanıcı sisteme giriş yapabilir.
+                                </p>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="company-user-status-icon is-passive">
+                                !
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    MEVCUT DURUM
+                                </span>
+
+                                <strong>
+                                    Hesap pasif
+                                </strong>
+
+                                <p>
+                                    Kullanıcı sisteme giriş yapamaz.
+                                </p>
+
+                            </div>
+                        }
+
+                    </div>
 
 
                     <form asp-controller="CompanyManagement"
                           asp-action="ToggleUserActive"
-                          method="post">
+                          method="post"
+                          class="company-user-status-form">
 
                         @Html.AntiForgeryToken()
 
@@ -281,7 +651,7 @@
                         @if (Model.IsActive)
                         {
                             <button type="submit"
-                                    class="btn btn-outline-danger">
+                                    class="company-user-status-button is-danger">
 
                                 Kullanıcıyı Pasif Yap
 
@@ -290,7 +660,7 @@
                         else
                         {
                             <button type="submit"
-                                    class="btn btn-outline-success">
+                                    class="company-user-status-button is-success">
 
                                 Kullanıcıyı Aktif Yap
 
@@ -299,28 +669,66 @@
 
                     </form>
 
+                </section>
 
-                    <hr class="my-4" />
+
+                <!-- SECURITY -->
+
+                <section class="company-user-security">
+
+                    <div class="company-user-security-icon"
+                         aria-hidden="true">
+
+                        S
+
+                    </div>
 
 
-                    <!-- =====================================================
-                         BACK
-                         ===================================================== -->
+                    <div>
 
-                    <a asp-controller="CompanyManagement"
-                       asp-action="MyCompany"
-                       class="btn btn-outline-secondary">
+                        <span>
+                            HESAP GÜVENLİĞİ
+                        </span>
 
-                        ← Firma Yönetimine Dön
+                        <strong>
+                            Geçmiş veriler korunur
+                        </strong>
 
-                    </a>
+                        <p>
+                            Kullanıcı pasif hale getirildiğinde hesabın
+                            geçmiş verileri silinmez.
+                        </p>
 
-                </div>
+                    </div>
 
-            </div>
+                </section>
+
+            </aside>
 
         </div>
 
-    </div>
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer class="company-user-footer">
+
+            <div>
+
+                <span class="company-user-footer-dot"></span>
+
+                SecurityMasterclass
+
+            </div>
+
+
+            <span>
+                Organization Management
+            </span>
+
+        </footer>
+
+    </main>
 
 </div>

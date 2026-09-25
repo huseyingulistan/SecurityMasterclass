@@ -1,141 +1,175 @@
 ﻿@model SecurityMasterclass.WebUI.Models.LoginViewModel
 
 @{
+    Layout = null;
     ViewData["Title"] = "Giriş Yap";
 }
 
-<link rel="stylesheet"
-      href="~/css/login-page.css"
-      asp-append-version="true" />
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Giriş Yap | SecurityMasterclass</title>
+
+    <link rel="stylesheet"
+          href="~/css/auth-login.css"
+          asp-append-version="true" />
+
+</head>
 
 
-<div class="login-page">
+<body class="auth-body">
 
-    <div class="login-shell">
+    <main class="auth-page">
 
 
         <!-- =====================================================
-             LEFT SIDE
+             LEFT VISUAL SIDE
              ===================================================== -->
 
-        <section class="login-visual">
+        <section class="auth-visual">
 
-            <div class="login-brand">
 
-                <div class="login-brand-icon"
+            <!-- BRAND -->
+
+            <div class="auth-brand">
+
+                <div class="auth-brand-symbol"
                      aria-hidden="true">
-                    🛡️
+
+                    S
+
                 </div>
 
-                <div>
 
-                    <div class="login-brand-name">
+                <div class="auth-brand-text">
+
+                    <strong>
                         SecurityMasterclass
-                    </div>
+                    </strong>
 
-                    <div class="login-brand-subtitle">
+                    <span>
                         Secure Workspace
-                    </div>
+                    </span>
 
                 </div>
 
             </div>
 
 
-            <div class="login-visual-content">
+            <!-- =================================================
+                 VISUAL CENTER
+                 ================================================= -->
 
-                <span class="login-eyebrow">
+            <div class="auth-visual-center"
+                 aria-hidden="true">
+
+
+                <div class="auth-orbit auth-orbit-large">
+                </div>
+
+
+                <div class="auth-orbit auth-orbit-medium">
+                </div>
+
+
+                <div class="auth-orbit auth-orbit-small">
+                </div>
+
+
+                <div class="auth-core">
+
+                    <div class="auth-core-shield">
+
+                        S
+
+                    </div>
+
+                </div>
+
+
+                <div class="auth-floating-card auth-floating-card-one">
+
+                    <span>
+                        IDENTITY
+                    </span>
+
+                    <strong>
+                        Protected
+                    </strong>
+
+                </div>
+
+
+                <div class="auth-floating-card auth-floating-card-two">
+
+                    <span>
+                        TENANT
+                    </span>
+
+                    <strong>
+                        Isolated
+                    </strong>
+
+                </div>
+
+
+                <div class="auth-floating-card auth-floating-card-three">
+
+                    <span>
+                        AUDIT
+                    </span>
+
+                    <strong>
+                        Active
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 LEFT BOTTOM CONTENT
+                 ================================================= -->
+
+            <div class="auth-visual-content">
+
+                <span class="auth-visual-eyebrow">
                     GÜVENLİ ÇALIŞMA ALANI
                 </span>
 
 
                 <h1>
-                    Güvenlik ve iletişim
-                    tek merkezde.
+                    Güvenli erişim,
+                    <br />
+                    güçlü yönetim.
                 </h1>
 
 
                 <p>
-                    Firma kullanıcılarını yönetin,
-                    güvenli şekilde mesajlaşın ve
-                    sistem hareketlerini takip edin.
+                    Firma, kullanıcı, mesajlaşma ve güvenlik
+                    süreçlerinizi tek merkezden yönetin.
                 </p>
 
 
-                <div class="login-feature-list">
+                <div class="auth-visual-status">
 
-                    <div class="login-feature">
+                    <span class="auth-status-dot">
+                    </span>
 
-                        <div class="login-feature-number">
-                            01
-                        </div>
-
-                        <div>
-
-                            <strong>
-                                Güvenli Kimlik Doğrulama
-                            </strong>
-
-                            <span>
-                                ASP.NET Core Identity tabanlı giriş ve yetkilendirme.
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="login-feature">
-
-                        <div class="login-feature-number">
-                            02
-                        </div>
-
-                        <div>
-
-                            <strong>
-                                Tenant İzolasyonu
-                            </strong>
-
-                            <span>
-                                Firma kullanıcıları ve verileri birbirinden ayrılır.
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="login-feature">
-
-                        <div class="login-feature-number">
-                            03
-                        </div>
-
-                        <div>
-
-                            <strong>
-                                Güvenlik Takibi
-                            </strong>
-
-                            <span>
-                                Audit Log ve Security Events ile kritik hareketleri izleyin.
-                            </span>
-
-                        </div>
-
-                    </div>
+                    <span>
+                        Güvenlik katmanları aktif
+                    </span>
 
                 </div>
-
-            </div>
-
-
-            <div class="login-visual-footer">
-
-                <span class="login-status-dot"></span>
-
-                Güvenli bağlantı aktif
 
             </div>
 
@@ -143,27 +177,55 @@
 
 
         <!-- =====================================================
-             LOGIN FORM SIDE
+             RIGHT LOGIN SIDE
              ===================================================== -->
 
-        <section class="login-form-panel">
-
-            <div class="login-form-wrapper">
+        <section class="auth-login-panel">
 
 
-                <div class="login-form-header">
+            <div class="auth-login-container">
 
-                    <span class="login-form-eyebrow">
-                        HOŞ GELDİNİZ
+
+                <!-- =================================================
+                     HEADER
+                     ================================================= -->
+
+                <header class="auth-login-header">
+
+                    <span class="auth-login-eyebrow">
+                        SECURE WORKSPACE
                     </span>
 
+
                     <h2>
-                        Hesabınıza giriş yapın
+                        Hoş geldiniz
                     </h2>
 
+
                     <p>
-                        SecurityMasterclass çalışma alanınıza devam edin.
+                        Devam etmek için hesap bilgilerinizle giriş yapın.
                     </p>
+
+                </header>
+
+
+                <!-- =================================================
+                     SECURITY INFO
+                     ================================================= -->
+
+                <div class="auth-security-info">
+
+                    <span class="auth-security-check"
+                          aria-hidden="true">
+
+                        ✓
+
+                    </span>
+
+
+                    <span>
+                        Güvenli giriş ve oturum politikaları aktif.
+                    </span>
 
                 </div>
 
@@ -175,7 +237,7 @@
                 <form asp-controller="Login"
                       asp-action="Index"
                       method="post"
-                      class="login-form">
+                      class="auth-form">
 
                     @Html.AntiForgeryToken()
 
@@ -183,30 +245,34 @@
                     <!-- VALIDATION -->
 
                     <div asp-validation-summary="All"
-                         class="login-validation">
+                         class="auth-validation">
                     </div>
 
 
                     <!-- USERNAME -->
 
-                    <div class="login-field">
+                    <div class="auth-field">
 
                         <label asp-for="UserName"
-                               class="login-label">
+                               class="auth-label">
+
                             Kullanıcı Adı
+
                         </label>
 
 
-                        <div class="login-input-wrapper">
+                        <div class="auth-input-wrapper">
 
-                            <span class="login-input-icon"
+                            <span class="auth-input-icon"
                                   aria-hidden="true">
+
                                 &#64;
+
                             </span>
 
 
                             <input asp-for="UserName"
-                                   class="login-input"
+                                   class="auth-input"
                                    autocomplete="username"
                                    placeholder="Kullanıcı adınızı girin" />
 
@@ -214,7 +280,7 @@
 
 
                         <span asp-validation-for="UserName"
-                              class="login-field-error">
+                              class="auth-field-error">
                         </span>
 
                     </div>
@@ -222,36 +288,43 @@
 
                     <!-- PASSWORD -->
 
-                    <div class="login-field">
+                    <div class="auth-field">
 
-                        <div class="login-label-row">
+
+                        <div class="auth-label-row">
 
                             <label asp-for="Password"
-                                   class="login-label">
+                                   class="auth-label">
+
                                 Şifre
+
                             </label>
 
 
                             <a asp-controller="Login"
                                asp-action="ForgotPassword"
-                               class="login-forgot-link">
+                               class="auth-forgot-link">
+
                                 Şifremi unuttum
+
                             </a>
 
                         </div>
 
 
-                        <div class="login-input-wrapper">
+                        <div class="auth-input-wrapper">
 
-                            <span class="login-input-icon"
+                            <span class="auth-input-icon auth-password-icon"
                                   aria-hidden="true">
-                                •
+
+                                ●
+
                             </span>
 
 
                             <input asp-for="Password"
                                    type="password"
-                                   class="login-input"
+                                   class="auth-input"
                                    autocomplete="current-password"
                                    placeholder="Şifrenizi girin" />
 
@@ -259,21 +332,26 @@
 
 
                         <span asp-validation-for="Password"
-                              class="login-field-error">
+                              class="auth-field-error">
                         </span>
 
                     </div>
 
 
-                    <!-- LOGIN BUTTON -->
+                    <!-- SUBMIT -->
 
                     <button type="submit"
-                            class="login-submit-button">
+                            class="auth-submit-button">
 
-                        Giriş Yap
+                        <span>
+                            Giriş Yap
+                        </span>
 
-                        <span aria-hidden="true">
+                        <span class="auth-submit-arrow"
+                              aria-hidden="true">
+
                             →
+
                         </span>
 
                     </button>
@@ -282,43 +360,109 @@
 
 
                 <!-- =================================================
+                     DIVIDER
+                     ================================================= -->
+
+                <div class="auth-divider">
+
+                    <span></span>
+
+                    <strong>
+                        VEYA
+                    </strong>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- =================================================
+                     GOOGLE
+                     Görsel olarak hazır.
+                     Authentication henüz bağlı değil.
+                     ================================================= -->
+
+                <button type="button"
+                        class="auth-google-button"
+                        disabled>
+
+                    <span class="auth-google-symbol"
+                          aria-hidden="true">
+
+                        G
+
+                    </span>
+
+
+                    <span>
+                        Google ile devam et
+                    </span>
+
+
+                    <small>
+                        Yakında
+                    </small>
+
+                </button>
+
+
+                <!-- =================================================
                      REGISTER
                      ================================================= -->
 
-                <div class="login-register">
+                <div class="auth-register">
 
                     <span>
                         Henüz hesabınız yok mu?
                     </span>
 
+
                     <a asp-controller="Register"
                        asp-action="Index">
+
                         Hesap oluştur
+
                     </a>
 
                 </div>
 
 
                 <!-- =================================================
-                     SECURITY NOTE
+                     FOOTER
                      ================================================= -->
 
-                <div class="login-security-note">
+                <footer class="auth-footer">
+
+                    <span>
+                        SecurityMasterclass
+                    </span>
 
                     <span aria-hidden="true">
-                        🔒
+                        •
                     </span>
 
                     <span>
-                        Oturum bilgileriniz güvenli şekilde korunmaktadır.
+                        Güvenli çalışma alanı
                     </span>
 
-                </div>
+                </footer>
 
             </div>
 
         </section>
 
-    </div>
+    </main>
 
-</div>
+
+    <!-- =========================================================
+         VALIDATION
+         Layout=null olduğu için jQuery'yi burada yüklüyoruz.
+         ========================================================= -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+
+</html>

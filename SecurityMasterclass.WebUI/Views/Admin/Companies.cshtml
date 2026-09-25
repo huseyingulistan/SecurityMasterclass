@@ -2,234 +2,539 @@
 
 @{
     ViewData["Title"] = "Firma Yönetimi";
+
+    var totalCompanies =
+        Model?.Count ?? 0;
+
+    var activeCompanies =
+        Model?.Count(x => x.IsActive) ?? 0;
+
+    var passiveCompanies =
+        Model?.Count(x => !x.IsActive) ?? 0;
+
+    var totalUsers =
+        Model?.Sum(x => x.UserCount) ?? 0;
+
+    var totalRoles =
+        Model?.Sum(x => x.RoleCount) ?? 0;
 }
 
-<div class="container-fluid mt-4">
-
-    <!-- =====================================================
-         HEADER
-         ===================================================== -->
-
-    <div class="d-flex
-                justify-content-between
-                align-items-center
-                flex-wrap
-                gap-3
-                mb-4">
-
-        <div>
-
-            <h2 class="mb-1">
-                Firma Yönetimi
-            </h2>
-
-            <p class="text-muted mb-0">
-                Sisteme kayıtlı firmaları ve kullanım durumlarını yönetin.
-            </p>
-
-        </div>
+<link rel="stylesheet"
+      href="~/css/admin-companies.css"
+      asp-append-version="true" />
 
 
-        <a asp-controller="Admin"
-           asp-action="CreateCompany"
-           class="btn btn-primary">
+<div id="adminCompaniesPage"
+     class="admin-company-page"
+     data-theme="dark">
 
-            + Yeni Firma
+    <div class="admin-layout">
 
-        </a>
-
-    </div>
+        @await Html.PartialAsync("_AdminSidebar")
 
 
-    <!-- =====================================================
-         COMPANY LIST
-         ===================================================== -->
-
-    <div class="card border-0 shadow-sm">
-
-        <div class="card-body">
+        <main class="admin-main-content">
 
 
-            <div class="d-flex
-                        justify-content-between
-                        align-items-center
-                        mb-3">
+            <!-- HEADER -->
 
-                <h5 class="mb-0">
-                    Firmalar
-                </h5>
+            <header class="admin-company-header">
+
+                <div>
+
+                    <span class="admin-company-eyebrow">
+                        ADMINISTRATION
+                    </span>
+
+                    <h1>
+                        Firma Yönetimi
+                    </h1>
+
+                    <p>
+                        Sisteme kayıtlı firmaları, kullanıcı sayılarını,
+                        organizasyon rollerini ve kullanım durumlarını yönetin.
+                    </p>
+
+                </div>
 
 
-                <span class="badge bg-secondary">
+                <div class="admin-company-header-actions">
 
-                    @(Model?.Count ?? 0) firma
+                    <a asp-controller="Admin"
+                       asp-action="AuditLogs"
+                       class="admin-company-secondary-button">
 
+                        Audit Logs
+
+                    </a>
+
+                    <a asp-controller="Admin"
+                       asp-action="CreateCompany"
+                       class="admin-company-primary-button">
+
+                        <span aria-hidden="true">
+                            +
+                        </span>
+
+                        Yeni Firma
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="admin-company-stats">
+
+                <article class="admin-company-stat-card">
+
+                    <div class="admin-company-stat-top">
+
+                        <div class="admin-company-stat-icon">
+                            C
+                        </div>
+
+                        <span>
+                            TOPLAM FİRMA
+                        </span>
+
+                    </div>
+
+                    <strong>
+                        @totalCompanies
+                    </strong>
+
+                    <p>
+                        Sistemde kayıtlı organizasyon
+                    </p>
+
+                </article>
+
+
+                <article class="admin-company-stat-card">
+
+                    <div class="admin-company-stat-top">
+
+                        <div class="admin-company-stat-icon is-success">
+                            ✓
+                        </div>
+
+                        <span>
+                            AKTİF FİRMA
+                        </span>
+
+                    </div>
+
+                    <strong class="is-success-text">
+                        @activeCompanies
+                    </strong>
+
+                    <p>
+                        Kullanıma açık firma
+                    </p>
+
+                </article>
+
+
+                <article class="admin-company-stat-card">
+
+                    <div class="admin-company-stat-top">
+
+                        <div class="admin-company-stat-icon is-danger">
+                            !
+                        </div>
+
+                        <span>
+                            PASİF FİRMA
+                        </span>
+
+                    </div>
+
+                    <strong class="is-danger-text">
+                        @passiveCompanies
+                    </strong>
+
+                    <p>
+                        Kullanımı durdurulmuş firma
+                    </p>
+
+                </article>
+
+
+                <article class="admin-company-stat-card">
+
+                    <div class="admin-company-stat-top">
+
+                        <div class="admin-company-stat-icon is-info">
+                            U
+                        </div>
+
+                        <span>
+                            TOPLAM KULLANICI
+                        </span>
+
+                    </div>
+
+                    <strong>
+                        @totalUsers
+                    </strong>
+
+                    <p>
+                        Firmalara bağlı kullanıcı
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- OVERVIEW -->
+
+            <section class="admin-company-overview">
+
+                <div>
+
+                    <span class="admin-company-overview-label">
+                        ORGANIZATION OVERVIEW
+                    </span>
+
+                    <h2>
+                        Platform organizasyon yapısı
+                    </h2>
+
+                    <p>
+                        Firma ve özel rol yapılarının sistem genelindeki
+                        mevcut durumunu görüntüleyin.
+                    </p>
+
+                </div>
+
+
+                <div class="admin-company-overview-metrics">
+
+                    <div class="admin-company-overview-item">
+
+                        <span>
+                            FİRMA
+                        </span>
+
+                        <strong>
+                            @totalCompanies
+                        </strong>
+
+                    </div>
+
+                    <div class="admin-company-overview-divider"></div>
+
+                    <div class="admin-company-overview-item">
+
+                        <span>
+                            KULLANICI
+                        </span>
+
+                        <strong>
+                            @totalUsers
+                        </strong>
+
+                    </div>
+
+                    <div class="admin-company-overview-divider"></div>
+
+                    <div class="admin-company-overview-item">
+
+                        <span>
+                            ÖZEL ROL
+                        </span>
+
+                        <strong>
+                            @totalRoles
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TABLE -->
+
+            <section class="admin-company-table-card">
+
+                <div class="admin-company-table-header">
+
+                    <div>
+
+                        <span class="admin-company-table-eyebrow">
+                            TENANT MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Firmalar
+                        </h2>
+
+                        <p>
+                            Sisteme bağlı tüm firmaları ve kullanım
+                            durumlarını görüntüleyin.
+                        </p>
+
+                    </div>
+
+
+                    <div class="admin-company-table-count">
+
+                        <span>
+                            TOPLAM
+                        </span>
+
+                        <strong>
+                            @totalCompanies firma
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                @if (Model != null && Model.Any())
+                {
+                    <div class="admin-company-table-responsive">
+
+                        <table class="admin-company-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Firma</th>
+                                    <th>Kullanıcı</th>
+                                    <th>Özel Rol</th>
+                                    <th>Durum</th>
+                                    <th>Oluşturulma</th>
+                                    <th>İşlem</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                @foreach (var company in Model)
+                                {
+                                    var companyInitial =
+                                    !string.IsNullOrWhiteSpace(company.Name)
+                                    ? company.Name.Substring(0, 1).ToUpper()
+                                    : "?";
+
+                                    <tr>
+
+                                        <td>
+
+                                            <div class="admin-company-name">
+
+                                                <div class="admin-company-avatar">
+                                                    @companyInitial
+                                                </div>
+
+                                                <div>
+
+                                                    <strong>
+                                                        @company.Name
+                                                    </strong>
+
+                                                    <span>
+                                                        Company #@company.CompanyId
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <div class="admin-company-metric">
+
+                                                <span>U</span>
+
+                                                <strong>
+                                                    @company.UserCount
+                                                </strong>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <div class="admin-company-metric is-role">
+
+                                                <span>R</span>
+
+                                                <strong>
+                                                    @company.RoleCount
+                                                </strong>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            @if (company.IsActive)
+                                            {
+                                                <span class="admin-company-status is-active">
+
+                                                    <span></span>
+
+                                                    Aktif
+
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="admin-company-status is-passive">
+
+                                                    <span></span>
+
+                                                    Pasif
+
+                                                </span>
+                                            }
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <div class="admin-company-date">
+
+                                                <strong>
+                                                    @company.CreatedDate.ToString("dd.MM.yyyy")
+                                                </strong>
+
+                                                <span>
+                                                    @company.CreatedDate.ToString("HH:mm")
+                                                </span>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <a asp-controller="Admin"
+                                               asp-action="CompanyDetail"
+                                               asp-route-id="@company.CompanyId"
+                                               class="admin-company-detail-button">
+
+                                                Detay
+
+                                                <span aria-hidden="true">
+                                                    →
+                                                </span>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="admin-company-empty-state">
+
+                        <div class="admin-company-empty-icon">
+                            C
+                        </div>
+
+                        <span>
+                            COMPANIES
+                        </span>
+
+                        <h3>
+                            Henüz firma bulunmuyor
+                        </h3>
+
+                        <p>
+                            Sistemde ilk organizasyonu oluşturarak
+                            firma yönetimine başlayabilirsiniz.
+                        </p>
+
+                        <a asp-controller="Admin"
+                           asp-action="CreateCompany"
+                           class="admin-company-empty-button">
+
+                            Yeni Firma Oluştur
+
+                        </a>
+
+                    </div>
+                }
+
+            </section>
+
+
+            <!-- INFO -->
+
+            <section class="admin-company-info">
+
+                <div class="admin-company-info-icon">
+                    S
+                </div>
+
+                <div>
+
+                    <span>
+                        TENANT ADMINISTRATION
+                    </span>
+
+                    <strong>
+                        Firmalar birbirinden bağımsız çalışma alanlarıdır.
+                    </strong>
+
+                    <p>
+                        Firma detayları üzerinden organizasyon durumu,
+                        kullanıcı yapısı ve firma bazlı yönetim işlemleri
+                        kontrol edilebilir.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <footer class="admin-company-footer">
+
+                <div>
+
+                    <span class="admin-company-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+                <span>
+                    Administration / Companies
                 </span>
 
-            </div>
+            </footer>
 
-
-            @if (Model != null && Model.Any())
-            {
-                <div class="table-responsive">
-
-                    <table class="table
-                                      table-hover
-                                      align-middle">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Firma
-                                </th>
-
-                                <th>
-                                    Kullanıcı
-                                </th>
-
-                                <th>
-                                    Özel Rol
-                                </th>
-
-                                <th>
-                                    Durum
-                                </th>
-
-                                <th>
-                                    Oluşturulma
-                                </th>
-
-                                <th>
-                                    İşlem
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody>
-
-                            @foreach (var company in Model)
-                            {
-                                <tr>
-
-
-                                    <!-- COMPANY NAME -->
-
-                                    <td>
-
-                                        <strong>
-                                            @company.Name
-                                        </strong>
-
-                                    </td>
-
-
-                                    <!-- USER COUNT -->
-
-                                    <td>
-
-                                        <span class="badge bg-info text-dark">
-
-                                            @company.UserCount
-
-                                        </span>
-
-                                    </td>
-
-
-                                    <!-- ROLE COUNT -->
-
-                                    <td>
-
-                                        <span class="badge bg-secondary">
-
-                                            @company.RoleCount
-
-                                        </span>
-
-                                    </td>
-
-
-                                    <!-- STATUS -->
-
-                                    <td>
-
-                                        @if (company.IsActive)
-                                        {
-                                            <span class="badge bg-success">
-
-                                                Aktif
-
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-danger">
-
-                                                Pasif
-
-                                            </span>
-                                        }
-
-                                    </td>
-
-
-                                    <!-- CREATED DATE -->
-
-                                    <td>
-
-                                        @company.CreatedDate.ToString(
-                                        "dd.MM.yyyy HH:mm"
-                                                                )
-
-                            </td>
-
-
-                            <!-- ACTION -->
-
-                            <td>
-
-                                <a asp-controller="Admin"
-                                   asp-action="CompanyDetail"
-                                   asp-route-id="@company.CompanyId"
-                                   class="btn
-                                                  btn-sm
-                                                  btn-outline-primary">
-
-                                    Detay
-
-                                </a>
-
-                            </td>
-
-                        </tr>
-                                                }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-            }
-            else
-            {
-                <div class="alert
-                                alert-light
-                                border
-                                text-center
-                                mb-0"
-                     role="status">
-
-                    Henüz firma bulunmuyor.
-
-                </div>
-            }
-
-        </div>
+        </main>
 
     </div>
 

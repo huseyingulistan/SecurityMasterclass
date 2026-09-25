@@ -4,162 +4,106 @@
     ViewData["Title"] = "Yeni Firma Rolü";
 }
 
-<div class="container mt-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-lg-7">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-4">
+<link rel="stylesheet"
+      href="~/css/company-create-role.css"
+      asp-append-version="true" />
 
 
-                    <!-- =====================================================
-                         HEADER
-                         ===================================================== -->
-
-                    <div class="mb-4">
-
-                        <h3 class="mb-1">
-                            Yeni Firma Rolü
-                        </h3>
-
-                        <p class="text-muted mb-0">
-                            Firmanız için yeni bir kullanıcı rolü oluşturun.
-                        </p>
-
-                    </div>
+<div class="company-role-workspace">
 
 
-                    <!-- =====================================================
-                         CREATE ROLE FORM
-                         ===================================================== -->
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
 
-                    <form asp-controller="CompanyManagement"
-                          asp-action="CreateRole"
-                          method="post">
+    <section class="company-role-hero">
 
-                        @Html.AntiForgeryToken()
+        <div class="company-role-hero-inner">
 
 
-                        <!-- =================================================
-                             COMPANY
-                             ================================================= -->
+            <!-- LEFT -->
 
-                        <input asp-for="CompanyId"
-                               type="hidden" />
+            <div class="company-role-hero-content">
 
-
-                        <!-- =================================================
-                             VALIDATION
-                             ================================================= -->
-
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
-                        </div>
+                <span class="company-role-eyebrow">
+                    ORGANIZATION MANAGEMENT
+                </span>
 
 
-                        <!-- =================================================
-                             ROLE NAME
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Name"
-                                   class="form-label">
-
-                                Rol Adı
-
-                            </label>
+                <h1>
+                    Yeni firma
+                    <span>rolü.</span>
+                </h1>
 
 
-                            <input asp-for="Name"
-                                   class="form-control"
-                                   autocomplete="off"
-                                   placeholder="Örn: İnsan Kaynakları" />
+                <p>
+                    Organizasyon yapınıza uygun yeni bir firma rolü oluşturun
+                    ve firma yönetim yetkisini belirleyin.
+                </p>
 
 
-                            <span asp-validation-for="Name"
-                                  class="text-danger">
-                            </span>
+                <a asp-controller="CompanyManagement"
+                   asp-action="MyCompany"
+                   class="company-role-back">
 
-                        </div>
+                    <span aria-hidden="true">
+                        ←
+                    </span>
 
+                    Firma Yönetimine Dön
 
-                        <!-- =================================================
-                             DESCRIPTION
-                             ================================================= -->
+                </a>
 
-                        <div class="mb-4">
-
-                            <label asp-for="Description"
-                                   class="form-label">
-
-                                Açıklama
-
-                            </label>
+            </div>
 
 
-                            <textarea asp-for="Description"
-                                      class="form-control"
-                                      rows="4"
-                                      placeholder="Rolün görev ve sorumluluklarını yazın..."></textarea>
+            <!-- RIGHT VISUAL -->
+
+            <div class="company-role-hero-visual"
+                 aria-hidden="true">
 
 
-                            <span asp-validation-for="Description"
-                                  class="text-danger">
-                            </span>
+                <div class="company-role-orbit company-role-orbit-one">
+                </div>
 
-                        </div>
+                <div class="company-role-orbit company-role-orbit-two">
+                </div>
 
-
-                        <!-- =================================================
-                             COMPANY MANAGEMENT PERMISSION
-                             ================================================= -->
-
-                        <div class="form-check mb-4">
-
-                            <input asp-for="CanManageCompany"
-                                   class="form-check-input"
-                                   type="checkbox" />
+                <div class="company-role-orbit company-role-orbit-three">
+                </div>
 
 
-                            <label asp-for="CanManageCompany"
-                                   class="form-check-label">
+                <div class="company-role-core">
 
-                                Bu rol firma kullanıcılarını ve rollerini yönetebilsin
+                    <span>
+                        R
+                    </span>
 
-                            </label>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
-
-                        <div class="d-flex gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-
-                                Rol Oluştur
-
-                            </button>
+                </div>
 
 
-                            <a asp-controller="CompanyManagement"
-                               asp-action="MyCompany"
-                               class="btn btn-outline-secondary">
+                <div class="company-role-floating company-role-floating-one">
 
-                                Vazgeç
+                    <span>
+                        ROLE
+                    </span>
 
-                            </a>
+                    <strong>
+                        Permission
+                    </strong>
 
-                        </div>
+                </div>
 
-                    </form>
+
+                <div class="company-role-floating company-role-floating-two">
+
+                    <span>
+                        ACCESS
+                    </span>
+
+                    <strong>
+                        Management
+                    </strong>
 
                 </div>
 
@@ -167,6 +111,467 @@
 
         </div>
 
-    </div>
+
+        <!-- =================================================
+             STATUS BAR
+             ================================================= -->
+
+        <div class="company-role-status-bar">
+
+
+            <div class="company-role-status-item">
+
+                <div class="company-role-status-number">
+                    01
+                </div>
+
+                <div>
+
+                    <span>
+                        ROL
+                    </span>
+
+                    <strong>
+                        Rol tanımlama
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="company-role-status-divider"></div>
+
+
+            <div class="company-role-status-item">
+
+                <div class="company-role-status-number">
+                    02
+                </div>
+
+                <div>
+
+                    <span>
+                        AÇIKLAMA
+                    </span>
+
+                    <strong>
+                        Sorumluluk tanımı
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="company-role-status-divider"></div>
+
+
+            <div class="company-role-status-item">
+
+                <div class="company-role-status-number">
+                    03
+                </div>
+
+                <div>
+
+                    <span>
+                        YETKİ
+                    </span>
+
+                    <strong>
+                        Firma yönetimi
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT
+         ===================================================== -->
+
+    <main class="company-role-content">
+
+
+        <div class="company-role-layout">
+
+
+            <!-- =================================================
+                 FORM
+                 ================================================= -->
+
+            <section class="company-role-card">
+
+
+                <div class="company-role-card-header">
+
+
+                    <div>
+
+                        <span>
+                            ROL BİLGİLERİ
+                        </span>
+
+                        <h2>
+                            Yeni rol oluşturun
+                        </h2>
+
+                        <p>
+                            Rolün adını, açıklamasını ve firma yönetim
+                            yetkisini belirleyin.
+                        </p>
+
+                    </div>
+
+
+                    <div class="company-role-card-icon"
+                         aria-hidden="true">
+
+                        R
+
+                    </div>
+
+                </div>
+
+
+                <form asp-controller="CompanyManagement"
+                      asp-action="CreateRole"
+                      method="post"
+                      class="company-role-form">
+
+                    @Html.AntiForgeryToken()
+
+
+                    <!-- COMPANY -->
+
+                    <input asp-for="CompanyId"
+                           type="hidden" />
+
+
+                    <!-- VALIDATION -->
+
+                    <div asp-validation-summary="All"
+                         class="company-role-validation">
+                    </div>
+
+
+                    <!-- ROLE NAME -->
+
+                    <div class="company-role-field">
+
+                        <label asp-for="Name"
+                               class="company-role-label">
+
+                            Rol Adı
+
+                        </label>
+
+
+                        <div class="company-role-input-wrapper">
+
+                            <span class="company-role-input-icon"
+                                  aria-hidden="true">
+
+                                R
+
+                            </span>
+
+
+                            <input asp-for="Name"
+                                   class="company-role-input"
+                                   autocomplete="off"
+                                   placeholder="Örn: İnsan Kaynakları" />
+
+                        </div>
+
+
+                        <span asp-validation-for="Name"
+                              class="company-role-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="company-role-field">
+
+                        <div class="company-role-label-row">
+
+                            <label asp-for="Description"
+                                   class="company-role-label">
+
+                                Açıklama
+
+                            </label>
+
+
+                            <span>
+                                Rolün görev ve sorumlulukları
+                            </span>
+
+                        </div>
+
+
+                        <textarea asp-for="Description"
+                                  class="company-role-textarea"
+                                  rows="6"
+                                  placeholder="Rolün görev ve sorumluluklarını yazın..."></textarea>
+
+
+                        <span asp-validation-for="Description"
+                              class="company-role-field-error">
+                        </span>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         MANAGEMENT PERMISSION
+                         ================================================= -->
+
+                    <div class="company-role-permission">
+
+
+                        <div class="company-role-permission-content">
+
+
+                            <div class="company-role-permission-icon"
+                                 aria-hidden="true">
+
+                                M
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Firma yönetim yetkisi
+                                </strong>
+
+                                <p>
+                                    Bu rol kullanıcıları ve firma rollerini
+                                    yönetme yetkisine sahip olsun.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <label class="company-role-switch">
+
+                            <input asp-for="CanManageCompany"
+                                   type="checkbox" />
+
+                            <span class="company-role-switch-slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <span asp-validation-for="CanManageCompany"
+                          class="company-role-field-error">
+                    </span>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="company-role-actions">
+
+
+                        <button type="submit"
+                                class="company-role-submit">
+
+                            Rol Oluştur
+
+                            <span aria-hidden="true">
+                                →
+                            </span>
+
+                        </button>
+
+
+                        <a asp-controller="CompanyManagement"
+                           asp-action="MyCompany"
+                           class="company-role-cancel">
+
+                            Vazgeç
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================================
+                 SIDE
+                 ================================================= -->
+
+            <aside class="company-role-side">
+
+
+                <section class="company-role-side-card">
+
+                    <span class="company-role-side-eyebrow">
+                        YETKİ YAPISI
+                    </span>
+
+
+                    <h3>
+                        Rol neyi belirler?
+                    </h3>
+
+
+                    <p>
+                        Firma rolleri kullanıcıların organizasyon
+                        içerisindeki sorumluluk ve yönetim yetkilerini belirler.
+                    </p>
+
+
+                    <div class="company-role-feature-list">
+
+
+                        <div class="company-role-feature">
+
+                            <span>
+                                01
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Organizasyon rolü
+                                </strong>
+
+                                <p>
+                                    Kullanıcının firma içerisindeki görevi tanımlanır.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="company-role-feature">
+
+                            <span>
+                                02
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Yönetim yetkisi
+                                </strong>
+
+                                <p>
+                                    Gerekirse kullanıcı ve rol yönetimi yetkisi verilir.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="company-role-feature">
+
+                            <span>
+                                03
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Tenant sınırı
+                                </strong>
+
+                                <p>
+                                    Rol yalnızca bağlı olduğu firma içerisinde kullanılır.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="company-role-info-card">
+
+
+                    <div class="company-role-info-icon"
+                         aria-hidden="true">
+
+                        S
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            YETKİ GÜVENLİĞİ
+                        </span>
+
+                        <strong>
+                            Yönetim yetkisini kontrollü verin
+                        </strong>
+
+                        <p>
+                            Firma yönetim izni yalnızca kullanıcı ve
+                            rol yönetmesi gereken rollerde açılmalıdır.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer class="company-role-footer">
+
+            <div>
+
+                <span class="company-role-footer-dot"></span>
+
+                SecurityMasterclass
+
+            </div>
+
+
+            <span>
+                Organization Management
+            </span>
+
+        </footer>
+
+    </main>
 
 </div>
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

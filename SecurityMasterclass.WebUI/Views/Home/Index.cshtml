@@ -14,7 +14,8 @@
       asp-append-version="true" />
 
 
-<div class="home-dashboard">
+<div class="home-workspace">
+
 
     <!-- =====================================================
          HERO
@@ -22,38 +23,572 @@
 
     <section class="home-hero">
 
-        <div class="home-hero-content">
 
-            <div class="home-eyebrow">
-                SECURITYMASTERCLASS
+        <div class="home-hero-inner">
+
+
+            <!-- LEFT CONTENT -->
+
+            <div class="home-hero-content">
+
+                <span class="home-eyebrow">
+                    SECURITYMASTERCLASS
+                </span>
+
+
+                <h1>
+                    Hoş geldin,
+                    <span>@userName</span>
+                </h1>
+
+
+                <p>
+                    Güvenli mesajlaşma, firma yönetimi ve güvenlik
+                    süreçlerini tek çalışma alanından yönetin.
+                </p>
+
+
+                <div class="home-hero-actions">
+
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       class="home-primary-button">
+
+                        Mesajlara Git
+
+                        <span aria-hidden="true">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Profile"
+                       asp-action="Index"
+                       class="home-secondary-button">
+
+                        Profilim
+
+                    </a>
+
+                </div>
+
             </div>
 
 
-            <h1 class="home-title">
+            <!-- RIGHT DECORATIVE VISUAL -->
 
-                Hoş geldin,
-                <span>
-                    @userName
-                </span>
-
-            </h1>
+            <div class="home-hero-visual"
+                 aria-hidden="true">
 
 
-            <p class="home-description">
+                <div class="home-orbit home-orbit-one">
+                </div>
 
-                Güvenli mesajlaşma, firma yönetimi ve güvenlik
-                operasyonlarını tek merkezden yönet.
+                <div class="home-orbit home-orbit-two">
+                </div>
 
-            </p>
+                <div class="home-orbit home-orbit-three">
+                </div>
 
 
-            <div class="home-hero-actions">
+                <div class="home-core">
+
+                    <div class="home-core-symbol">
+                        S
+                    </div>
+
+                </div>
+
+
+                <div class="home-floating-badge home-floating-badge-one">
+
+                    <span>
+                        IDENTITY
+                    </span>
+
+                    <strong>
+                        Protected
+                    </strong>
+
+                </div>
+
+
+                <div class="home-floating-badge home-floating-badge-two">
+
+                    <span>
+                        TENANT
+                    </span>
+
+                    <strong>
+                        Isolated
+                    </strong>
+
+                </div>
+
+
+                <div class="home-floating-badge home-floating-badge-three">
+
+                    <span>
+                        SECURITY
+                    </span>
+
+                    <strong>
+                        Monitored
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             STATUS STRIP
+             ================================================= -->
+
+        <div class="home-status-strip">
+
+
+            <div class="home-status-item">
+
+                <span class="home-status-dot"></span>
+
+                <div>
+
+                    <span>
+                        OTURUM
+                    </span>
+
+                    <strong>
+                        Güvenli oturum aktif
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-status-separator"></div>
+
+
+            <div class="home-status-item">
+
+                <div class="home-status-number">
+                    01
+                </div>
+
+                <div>
+
+                    <span>
+                        KİMLİK
+                    </span>
+
+                    <strong>
+                        Identity koruması
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-status-separator"></div>
+
+
+            <div class="home-status-item">
+
+                <div class="home-status-number">
+                    02
+                </div>
+
+                <div>
+
+                    <span>
+                        TENANT
+                    </span>
+
+                    <strong>
+                        Firma veri izolasyonu
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-status-separator"></div>
+
+
+            <div class="home-status-item">
+
+                <div class="home-status-number">
+                    03
+                </div>
+
+                <div>
+
+                    <span>
+                        GÜVENLİK
+                    </span>
+
+                    <strong>
+                        Koruma katmanları
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <div class="home-content">
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+             ================================================= -->
+
+        <section class="home-section">
+
+
+            <header class="home-section-header">
+
+                <div>
+
+                    <span class="home-section-eyebrow">
+                        HIZLI ERİŞİM
+                    </span>
+
+                    <h2>
+                        Bugün ne yapmak istiyorsun?
+                    </h2>
+
+                    <p>
+                        Sık kullandığınız alanlara tek tıkla ulaşın.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <div class="home-action-grid">
+
+
+                <!-- NEW MESSAGE -->
+
+                <a asp-controller="Message"
+                   asp-action="Create"
+                   class="home-action-card">
+
+                    <div class="home-action-header">
+
+                        <div class="home-action-icon">
+                            ✉
+                        </div>
+
+                        <span class="home-action-arrow"
+                              aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="home-action-body">
+
+                        <span class="home-action-category">
+                            MESAJLAŞMA
+                        </span>
+
+                        <h3>
+                            Yeni Mesaj
+                        </h3>
+
+                        <p>
+                            Firmanızdaki bir kullanıcıya güvenli mesaj gönderin.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- INBOX -->
 
                 <a asp-controller="Message"
                    asp-action="Inbox"
-                   class="home-primary-button">
+                   class="home-action-card">
 
-                    Mesajlara Git
+                    <div class="home-action-header">
+
+                        <div class="home-action-icon">
+                            ↓
+                        </div>
+
+                        <span class="home-action-arrow"
+                              aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="home-action-body">
+
+                        <span class="home-action-category">
+                            GELEN KUTUSU
+                        </span>
+
+                        <h3>
+                            Mesajlarım
+                        </h3>
+
+                        <p>
+                            Gelen, okunmamış ve yıldızlı mesajlarınızı yönetin.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- COMPANY -->
+
+                <a asp-controller="CompanyManagement"
+                   asp-action="MyCompany"
+                   class="home-action-card">
+
+                    <div class="home-action-header">
+
+                        <div class="home-action-icon">
+                            ◫
+                        </div>
+
+                        <span class="home-action-arrow"
+                              aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="home-action-body">
+
+                        <span class="home-action-category">
+                            ORGANİZASYON
+                        </span>
+
+                        <h3>
+                            Firma Yönetimi
+                        </h3>
+
+                        <p>
+                            Kullanıcıları ve organizasyon rollerini yönetin.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROFILE -->
+
+                <a asp-controller="Profile"
+                   asp-action="Index"
+                   class="home-action-card">
+
+                    <div class="home-action-header">
+
+                        <div class="home-action-icon">
+                            ◎
+                        </div>
+
+                        <span class="home-action-arrow"
+                              aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="home-action-body">
+
+                        <span class="home-action-category">
+                            HESABIM
+                        </span>
+
+                        <h3>
+                            Profilim
+                        </h3>
+
+                        <p>
+                            Profil ve hesap bilgilerinizi görüntüleyin.
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PLATFORM SECTION
+             ================================================= -->
+
+        <section class="home-platform">
+
+
+            <div class="home-platform-intro">
+
+                <span class="home-section-eyebrow">
+                    PLATFORM
+                </span>
+
+
+                <h2>
+                    Güvenli çalışma alanınız.
+                </h2>
+
+
+                <p>
+                    SecurityMasterclass, organizasyon yönetimi,
+                    güvenli iletişim ve güvenlik süreçlerini tek
+                    bir yapıda birleştirir.
+                </p>
+
+            </div>
+
+
+            <div class="home-platform-grid">
+
+
+                <article class="home-platform-card">
+
+                    <div class="home-platform-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <span>
+                            COMMUNICATION
+                        </span>
+
+                        <h3>
+                            Güvenli İletişim
+                        </h3>
+
+                        <p>
+                            Tenant-aware mesajlaşma, SignalR bildirimleri
+                            ve okunma takibi.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="home-platform-card">
+
+                    <div class="home-platform-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ORGANIZATION
+                        </span>
+
+                        <h3>
+                            Firma Yönetimi
+                        </h3>
+
+                        <p>
+                            Kullanıcılar, roller ve firma bazlı
+                            yetkilendirme yönetimi.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="home-platform-card">
+
+                    <div class="home-platform-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <span>
+                            SECURITY
+                        </span>
+
+                        <h3>
+                            Güvenlik İzleme
+                        </h3>
+
+                        <p>
+                            Audit Log, Security Events ve sistem
+                            güvenlik katmanları.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ADMIN
+             ================================================= -->
+        @if (isAdmin)
+        {
+            <section class="home-admin">
+
+                <div>
+
+                    <span class="home-admin-eyebrow">
+                        PLATFORM ADMIN
+                    </span>
+
+
+                    <h2>
+                        Yönetim merkezine erişin.
+                    </h2>
+
+
+                    <p>
+                        Kullanıcıları, firmaları, güvenlik olaylarını ve
+                        sistem hareketlerini merkezi panelden yönetin.
+                    </p>
+
+                </div>
+
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="home-admin-button">
+
+                    Admin Dashboard
 
                     <span aria-hidden="true">
                         →
@@ -61,447 +596,30 @@
 
                 </a>
 
-
-                <a asp-controller="Profile"
-                   asp-action="Index"
-                   class="home-secondary-button">
-
-                    Profilim
-
-                </a>
-
-            </div>
-
-        </div>
+            </section>
+        }
 
 
-        <div class="home-security-panel">
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
 
-            <div class="security-panel-header">
-
-                <div>
-
-                    <span class="security-panel-label">
-                        PLATFORM DURUMU
-                    </span>
-
-                    <h2>
-                        Güvenlik Katmanları Aktif
-                    </h2>
-
-                </div>
-
-
-                <div class="security-status-indicator"
-                     aria-label="Sistem aktif">
-
-                    <span class="security-status-dot"></span>
-
-                    Aktif
-
-                </div>
-
-            </div>
-
-
-            <div class="security-feature-list">
-
-
-                <div class="security-feature-item">
-
-                    <div class="security-feature-icon">
-                        01
-                    </div>
-
-                    <div>
-
-                        <strong>
-                            Kimlik Doğrulama
-                        </strong>
-
-                        <span>
-                            Identity ve güvenli oturum yönetimi
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="security-feature-item">
-
-                    <div class="security-feature-icon">
-                        02
-                    </div>
-
-                    <div>
-
-                        <strong>
-                            Tenant İzolasyonu
-                        </strong>
-
-                        <span>
-                            Firma bazlı veri ve kullanıcı ayrımı
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="security-feature-item">
-
-                    <div class="security-feature-icon">
-                        03
-                    </div>
-
-                    <div>
-
-                        <strong>
-                            Güvenlik Katmanları
-                        </strong>
-
-                        <span>
-                            CSP, Rate Limiting ve Audit Logging
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         QUICK ACTIONS
-         ===================================================== -->
-
-    <section class="home-section">
-
-        <div class="home-section-heading">
+        <footer class="home-footer">
 
             <div>
 
-                <span class="home-section-eyebrow">
-                    HIZLI ERİŞİM
-                </span>
+                <span class="home-footer-dot"></span>
 
-                <h2>
-                    Bugün ne yapmak istiyorsun?
-                </h2>
+                SecurityMasterclass
 
             </div>
 
-        </div>
 
+            <span>
+                Secure Workspace
+            </span>
 
-        <div class="home-action-grid">
-
-
-            <!-- NEW MESSAGE -->
-
-            <a asp-controller="Message"
-               asp-action="Create"
-               class="home-action-card">
-
-                <div class="home-action-top">
-
-                    <div class="home-action-icon">
-                        ✉
-                    </div>
-
-                    <span class="home-action-arrow"
-                          aria-hidden="true">
-
-                        ↗
-
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <h3>
-                        Yeni Mesaj
-                    </h3>
-
-                    <p>
-                        Firmanızdaki bir kullanıcıya güvenli mesaj gönderin.
-                    </p>
-
-                </div>
-
-            </a>
-
-
-            <!-- INBOX -->
-
-            <a asp-controller="Message"
-               asp-action="Inbox"
-               class="home-action-card">
-
-                <div class="home-action-top">
-
-                    <div class="home-action-icon">
-                        ↓
-                    </div>
-
-                    <span class="home-action-arrow"
-                          aria-hidden="true">
-
-                        ↗
-
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <h3>
-                        Gelen Kutusu
-                    </h3>
-
-                    <p>
-                        Mesajlarınızı, okunmamış içerikleri ve yıldızlıları yönetin.
-                    </p>
-
-                </div>
-
-            </a>
-
-
-            <!-- COMPANY -->
-
-            <a asp-controller="CompanyManagement"
-               asp-action="MyCompany"
-               class="home-action-card">
-
-                <div class="home-action-top">
-
-                    <div class="home-action-icon">
-                        ◫
-                    </div>
-
-                    <span class="home-action-arrow"
-                          aria-hidden="true">
-
-                        ↗
-
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <h3>
-                        Firma Yönetimi
-                    </h3>
-
-                    <p>
-                        Firma kullanıcılarını ve organizasyon rollerini görüntüleyin.
-                    </p>
-
-                </div>
-
-            </a>
-
-
-            <!-- PROFILE -->
-
-            <a asp-controller="Profile"
-               asp-action="Index"
-               class="home-action-card">
-
-                <div class="home-action-top">
-
-                    <div class="home-action-icon">
-                        ◎
-                    </div>
-
-                    <span class="home-action-arrow"
-                          aria-hidden="true">
-
-                        ↗
-
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <h3>
-                        Hesabım
-                    </h3>
-
-                    <p>
-                        Profil ve hesap bilgilerinizi görüntüleyin veya güncelleyin.
-                    </p>
-
-                </div>
-
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         PLATFORM MODULES
-         ===================================================== -->
-
-    <section class="home-section">
-
-        <div class="home-section-heading">
-
-            <div>
-
-                <span class="home-section-eyebrow">
-                    PLATFORM
-                </span>
-
-                <h2>
-                    SecurityMasterclass
-                </h2>
-
-            </div>
-
-        </div>
-
-
-        <div class="home-module-grid">
-
-
-            <article class="home-module-card">
-
-                <div class="home-module-number">
-                    01
-                </div>
-
-                <div>
-
-                    <h3>
-                        Güvenli İletişim
-                    </h3>
-
-                    <p>
-                        Tenant-aware mesajlaşma, gerçek zamanlı SignalR
-                        bildirimleri ve okunma takibi.
-                    </p>
-
-                </div>
-
-            </article>
-
-
-            <article class="home-module-card">
-
-                <div class="home-module-number">
-                    02
-                </div>
-
-                <div>
-
-                    <h3>
-                        Organizasyon Yönetimi
-                    </h3>
-
-                    <p>
-                        Firma kullanıcıları, özel roller ve yetkilendirme
-                        politikalarını merkezi olarak yönetin.
-                    </p>
-
-                </div>
-
-            </article>
-
-
-            <article class="home-module-card">
-
-                <div class="home-module-number">
-                    03
-                </div>
-
-                <div>
-
-                    <h3>
-                        Güvenlik İzleme
-                    </h3>
-
-                    <p>
-                        Audit Log ve Security Event kayıtlarıyla kritik
-                        hareketleri takip edin.
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         ADMIN AREA
-         ===================================================== -->
-    @if (isAdmin)
-    {
-        <section class="home-admin-banner">
-
-            <div>
-
-                <span class="home-section-eyebrow">
-                    PLATFORM ADMIN
-                </span>
-
-                <h2>
-                    Yönetim merkezine eriş
-                </h2>
-
-                <p>
-                    Kullanıcıları, firmaları, güvenlik olaylarını ve
-                    sistem hareketlerini merkezi panelden yönet.
-                </p>
-
-            </div>
-
-
-            <a asp-controller="Admin"
-               asp-action="Index"
-               class="home-admin-button">
-
-                Admin Dashboard
-
-                <span aria-hidden="true">
-                    →
-                </span>
-
-            </a>
-
-        </section>
-    }
-
-
-    <!-- =====================================================
-         FOOTER MESSAGE
-         ===================================================== -->
-
-    <div class="home-footer-note">
-
-        <span class="home-footer-dot"></span>
-
-        <span>
-            SecurityMasterclass güvenli çalışma alanı
-        </span>
+        </footer>
 
     </div>
 

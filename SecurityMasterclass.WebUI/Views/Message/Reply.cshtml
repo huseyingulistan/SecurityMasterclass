@@ -30,92 +30,148 @@
         <aside class="message-sidebar">
 
 
-            <div class="message-sidebar-brand">
+            <div class="message-sidebar-top">
 
-                <div class="message-sidebar-brand-icon"
-                     aria-hidden="true">
-                    ✉
+
+                <!-- BRAND -->
+
+                <div class="message-sidebar-brand">
+
+                    <div class="message-sidebar-brand-icon"
+                         aria-hidden="true">
+                        S
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            SecurityMasterclass
+                        </strong>
+
+                        <span>
+                            Secure Communication
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <div>
 
-                    <strong>
-                        Mesajlar
-                    </strong>
+                <!-- NEW MESSAGE -->
 
-                    <span>
-                        Secure Workspace
+                <a asp-controller="Message"
+                   asp-action="Create"
+                   class="message-compose-button">
+
+                    <span aria-hidden="true">
+                        +
                     </span>
 
-                </div>
+                    Yeni Mesaj
+
+                </a>
+
+
+                <!-- NAVIGATION -->
+
+                <nav class="message-sidebar-nav">
+
+
+                    <span class="message-nav-label">
+                        MESAJLAR
+                    </span>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       class="message-nav-item active">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ↓
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gelen Kutusu
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Outbox"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ↑
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gönderilenler
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Starred"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ★
+                        </span>
+
+                        <span class="message-nav-text">
+                            Yıldızlı
+                        </span>
+
+                    </a>
+
+
+                    <span class="message-nav-label message-nav-second-label">
+                        ÇALIŞMA ALANI
+                    </span>
+
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ◫
+                        </span>
+
+                        <span class="message-nav-text">
+                            Ana Sayfa
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Profile"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ◎
+                        </span>
+
+                        <span class="message-nav-text">
+                            Profilim
+                        </span>
+
+                    </a>
+
+                </nav>
 
             </div>
 
 
-            <a asp-controller="Message"
-               asp-action="Create"
-               class="message-compose-button">
-
-                <span aria-hidden="true">
-                    +
-                </span>
-
-                Yeni Mesaj
-
-            </a>
-
-
-            <nav class="message-sidebar-nav">
-
-                <a asp-controller="Message"
-                   asp-action="Inbox"
-                   class="message-nav-item active">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↓
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gelen Kutusu
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Outbox"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↑
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gönderilenler
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Starred"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ★
-                    </span>
-
-                    <span class="message-nav-text">
-                        Yıldızlı
-                    </span>
-
-                </a>
-
-            </nav>
-
+            <!-- SIDEBAR FOOTER -->
 
             <div class="message-sidebar-footer">
 
@@ -130,7 +186,7 @@
                         </strong>
 
                         <span>
-                            SignalR bağlantısı hazır
+                            Güvenli iletişim hazır
                         </span>
 
                     </div>
@@ -149,14 +205,16 @@
         <main class="message-main">
 
 
-            <!-- HEADER -->
+            <!-- =================================================
+                 HEADER
+                 ================================================= -->
 
-            <header class="message-reply-page-header">
+            <header class="message-reply-header">
 
                 <div>
 
                     <span class="message-eyebrow">
-                        MESAJ MERKEZİ
+                        GELEN MESAJ
                     </span>
 
                     <h1>
@@ -186,18 +244,21 @@
 
 
             <!-- =================================================
-                 CONTENT GRID
+                 CONTENT
                  ================================================= -->
 
-            <div class="message-reply-grid">
+            <div class="message-reply-layout">
 
 
-                <!-- FORM -->
+                <!-- =================================================
+                     FORM CARD
+                     ================================================= -->
 
                 <section class="message-reply-card">
 
 
                     <div class="message-reply-card-header">
+
 
                         <div class="message-reply-avatar">
                             @receiverInitial
@@ -213,6 +274,10 @@
                             <strong>
                                 @Model.ReceiverUserName
                             </strong>
+
+                            <p>
+                                Yanıtınız doğrudan bu kullanıcıya gönderilecek.
+                            </p>
 
                         </div>
 
@@ -250,7 +315,9 @@
 
                                 <span class="message-reply-input-icon"
                                       aria-hidden="true">
+
                                     &#64;
+
                                 </span>
 
 
@@ -285,7 +352,9 @@
 
                                 <span class="message-reply-input-icon"
                                       aria-hidden="true">
+
                                     #
+
                                 </span>
 
 
@@ -317,8 +386,9 @@
 
                                 </label>
 
+
                                 <span>
-                                    Güvenli mesaj
+                                    Güvenli firma içi iletişim
                                 </span>
 
                             </div>
@@ -326,7 +396,7 @@
 
                             <textarea asp-for="Content"
                                       class="message-reply-textarea"
-                                      rows="8"
+                                      rows="9"
                                       placeholder="Yanıtınızı yazın..."></textarea>
 
 
@@ -341,14 +411,15 @@
 
                         <div class="message-reply-actions">
 
+
                             <button type="submit"
                                     class="message-reply-submit">
 
-                                <span aria-hidden="true">
-                                    ↩
-                                </span>
-
                                 Yanıtı Gönder
+
+                                <span aria-hidden="true">
+                                    →
+                                </span>
 
                             </button>
 
@@ -369,7 +440,7 @@
 
 
                 <!-- =================================================
-                     SIDE PANEL
+                     SIDE
                      ================================================= -->
 
                 <aside class="message-reply-side">
@@ -383,13 +454,13 @@
 
 
                         <h3>
-                            Yanıtınız doğrudan gönderilecek
+                            Yanıtınız hazır olduğunda gönderin.
                         </h3>
 
 
                         <p>
                             Alıcı ve konu bilgileri mevcut mesajdan alınmıştır.
-                            Yanıt metninizi yazıp doğrudan gönderebilirsiniz.
+                            Bu alanlar değiştirilmeden yanıt gönderilir.
                         </p>
 
 
@@ -431,20 +502,24 @@
                         <div class="message-reply-security-icon"
                              aria-hidden="true">
 
-                            🛡️
+                            S
 
                         </div>
 
 
                         <div>
 
+                            <span>
+                                GÜVENLİ İLETİŞİM
+                            </span>
+
                             <strong>
-                                Firma içi güvenli iletişim
+                                Firma içi mesajlaşma
                             </strong>
 
                             <p>
-                                Mesaj yalnızca yetkili firma kullanıcısına
-                                gönderilir ve sistem hareketi kayıt altında tutulur.
+                                Yanıt mevcut yetkilendirme ve tenant
+                                kontrolleri üzerinden gönderilir.
                             </p>
 
                         </div>
@@ -454,6 +529,27 @@
                 </aside>
 
             </div>
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="message-footer">
+
+                <div>
+
+                    <span class="message-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+                <span>
+                    Secure Communication
+                </span>
+
+            </footer>
 
         </main>
 

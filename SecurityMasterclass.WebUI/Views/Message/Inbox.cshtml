@@ -41,121 +41,172 @@
         <aside class="message-sidebar">
 
 
-            <!-- BRAND -->
+            <div class="message-sidebar-top">
 
-            <div class="message-sidebar-brand">
 
-                <div class="message-sidebar-brand-icon"
-                     aria-hidden="true">
-                    ✉
+                <!-- BRAND -->
+
+                <div class="message-sidebar-brand">
+
+                    <div class="message-sidebar-brand-icon"
+                         aria-hidden="true">
+
+                        S
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            SecurityMasterclass
+                        </strong>
+
+                        <span>
+                            Secure Communication
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <div>
 
-                    <strong>
-                        Mesajlar
-                    </strong>
+                <!-- COMPOSE -->
 
-                    <span>
-                        Secure Workspace
+                <a asp-controller="Message"
+                   asp-action="Create"
+                   class="message-compose-button">
+
+                    <span aria-hidden="true">
+                        +
                     </span>
 
-                </div>
+                    Yeni Mesaj
+
+                </a>
+
+
+                <!-- NAV -->
+
+                <nav class="message-sidebar-nav">
+
+
+                    <span class="message-nav-label">
+                        MESAJLAR
+                    </span>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       class="message-nav-item active">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ↓
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gelen Kutusu
+                        </span>
+
+                        @if (unreadCount > 0)
+                        {
+                            <span class="message-nav-count">
+                                @unreadCount
+                            </span>
+                        }
+
+                    </a>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Outbox"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ↑
+                        </span>
+
+                        <span class="message-nav-text">
+                            Gönderilenler
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Message"
+                       asp-action="Starred"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ★
+                        </span>
+
+                        <span class="message-nav-text">
+                            Yıldızlı
+                        </span>
+
+                        @if (starredCount > 0)
+                        {
+                            <span class="message-nav-count">
+                                @starredCount
+                            </span>
+                        }
+
+                    </a>
+
+
+                    <span class="message-nav-label message-nav-second-label">
+                        ÇALIŞMA ALANI
+                    </span>
+
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ◫
+                        </span>
+
+                        <span class="message-nav-text">
+                            Ana Sayfa
+                        </span>
+
+                    </a>
+
+
+                    <a asp-controller="Profile"
+                       asp-action="Index"
+                       class="message-nav-item">
+
+                        <span class="message-nav-icon"
+                              aria-hidden="true">
+                            ◎
+                        </span>
+
+                        <span class="message-nav-text">
+                            Profilim
+                        </span>
+
+                    </a>
+
+                </nav>
 
             </div>
 
 
-            <!-- NEW MESSAGE -->
-
-            <a asp-controller="Message"
-               asp-action="Create"
-               class="message-compose-button">
-
-                <span aria-hidden="true">
-                    +
-                </span>
-
-                Yeni Mesaj
-
-            </a>
-
-
-            <!-- NAVIGATION -->
-
-            <nav class="message-sidebar-nav">
-
-
-                <a asp-controller="Message"
-                   asp-action="Inbox"
-                   class="message-nav-item active">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↓
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gelen Kutusu
-                    </span>
-
-                    @if (unreadCount > 0)
-                    {
-                        <span class="message-nav-count">
-                            @unreadCount
-                        </span>
-                    }
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Outbox"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ↑
-                    </span>
-
-                    <span class="message-nav-text">
-                        Gönderilenler
-                    </span>
-
-                </a>
-
-
-                <a asp-controller="Message"
-                   asp-action="Starred"
-                   class="message-nav-item">
-
-                    <span class="message-nav-icon"
-                          aria-hidden="true">
-                        ★
-                    </span>
-
-                    <span class="message-nav-text">
-                        Yıldızlı
-                    </span>
-
-                    @if (starredCount > 0)
-                    {
-                        <span class="message-nav-count">
-                            @starredCount
-                        </span>
-                    }
-
-                </a>
-
-            </nav>
-
-
-            <!-- SIDEBAR STATUS -->
+            <!-- SIDEBAR FOOTER -->
 
             <div class="message-sidebar-footer">
 
                 <div class="message-sidebar-status">
 
                     <span class="message-sidebar-status-dot"></span>
+
 
                     <div>
 
@@ -164,7 +215,7 @@
                         </strong>
 
                         <span>
-                            SignalR bağlantısı hazır
+                            Güvenli iletişim hazır
                         </span>
 
                     </div>
@@ -177,28 +228,34 @@
 
 
         <!-- =====================================================
-             MAIN CONTENT
+             MAIN
              ===================================================== -->
 
         <main class="message-main">
 
 
-            <!-- HEADER -->
+            <!-- =================================================
+                 HEADER
+                 ================================================= -->
 
             <header class="message-header">
 
-                <div>
+
+                <div class="message-header-content">
 
                     <span class="message-eyebrow">
-                        MESAJ MERKEZİ
+                        SECURE COMMUNICATION
                     </span>
+
 
                     <h1>
                         Gelen Kutusu
                     </h1>
 
+
                     <p>
-                        Firmanızdaki kullanıcılarla gelen mesajları yönetin.
+                        Firmanızdaki kullanıcılardan gelen mesajları
+                        güvenli çalışma alanınızdan yönetin.
                     </p>
 
                 </div>
@@ -210,7 +267,7 @@
                     <div class="message-stat">
 
                         <span>
-                            Toplam
+                            TOPLAM
                         </span>
 
                         <strong>
@@ -223,11 +280,24 @@
                     <div class="message-stat">
 
                         <span>
-                            Okunmamış
+                            OKUNMAMIŞ
                         </span>
 
                         <strong>
                             @unreadCount
+                        </strong>
+
+                    </div>
+
+
+                    <div class="message-stat">
+
+                        <span>
+                            YILDIZLI
+                        </span>
+
+                        <strong>
+                            @starredCount
                         </strong>
 
                     </div>
@@ -238,7 +308,7 @@
 
 
             <!-- =================================================
-                 SUCCESS MESSAGE
+                 SUCCESS
                  ================================================= -->
             @if (TempData["SuccessMessage"] != null)
             {
@@ -263,8 +333,6 @@
 
             <section class="message-toolbar">
 
-
-                <!-- SEARCH -->
 
                 <form asp-controller="Message"
                       asp-action="Inbox"
@@ -300,17 +368,34 @@
                 </form>
 
 
-                @if (!string.IsNullOrWhiteSpace(currentSearch))
-                {
-                    <a asp-controller="Message"
-                       asp-action="Inbox"
-                       asp-route-filter="@currentFilter"
-                       class="message-clear-search">
+                <div class="message-toolbar-actions">
 
-                        Aramayı Temizle
+                    @if (!string.IsNullOrWhiteSpace(currentSearch))
+                    {
+                        <a asp-controller="Message"
+                           asp-action="Inbox"
+                           asp-route-filter="@currentFilter"
+                           class="message-clear-search">
+
+                            Aramayı Temizle
+
+                        </a>
+                    }
+
+
+                    <a asp-controller="Message"
+                       asp-action="Create"
+                       class="message-toolbar-compose">
+
+                        <span aria-hidden="true">
+                            +
+                        </span>
+
+                        Yeni Mesaj
 
                     </a>
-                }
+
+                </div>
 
             </section>
 
@@ -368,7 +453,7 @@
 
 
             <!-- =================================================
-                 MESSAGE LIST
+                 LIST
                  ================================================= -->
 
             <section class="message-list-container">
@@ -378,15 +463,20 @@
 
                     <div>
 
-                        <strong>
-                            Mesajlar
-                        </strong>
-
                         <span>
-                            @totalCount kayıt gösteriliyor
+                            MESAJ LİSTESİ
                         </span>
 
+                        <strong>
+                            Gelen mesajlar
+                        </strong>
+
                     </div>
+
+
+                    <span class="message-list-count">
+                        @totalCount kayıt
+                    </span>
 
                 </div>
 
@@ -450,7 +540,7 @@
                                 </div>
 
 
-                                <!-- MESSAGE CONTENT -->
+                                <!-- CONTENT -->
 
                                 <div class="message-content-area">
 
@@ -531,8 +621,7 @@
                                     <a asp-controller="Message"
                                        asp-action="Detail"
                                        asp-route-id="@item.MessageId"
-                                       class="message-action-button"
-                                       title="Mesajı aç">
+                                       class="message-action-button">
 
                                         Aç
 
@@ -542,8 +631,7 @@
                                     <a asp-controller="Message"
                                        asp-action="Reply"
                                        asp-route-id="@item.MessageId"
-                                       class="message-action-button"
-                                       title="Mesajı yanıtla">
+                                       class="message-action-button">
 
                                         Yanıtla
 
@@ -578,10 +666,18 @@
                 {
                     <div class="message-empty-state">
 
+
                         <div class="message-empty-icon"
                              aria-hidden="true">
+
                             ✉
+
                         </div>
+
+
+                        <span>
+                            GELEN KUTUSU
+                        </span>
 
 
                         <h3>
@@ -619,6 +715,27 @@
                 }
 
             </section>
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <footer class="message-footer">
+
+                <div>
+
+                    <span class="message-footer-dot"></span>
+
+                    SecurityMasterclass
+
+                </div>
+
+                <span>
+                    Secure Communication
+                </span>
+
+            </footer>
 
         </main>
 

@@ -1,0 +1,409 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   ACCESS DENIED
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.access-denied-page {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   LEFT COPY
+   ========================================================= */
+
+.access-denied-visual-copy {
+    max-width: 580px;
+    position: relative;
+    z-index: 4;
+}
+
+
+    .access-denied-visual-copy h1 {
+        margin: 0 0 22px;
+        color: #ffffff;
+        font-size: clamp( 44px, 4.7vw, 72px );
+        font-weight: 730;
+        line-height: 1;
+        letter-spacing: -2.8px;
+    }
+
+
+        .access-denied-visual-copy h1 span {
+            display: block;
+            color: #cbd3ff;
+        }
+
+
+    .access-denied-visual-copy p {
+        max-width: 500px;
+        margin: 0;
+        color: #96a3b4;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+
+/* =========================================================
+   ORBIT
+   ========================================================= */
+
+.access-denied-orbit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 420px;
+    height: 420px;
+    position: absolute;
+    right: -50px;
+    bottom: 55px;
+}
+
+
+.access-denied-orbit-ring {
+    position: absolute;
+    border: 1px solid rgba(129, 140, 248, 0.12);
+    border-radius: 50%;
+}
+
+
+.access-denied-ring-one {
+    width: 390px;
+    height: 390px;
+}
+
+
+.access-denied-ring-two {
+    width: 290px;
+    height: 290px;
+    border-color: rgba(129, 140, 248, 0.17);
+}
+
+
+.access-denied-ring-three {
+    width: 185px;
+    height: 185px;
+    border-color: rgba(129, 140, 248, 0.22);
+}
+
+
+/* =========================================================
+   CORE
+   ========================================================= */
+
+.access-denied-core {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    background: radial-gradient( circle, rgba(239, 68, 68, 0.11), rgba(99, 102, 241, 0.05) 55%, transparent 75% );
+    border-radius: 50%;
+}
+
+
+    .access-denied-core span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 78px;
+        height: 78px;
+        color: #fecaca;
+        background: rgba(239, 68, 68, 0.09);
+        border: 1px solid rgba(248, 113, 113, 0.14);
+        border-radius: 22px;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+
+/* =========================================================
+   FLOATING
+   ========================================================= */
+
+.access-denied-floating {
+    min-width: 125px;
+    position: absolute;
+    padding: 11px 13px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 11px;
+    backdrop-filter: blur(12px);
+}
+
+
+    .access-denied-floating span,
+    .access-denied-floating strong {
+        display: block;
+    }
+
+
+    .access-denied-floating span {
+        margin-bottom: 4px;
+        color: #65748c;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+
+    .access-denied-floating strong {
+        color: #d4dae3;
+        font-size: 11px;
+    }
+
+
+.access-denied-floating-one {
+    top: 58px;
+    left: 5px;
+}
+
+
+.access-denied-floating-two {
+    right: 0;
+    bottom: 72px;
+}
+
+
+/* =========================================================
+   RIGHT CONTAINER
+   ========================================================= */
+
+.access-denied-container {
+    max-width: 510px;
+}
+
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.access-denied-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 25px;
+    color: #a64545;
+    background: #fff3f3;
+    border: 1px solid #f3d6d6;
+    border-radius: 18px;
+}
+
+
+    .access-denied-icon span {
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+.access-denied-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #927b70;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+
+.access-denied-container h2 {
+    margin: 0 0 12px;
+    color: #182233;
+    font-size: clamp( 34px, 3vw, 46px );
+    font-weight: 730;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+
+.access-denied-description {
+    max-width: 440px;
+    margin: 0 0 27px;
+    color: #6b7482;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   INFO
+   ========================================================= */
+
+.access-denied-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 16px;
+    background: #f8f9fa;
+    border: 1px solid #e7e9ec;
+    border-radius: 12px;
+}
+
+
+.access-denied-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    color: #ffffff;
+    background: #657285;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+.access-denied-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #273243;
+    font-size: 11px;
+}
+
+
+.access-denied-info p {
+    margin: 0;
+    color: #727b88;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.access-denied-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 27px;
+}
+
+
+.access-denied-primary,
+.access-denied-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 0 17px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.access-denied-primary {
+    color: #ffffff;
+    background: linear-gradient( 135deg, #553b30, #35231d );
+    border: 1px solid #67493d;
+}
+
+
+    .access-denied-primary:hover {
+        color: #ffffff;
+    }
+
+
+.access-denied-secondary {
+    color: #66707d;
+    background: #ffffff;
+    border: 1px solid #e1e4e8;
+}
+
+
+    .access-denied-secondary:hover {
+        color: #26303e;
+        border-color: #cfd3d8;
+    }
+
+
+/* =========================================================
+   NOTE
+   ========================================================= */
+
+.access-denied-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding-top: 20px;
+    border-top: 1px solid #eceef1;
+}
+
+
+.access-denied-note-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    margin-top: 6px;
+    background: #818cf8;
+    border-radius: 50%;
+}
+
+
+.access-denied-note p {
+    margin: 0;
+    color: #9299a3;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .access-denied-orbit {
+        right: -100px;
+        transform: scale(0.85);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .access-denied-visual-copy h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+
+    .access-denied-orbit {
+        display: none;
+    }
+
+
+    .access-denied-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+
+    .access-denied-primary,
+    .access-denied-secondary {
+        width: 100%;
+    }
+}

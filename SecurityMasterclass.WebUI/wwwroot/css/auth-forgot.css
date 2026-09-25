@@ -1,0 +1,294 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   FORGOT PASSWORD
+   Shared base: auth-login.css
+   ========================================================= */
+
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.auth-forgot-page {
+    grid-template-columns: minmax(0, 1.05fr) minmax(500px, 0.95fr);
+}
+
+
+.auth-forgot-panel {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+
+.auth-forgot-container {
+    max-width: 460px;
+}
+
+
+/* =========================================================
+   BACK LINK
+   ========================================================= */
+
+.auth-forgot-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 40px;
+    color: #767e89;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+
+
+    .auth-forgot-back:hover {
+        color: #35231d;
+        transform: translateX(-2px);
+    }
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.auth-forgot-header {
+    margin-bottom: 23px;
+}
+
+
+    .auth-forgot-header h2 {
+        font-size: 35px;
+    }
+
+
+    .auth-forgot-header p {
+        max-width: 430px;
+        font-size: 13px;
+    }
+
+
+/* =========================================================
+   FLOW
+   ========================================================= */
+
+.auth-forgot-flow {
+    margin-top: 32px;
+    padding-top: 23px;
+    border-top: 1px solid #ece9e5;
+}
+
+
+.auth-forgot-flow-title {
+    margin-bottom: 14px;
+}
+
+
+    .auth-forgot-flow-title span {
+        color: #aaa29c;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+
+.auth-forgot-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+}
+
+
+.auth-forgot-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 31px;
+    height: 31px;
+    color: #69534a;
+    background: #f3f0ed;
+    border: 1px solid #e5dfda;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+
+.auth-forgot-step strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #374151;
+    font-size: 11px;
+}
+
+
+.auth-forgot-step p {
+    margin: 0;
+    color: #858d99;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   PRIVACY
+   ========================================================= */
+
+.auth-forgot-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 20px;
+    padding: 14px;
+    color: #526071;
+    background: #f7f8fa;
+    border: 1px solid #e9ebef;
+    border-radius: 9px;
+}
+
+
+.auth-forgot-privacy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    color: #ffffff;
+    background: #657285;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+.auth-forgot-privacy strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #475467;
+    font-size: 10px;
+}
+
+
+.auth-forgot-privacy p {
+    margin: 0;
+    color: #818a98;
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   LAPTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .auth-forgot-page {
+        grid-template-columns: minmax(0, 1fr) minmax(470px, 0.95fr);
+    }
+
+
+    .auth-forgot-panel {
+        padding: 40px 48px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .auth-forgot-page {
+        display: block;
+    }
+
+
+        .auth-forgot-page .auth-visual {
+            min-height: 390px;
+        }
+
+
+        .auth-forgot-page .auth-visual-center {
+            display: none;
+        }
+
+
+        .auth-forgot-page .auth-visual-content {
+            margin-top: auto;
+            padding-top: 80px;
+        }
+
+
+    .auth-forgot-panel {
+        min-height: auto;
+        padding: 55px 40px;
+    }
+
+
+    .auth-forgot-container {
+        max-width: 540px;
+    }
+
+
+    .auth-forgot-back {
+        margin-bottom: 32px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+    .auth-forgot-page .auth-visual {
+        min-height: 315px;
+        padding: 23px 22px 28px;
+    }
+
+
+    .auth-forgot-page .auth-visual-content {
+        padding-top: 60px;
+    }
+
+
+        .auth-forgot-page .auth-visual-content h1 {
+            font-size: 32px;
+        }
+
+
+    .auth-forgot-panel {
+        padding: 38px 22px;
+    }
+
+
+    .auth-forgot-header h2 {
+        font-size: 29px;
+    }
+
+
+    .auth-forgot-header p {
+        font-size: 13px;
+    }
+
+
+    .auth-forgot-back {
+        margin-bottom: 29px;
+    }
+
+
+    .auth-forgot-step p {
+        font-size: 10px;
+    }
+
+
+    .auth-forgot-privacy {
+        padding: 12px;
+    }
+}
