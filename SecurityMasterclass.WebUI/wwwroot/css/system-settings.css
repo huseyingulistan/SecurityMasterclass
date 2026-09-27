@@ -1,0 +1,383 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   SYSTEM SETTINGS PAGE
+   ========================================================= */
+
+.settings-page {
+    width: 100%;
+    min-height: calc(100vh - 144px);
+    padding: 42px 32px 56px;
+    background: linear-gradient( 180deg, #f7f8fa 0%, #f3f5f7 100% );
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.settings-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.settings-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+
+    .settings-header > div:first-child {
+        max-width: 720px;
+    }
+
+
+.settings-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #755c50;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+
+.settings-header h1 {
+    margin: 0;
+    color: #182233;
+    font-size: 32px;
+    font-weight: 780;
+    line-height: 1.15;
+}
+
+
+.settings-header p {
+    max-width: 680px;
+    margin: 12px 0 0;
+    color: #6d7784;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.settings-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    color: #4f382f;
+    background: #ffffff;
+    border: 1px solid #ded7d3;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .settings-back-button:hover,
+    .settings-back-button:focus,
+    .settings-back-button:active,
+    .settings-back-button:visited {
+        color: #35231d;
+        text-decoration: none !important;
+    }
+
+
+    .settings-back-button:hover {
+        background: #f8f4f2;
+        border-color: #d1c4bd;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(53, 35, 29, 0.08);
+    }
+
+
+/* =========================================================
+   SETTINGS GRID
+   ========================================================= */
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* =========================================================
+   SETTINGS CARD
+   ========================================================= */
+
+.settings-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: flex-start;
+    gap: 18px;
+    min-height: 190px;
+    padding: 26px;
+    overflow: hidden;
+    color: #26313f;
+    background: #ffffff;
+    border: 1px solid #e2e5e9;
+    border-radius: 18px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.055);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .settings-card:hover {
+        transform: translateY(-2px);
+        border-color: #d6dce2;
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+
+
+/* =========================================================
+   CLICKABLE CARD
+   LINK RESET
+   ========================================================= */
+
+a.settings-card,
+a.settings-card:link,
+a.settings-card:visited,
+a.settings-card:hover,
+a.settings-card:focus,
+a.settings-card:active {
+    color: inherit !important;
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+    outline: none;
+}
+
+
+    a.settings-card *,
+    a.settings-card:hover *,
+    a.settings-card:focus *,
+    a.settings-card:active *,
+    a.settings-card:visited * {
+        text-decoration: none !important;
+        text-decoration-line: none !important;
+    }
+
+
+.settings-card-link {
+    color: inherit !important;
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+    cursor: pointer;
+}
+
+
+    .settings-card-link:hover,
+    .settings-card-link:focus,
+    .settings-card-link:active,
+    .settings-card-link:visited {
+        color: inherit !important;
+        text-decoration: none !important;
+        text-decoration-line: none !important;
+    }
+
+
+    .settings-card-link:focus-visible {
+        border-color: #8f776b;
+        box-shadow: 0 0 0 4px rgba(117, 92, 80, 0.10), 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+
+
+/* =========================================================
+   CARD ICON
+   ========================================================= */
+
+.settings-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    color: #5d4439;
+    background: linear-gradient( 145deg, #f6f1ee, #eee6e1 );
+    border: 1px solid #e4dad4;
+    border-radius: 13px;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+
+
+    .settings-card-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.settings-card-content {
+    min-width: 0;
+    text-decoration: none !important;
+}
+
+
+.settings-card-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #8a7368;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-decoration: none !important;
+}
+
+
+.settings-card-content h2 {
+    margin: 0;
+    color: #26313f;
+    font-size: 20px;
+    font-weight: 760;
+    line-height: 1.25;
+    text-decoration: none !important;
+}
+
+
+.settings-card-content p {
+    margin: 10px 0 0;
+    color: #74808d;
+    font-size: 14px;
+    line-height: 1.65;
+    text-decoration: none !important;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+   ========================================================= */
+
+.settings-card-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 10px;
+    color: #74655e;
+    background: #f4f1ef;
+    border: 1px solid #e4ddd9;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none !important;
+}
+
+
+.settings-card-status-active {
+    color: #198754;
+    background: #effaf4;
+    border-color: #cdebd9;
+}
+
+
+/* =========================================================
+   DECORATIVE ACCENT
+   ========================================================= */
+
+.settings-card::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    bottom: -28px;
+    width: 92px;
+    height: 92px;
+    background: radial-gradient( circle, rgba(117, 92, 80, 0.08), transparent 70% );
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .settings-page {
+        padding: 32px 20px 44px;
+    }
+
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .settings-page {
+        padding: 24px 14px 36px;
+    }
+
+
+    .settings-header {
+        flex-direction: column;
+        margin-bottom: 24px;
+    }
+
+
+        .settings-header h1 {
+            font-size: 27px;
+        }
+
+
+        .settings-header p {
+            font-size: 14px;
+        }
+
+
+    .settings-back-button {
+        width: 100%;
+    }
+
+
+    .settings-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        min-height: unset;
+        padding: 22px 20px;
+    }
+
+
+    .settings-card-status {
+        grid-column: 2;
+        justify-self: flex-start;
+    }
+
+
+    .settings-card-content h2 {
+        font-size: 19px;
+    }
+
+
+    .settings-card-content p {
+        font-size: 14px;
+    }
+}

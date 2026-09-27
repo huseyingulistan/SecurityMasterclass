@@ -10,6 +10,7 @@ using SecurityMasterclass.WebUI.Hubs;
 using SecurityMasterclass.WebUI.Services;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,15 @@ builder.Services.Configure<EmailSettings>(
 );
 
 builder.Services.AddScoped<IEmailService, EmailService>();
+
+// =========================================================
+// SECURITY SETTINGS SERVICE
+// =========================================================
+
+builder.Services.AddScoped<
+    ISecuritySettingsService,
+    SecuritySettingsService
+>();
 
 
 // =========================================================
@@ -97,6 +107,16 @@ builder.Services
     .AddEntityFrameworkStores<Context>()
     .AddDefaultTokenProviders();
 
+// =========================================================
+// DYNAMIC PASSWORD VALIDATOR
+// =========================================================
+
+builder.Services.RemoveAll<IPasswordValidator<AppUser>>();
+
+builder.Services.AddScoped<
+    IPasswordValidator<AppUser>,
+    DynamicPasswordValidator
+>();
 
 // =========================================================
 // SECURITY STAMP

@@ -1,0 +1,301 @@
+﻿@{
+    ViewData["Title"] = "Sistem Ayarları";
+}
+
+<link rel="stylesheet"
+      href="~/css/system-settings.css"
+      asp-append-version="true" />
+
+
+<div class="settings-page">
+
+    <div class="settings-container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <section class="settings-header">
+
+            <div>
+
+                <span class="settings-eyebrow">
+                    SİSTEM YÖNETİMİ
+                </span>
+
+                <h1>
+                    Sistem Ayarları
+                </h1>
+
+                <p>
+                    Platformun genel, güvenlik, bildirim ve sistem
+                    yapılandırmalarını tek merkezden yönetin.
+                </p>
+
+            </div>
+
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="settings-back-button">
+
+                ← Admin Paneline Dön
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================================
+             SETTINGS GRID
+             ===================================================== -->
+
+        <section class="settings-grid">
+
+
+            <!-- =================================================
+                 GENERAL SETTINGS
+                 ================================================= -->
+
+            <a asp-controller="SystemSettings"
+               asp-action="General"
+               class="settings-card settings-card-link">
+
+                <div class="settings-card-icon">
+                    ⚙
+                </div>
+
+                <div class="settings-card-content">
+
+                    <span class="settings-card-eyebrow">
+                        GENEL
+                    </span>
+
+                    <h2>
+                        Genel Ayarlar
+                    </h2>
+
+                    <p>
+                        Platform adı, temel sistem bilgileri ve
+                        genel uygulama davranışlarını yönetin.
+                    </p>
+
+                </div>
+
+                <span class="settings-card-status settings-card-status-active">
+                    Aktif
+                </span>
+
+            </a>
+
+            <!-- =================================================
+                 SECURITY SETTINGS
+                 ================================================= -->
+
+            <article class="settings-card">
+
+                <div class="settings-card-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="5"
+                              y="10"
+                              width="14"
+                              height="10"
+                              rx="2"
+                              stroke="currentColor"
+                              stroke-width="1.8" />
+
+                        <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round" />
+
+                    </svg>
+
+                </div>
+
+                <div class="settings-card-content">
+
+                    <span class="settings-card-eyebrow">
+                        GÜVENLİK
+                    </span>
+
+                    <h2>
+                        Güvenlik Ayarları
+                    </h2>
+
+                    <p>
+                        Şifre politikaları, oturum güvenliği ve
+                        erişim kontrollerini yapılandırın.
+                    </p>
+
+                </div>
+
+                <span class="settings-card-status">
+                    Yakında
+                </span>
+
+            </article>
+
+
+            <!-- =================================================
+                 NOTIFICATION SETTINGS
+                 ================================================= -->
+
+            <article class="settings-card">
+
+                <div class="settings-card-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <path d="M18 8A6 6 0 0 0 6 8C6 15 3 16 3 16H21C21 16 18 15 18 8Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+
+                        <path d="M13.73 21A2 2 0 0 1 10.27 21"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round" />
+
+                    </svg>
+
+                </div>
+
+                <div class="settings-card-content">
+
+                    <span class="settings-card-eyebrow">
+                        BİLDİRİMLER
+                    </span>
+
+                    <h2>
+                        Bildirim Ayarları
+                    </h2>
+
+                    <p>
+                        Sistem ve güvenlik bildirimlerinin
+                        hangi durumlarda gönderileceğini yönetin.
+                    </p>
+
+                </div>
+
+                <span class="settings-card-status">
+                    Yakında
+                </span>
+
+            </article>
+
+
+            <!-- =================================================
+                 EMAIL SETTINGS
+                 ================================================= -->
+
+            <article class="settings-card">
+
+                <div class="settings-card-icon">
+                    ✉
+                </div>
+
+                <div class="settings-card-content">
+
+                    <span class="settings-card-eyebrow">
+                        E-POSTA
+                    </span>
+
+                    <h2>
+                        E-posta Ayarları
+                    </h2>
+
+                    <p>
+                        Sistem e-postaları, davet mesajları ve
+                        e-posta servis yapılandırmalarını yönetin.
+                    </p>
+
+                </div>
+
+                <span class="settings-card-status">
+                    Yakında
+                </span>
+
+            </article>
+
+
+            <!-- =================================================
+                 SYSTEM INFORMATION
+                 ================================================= -->
+
+            <article class="settings-card">
+
+                <div class="settings-card-icon">
+                    ◫
+                </div>
+
+                <div class="settings-card-content">
+
+                    <span class="settings-card-eyebrow">
+                        SİSTEM
+                    </span>
+
+                    <h2>
+                        Sistem Bilgileri
+                    </h2>
+
+                    <p>
+                        Uygulama sürümü, ortam bilgisi ve sistem
+                        durumunu görüntüleyin.
+                    </p>
+
+                </div>
+
+                <span class="settings-card-status settings-card-status-active">
+                    Aktif
+                </span>
+
+            </article>
+
+
+            <!-- =================================================
+                 MAINTENANCE
+                 ================================================= -->
+
+            <article class="settings-card">
+
+                <div class="settings-card-icon">
+                    ◇
+                </div>
+
+                <div class="settings-card-content">
+
+                    <span class="settings-card-eyebrow">
+                        BAKIM
+                    </span>
+
+                    <h2>
+                        Bakım & Sistem Durumu
+                    </h2>
+
+                    <p>
+                        Sağlık kontrolleri, bakım modu ve servis
+                        durumlarını merkezi olarak takip edin.
+                    </p>
+
+                </div>
+
+                <span class="settings-card-status">
+                    Yakında
+                </span>
+
+            </article>
+
+        </section>
+
+    </div>
+
+</div>

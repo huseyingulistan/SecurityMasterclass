@@ -1,0 +1,736 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   SYSTEM SETTINGS - GENERAL / SECURITY
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.general-settings-page {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    padding: 34px 28px 50px;
+    color: #172033;
+    background: radial-gradient( circle at 90% 0%, rgba(99, 102, 241, 0.05), transparent 24% ), #f5f6f8;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+.general-settings-container {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.general-settings-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+
+    .general-settings-header > div:first-child {
+        max-width: 720px;
+    }
+
+
+.general-settings-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #7c4f3d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+
+.general-settings-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+
+.general-settings-header p {
+    max-width: 700px;
+    margin: 10px 0 0;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.general-settings-back-button,
+.general-settings-back-button:link,
+.general-settings-back-button:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 0 16px;
+    color: #374151;
+    background: #ffffff;
+    border: 1px solid #dfe3e8;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+
+    .general-settings-back-button:hover {
+        color: #172033;
+        background: #f9fafb;
+        border-color: #cfd5dd;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.general-settings-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e5ea;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(17, 24, 39, 0.055);
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.general-settings-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 28px;
+    border-bottom: 1px solid #e7e9ed;
+}
+
+
+    .general-settings-card-header > div:first-child {
+        max-width: 760px;
+    }
+
+
+.general-settings-card-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #7c4f3d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+
+.general-settings-card-header h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+
+.general-settings-card-header p {
+    margin: 7px 0 0;
+    color: #727b89;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CARD ICON
+   ========================================================= */
+
+.general-settings-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    color: #76513f;
+    background: #f8f2ef;
+    border: 1px solid #eaded8;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.general-settings-form {
+    display: block;
+    padding: 28px;
+}
+
+
+/* =========================================================
+   FIELD
+   ========================================================= */
+
+.general-settings-field {
+    margin-bottom: 24px;
+}
+
+
+    .general-settings-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #273142;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+
+    .general-settings-field input:not([type="checkbox"]),
+    .general-settings-field select,
+    .general-settings-field textarea {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 13px;
+        color: #263244;
+        background: #ffffff;
+        border: 1px solid #d8dee6;
+        border-radius: 9px;
+        outline: none;
+        font-size: 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+
+    .general-settings-field textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+
+        .general-settings-field input:not([type="checkbox"]):hover,
+        .general-settings-field select:hover,
+        .general-settings-field textarea:hover {
+            border-color: #c2cad4;
+        }
+
+
+        .general-settings-field input:not([type="checkbox"]):focus,
+        .general-settings-field select:focus,
+        .general-settings-field textarea:focus {
+            background: #ffffff;
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.12);
+        }
+
+
+    .general-settings-field small {
+        display: block;
+        margin-top: 7px;
+        color: #7a8493;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.general-settings-divider {
+    width: 100%;
+    height: 1px;
+    margin: 30px 0;
+    background: #e7e9ed;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.general-settings-section-title {
+    margin-bottom: 20px;
+}
+
+
+    .general-settings-section-title > span {
+        display: block;
+        margin-bottom: 5px;
+        color: #7c4f3d;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+
+    .general-settings-section-title h3 {
+        margin: 0;
+        color: #172033;
+        font-size: 18px;
+        font-weight: 750;
+    }
+
+
+/* =========================================================
+   SWITCH ROW
+   ========================================================= */
+
+.general-settings-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 74px;
+    padding: 17px 0;
+    border-bottom: 1px solid #e9ebef;
+}
+
+
+    .general-settings-switch-row:first-of-type {
+        border-top: 1px solid #e9ebef;
+    }
+
+
+    .general-settings-switch-row > div {
+        flex: 1;
+        min-width: 0;
+    }
+
+
+    .general-settings-switch-row strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #273142;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+
+    .general-settings-switch-row p {
+        max-width: 760px;
+        margin: 0;
+        color: #7a8493;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+
+/* =========================================================
+   SWITCH
+   ========================================================= */
+
+.general-settings-switch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+    /*
+   ÖNEMLÝ:
+   Sadece gerçek checkbox inputunu hedefliyoruz.
+   Razor'ýn oluþturduðu hidden input etkilenmez.
+*/
+
+    .general-settings-switch input[type="checkbox"] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+
+    /* SWITCH TRACK */
+
+    .general-settings-switch > span {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: #d8dee6;
+        border: 1px solid #cbd2db;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+
+        /* SWITCH CIRCLE */
+
+        .general-settings-switch > span::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+            transition: transform 0.22s ease;
+        }
+
+
+    /* =========================================================
+   CHECKED SWITCH
+   ========================================================= */
+
+    /*
+   Burada + DEÐÝL ~ kullanýyoruz.
+
+   ASP.NET Core checkbox Tag Helper'ýn oluþturduðu
+   hidden input araya girse bile switch çalýþmaya devam eder.
+*/
+
+    .general-settings-switch
+    input[type="checkbox"]:checked ~ span {
+        background: #6366f1;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.09);
+    }
+
+
+        .general-settings-switch
+        input[type="checkbox"]:checked ~ span::before {
+            transform: translateX(20px);
+        }
+
+
+    /* =========================================================
+   SWITCH FOCUS
+   ========================================================= */
+
+    .general-settings-switch
+    input[type="checkbox"]:focus-visible ~ span {
+        outline: 3px solid rgba(99, 102, 241, 0.2);
+        outline-offset: 2px;
+    }
+
+
+    /* =========================================================
+   SWITCH DISABLED
+   ========================================================= */
+
+    .general-settings-switch
+    input[type="checkbox"]:disabled ~ span {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.general-settings-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+   ========================================================= */
+
+.general-settings-cancel-button,
+.general-settings-cancel-button:link,
+.general-settings-cancel-button:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    color: #4b5563;
+    background: #ffffff;
+    border: 1px solid #d8dee6;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+
+    .general-settings-cancel-button:hover {
+        color: #172033;
+        background: #f7f8fa;
+        border-color: #c6ced8;
+        text-decoration: none;
+    }
+
+
+/* =========================================================
+   SAVE BUTTON
+   ========================================================= */
+
+.general-settings-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 19px;
+    color: #ffffff;
+    background: #3f3a56;
+    border: 1px solid #3f3a56;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+    .general-settings-save-button:hover:not(:disabled) {
+        background: #312d45;
+        border-color: #312d45;
+        transform: translateY(-1px);
+        box-shadow: 0 7px 18px rgba(49, 45, 69, 0.18);
+    }
+
+
+    .general-settings-save-button span {
+        font-size: 17px;
+        line-height: 1;
+    }
+
+
+    /* =========================================================
+   DISABLED SAVE BUTTON
+   ========================================================= */
+
+    .general-settings-save-button:disabled {
+        color: #8b93a0;
+        background: #e8ebef;
+        border-color: #e0e4e9;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
+
+.general-settings-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    color: #176b42;
+    background: #effaf4;
+    border: 1px solid #cdebd9;
+    border-radius: 12px;
+}
+
+
+    .general-settings-success > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        color: #ffffff;
+        background: #22a966;
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+
+    .general-settings-success strong {
+        display: block;
+        color: #176b42;
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+
+    .general-settings-success p {
+        margin: 4px 0 0;
+        color: #357c59;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.general-settings-validation {
+    margin-bottom: 20px;
+    color: #b42318;
+    background: #fff4f3;
+    border: 1px solid #f2d2cf;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+
+    .general-settings-validation:empty {
+        display: none;
+    }
+
+
+    .general-settings-validation ul {
+        margin: 0;
+        padding: 12px 16px 12px 34px;
+    }
+
+
+.general-settings-field-error {
+    display: block;
+    min-height: 18px;
+    margin-top: 6px;
+    color: #c13f3f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   VALIDATION INPUT STATE
+   ========================================================= */
+
+.general-settings-field
+.input-validation-error {
+    border-color: #d85c5c !important;
+    box-shadow: 0 0 0 3px rgba(216, 92, 92, 0.08) !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .general-settings-page {
+        padding: 28px 20px 42px;
+    }
+
+
+    .general-settings-header {
+        flex-direction: column;
+    }
+
+
+    .general-settings-back-button {
+        align-self: flex-start;
+    }
+
+
+    .general-settings-card-header {
+        padding: 23px;
+    }
+
+
+    .general-settings-form {
+        padding: 23px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .general-settings-page {
+        padding: 22px 14px 35px;
+    }
+
+
+    .general-settings-header h1 {
+        font-size: 25px;
+    }
+
+
+    .general-settings-header p {
+        font-size: 13px;
+    }
+
+
+    .general-settings-card-header {
+        padding: 20px;
+        gap: 14px;
+    }
+
+
+        .general-settings-card-header h2 {
+            font-size: 19px;
+        }
+
+
+    .general-settings-card-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+
+    .general-settings-form {
+        padding: 20px;
+    }
+
+
+    .general-settings-switch-row {
+        gap: 18px;
+    }
+
+
+        .general-settings-switch-row p {
+            font-size: 12px;
+        }
+
+
+    .general-settings-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+
+    .general-settings-cancel-button,
+    .general-settings-save-button {
+        width: 100%;
+    }
+}

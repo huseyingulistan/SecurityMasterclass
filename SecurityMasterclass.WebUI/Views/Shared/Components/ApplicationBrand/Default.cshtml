@@ -1,0 +1,25 @@
+﻿@model SecurityMasterclass.WebUI.Models.SystemSettingViewModel
+
+<span class="app-brand-logo">
+    @{
+        var initial =
+        !string.IsNullOrWhiteSpace(Model.PlatformName)
+        ? Model.PlatformName.Substring(0, 1).ToUpper()
+        : "S";
+    }
+
+    @initial
+</span>
+
+
+<span class="app-brand-content">
+
+    <strong>
+        @Model.PlatformName
+    </strong>
+
+    <small>
+        @Model.PlatformDescription
+    </small>
+
+</span>

@@ -98,21 +98,7 @@
                    asp-controller="Home"
                    asp-action="Index">
 
-                    <span class="app-brand-logo">
-                        S
-                    </span>
-
-                    <span class="app-brand-content">
-
-                        <strong>
-                            SecurityMasterclass
-                        </strong>
-
-                        <small>
-                            Secure Workspace
-                        </small>
-
-                    </span>
+                    @await Component.InvokeAsync("ApplicationBrand")
 
                 </a>
 
@@ -382,7 +368,8 @@
                             <li class="nav-item">
 
                                 <a class="app-nav-link
-                                              @(currentController == "Admin"
+                                              @(currentController == "Admin" ||
+                                                                               currentController == "SystemSettings"
                                                                                  ? "active"
                                                                                  : "")"
                                asp-controller="Admin"
@@ -467,9 +454,7 @@
                                     <!-- AVATAR -->
 
                                     <span class="app-user-avatar">
-
                                         @userInitial
-
                                     </span>
 
 
@@ -514,9 +499,7 @@
                                     <div class="app-user-dropdown-header">
 
                                         <div class="app-user-dropdown-avatar">
-
                                             @userInitial
-
                                         </div>
 
 
@@ -677,7 +660,9 @@
                                         </div>
 
 
-                                        <!-- ADMIN PANEL -->
+                                        <!-- =================================================
+                                             ADMIN PANEL
+                                             ================================================= -->
 
                                         <a class="app-user-menu-item"
                                            asp-controller="Admin"
@@ -703,10 +688,13 @@
                                         </a>
 
 
-                                        <!-- SYSTEM SETTINGS -->
+                                        <!-- =================================================
+                                             SYSTEM SETTINGS
+                                             ================================================= -->
 
-                                        <div class="app-user-menu-item
-                                                            app-user-menu-disabled">
+                                        <a class="app-user-menu-item"
+                                           asp-controller="SystemSettings"
+                                           asp-action="Index">
 
                                             <span class="app-user-menu-icon">
                                                 ⚙
@@ -716,13 +704,7 @@
                                             <span>
 
                                                 <strong>
-
                                                     Sistem Ayarları
-
-                                                    <span class="app-coming-badge">
-                                                        Yakında
-                                                    </span>
-
                                                 </strong>
 
                                                 <small>
@@ -731,7 +713,7 @@
 
                                             </span>
 
-                                        </div>
+                                        </a>
                                     }
 
 
@@ -821,14 +803,14 @@
              aria-atomic="true">
 
 
-            <!-- TOAST HEADER -->
+            <!-- =================================================
+                 TOAST HEADER
+                 ================================================= -->
 
             <div class="toast-header">
 
                 <strong class="me-auto">
-
                     🔔 Yeni Mesaj
-
                 </strong>
 
 
@@ -841,7 +823,9 @@
             </div>
 
 
-            <!-- TOAST BODY -->
+            <!-- =================================================
+                 TOAST BODY
+                 ================================================= -->
 
             <div class="toast-body">
 
@@ -883,94 +867,51 @@
 
         <div class="app-footer-inner">
 
-
-            <!-- =================================================
-                 LEFT
-                 ================================================= -->
-
-            <div class="app-footer-brand">
-
-                <span class="app-footer-status-dot">
-                </span>
-
-
-                <div>
-
-                    <strong>
-                        SecurityMasterclass
-                    </strong>
-
-                    <span>
-                        Sistem aktif ve güvenli
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 RIGHT
-                 ================================================= -->
-
-            <div class="app-footer-meta">
-
-                <span>
-                    Secure Workspace
-                </span>
-
-                <span class="app-footer-divider">
-                    •
-                </span>
-
-                <span>
-                    v1.0
-                </span>
-
-                <span class="app-footer-divider">
-                    •
-                </span>
-
-                <span>
-                    © 2026
-                </span>
-
-            </div>
+            @await Component.InvokeAsync("ApplicationFooter")
 
         </div>
 
     </footer>
 
-
     <!-- =====================================================
          JAVASCRIPT
          ===================================================== -->
-    <!-- JQUERY -->
+    <!-- =====================================================
+         JQUERY
+         ===================================================== -->
 
     <script src="~/lib/jquery/dist/jquery.min.js">
     </script>
 
 
-    <!-- BOOTSTRAP -->
+    <!-- =====================================================
+         BOOTSTRAP
+         ===================================================== -->
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
     </script>
 
 
-    <!-- SIGNALR -->
+    <!-- =====================================================
+         SIGNALR
+         ===================================================== -->
 
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js">
     </script>
 
 
-    <!-- SITE JS -->
+    <!-- =====================================================
+         SITE JS
+         ===================================================== -->
 
     <script src="~/js/site.js"
             asp-append-version="true">
     </script>
 
 
-    <!-- PAGE SPECIFIC SCRIPTS -->
+    <!-- =====================================================
+         PAGE SPECIFIC SCRIPTS
+         ===================================================== -->
     @await RenderSectionAsync(
     "Scripts",
         required: false

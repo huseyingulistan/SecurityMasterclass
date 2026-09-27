@@ -1,0 +1,406 @@
+﻿@model SecurityMasterclass.WebUI.Models.SystemSettingViewModel
+
+@{
+    ViewData["Title"] = "Genel Ayarlar";
+}
+
+<link rel="stylesheet"
+      href="~/css/system-settings-general.css"
+      asp-append-version="true" />
+
+
+<div class="general-settings-page">
+
+    <div class="general-settings-container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <section class="general-settings-header">
+
+            <div>
+
+                <span class="general-settings-eyebrow">
+                    SİSTEM AYARLARI
+                </span>
+
+                <h1>
+                    Genel Ayarlar
+                </h1>
+
+                <p>
+                    Platformun temel sistem bilgilerini ve genel
+                    uygulama davranışlarını yönetin.
+                </p>
+
+            </div>
+
+
+            <a asp-controller="SystemSettings"
+               asp-action="Index"
+               class="general-settings-back-button">
+
+                ← Sistem Ayarlarına Dön
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================================
+             SUCCESS MESSAGE
+             ===================================================== -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="general-settings-success">
+
+                <span>
+                    ✓
+                </span>
+
+                <div>
+
+                    <strong>
+                        Ayarlar güncellendi
+                    </strong>
+
+                    <p>
+                        @TempData["SuccessMessage"]
+                    </p>
+
+                </div>
+
+            </div>
+        }
+
+
+        <!-- =====================================================
+             SETTINGS CARD
+             ===================================================== -->
+
+        <section class="general-settings-card">
+
+            <div class="general-settings-card-header">
+
+                <div>
+
+                    <span class="general-settings-card-eyebrow">
+                        PLATFORM
+                    </span>
+
+                    <h2>
+                        Uygulama Bilgileri
+                    </h2>
+
+                    <p>
+                        Sistemin temel görünüm ve tanımlama
+                        bilgilerini yönetin.
+                    </p>
+
+                </div>
+
+
+                <div class="general-settings-card-icon">
+                    ⚙
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FORM
+                 ================================================= -->
+
+            <form asp-controller="SystemSettings"
+                  asp-action="General"
+                  method="post"
+                  class="general-settings-form">
+
+                @Html.AntiForgeryToken()
+
+
+                <!-- =================================================
+                     VALIDATION
+                     ================================================= -->
+
+                <div asp-validation-summary="ModelOnly"
+                     class="general-settings-validation">
+                </div>
+
+
+                <input asp-for="SystemSettingId"
+                       type="hidden" />
+
+
+                <!-- =================================================
+                     PLATFORM NAME
+                     ================================================= -->
+
+                <div class="general-settings-field">
+
+                    <label asp-for="PlatformName">
+                        Platform Adı
+                    </label>
+
+                    <input asp-for="PlatformName"
+                           type="text"
+                           placeholder="Platform adını girin" />
+
+                    <small>
+                        Kullanıcıların sistem içerisinde göreceği
+                        uygulama adı.
+                    </small>
+
+                    <span asp-validation-for="PlatformName"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     PLATFORM DESCRIPTION
+                     ================================================= -->
+
+                <div class="general-settings-field">
+
+                    <label asp-for="PlatformDescription">
+                        Platform Açıklaması
+                    </label>
+
+                    <input asp-for="PlatformDescription"
+                           type="text"
+                           placeholder="Platform açıklamasını girin" />
+
+                    <small>
+                        Navbar ve sistem ekranlarında kullanılan
+                        kısa açıklama.
+                    </small>
+
+                    <span asp-validation-for="PlatformDescription"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUPPORT EMAIL
+                     ================================================= -->
+
+                <div class="general-settings-field">
+
+                    <label asp-for="SupportEmail">
+                        Destek E-posta Adresi
+                    </label>
+
+                    <input asp-for="SupportEmail"
+                           type="email"
+                           placeholder="destek@securitymasterclass.com" />
+
+                    <small>
+                        Kullanıcıların destek için iletişim
+                        kuracağı e-posta adresi.
+                    </small>
+
+                    <span asp-validation-for="SupportEmail"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     TIMEZONE
+                     ================================================= -->
+
+                <div class="general-settings-field">
+
+                    <label asp-for="TimeZone">
+                        Saat Dilimi
+                    </label>
+
+                    <select asp-for="TimeZone">
+
+                        <option value="Europe/Istanbul">
+                            Europe/Istanbul
+                        </option>
+
+                        <option value="UTC">
+                            UTC
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Tarih ve saat bilgilerinin sistem genelinde
+                        kullanılacağı bölge.
+                    </small>
+
+                    <span asp-validation-for="TimeZone"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     SYSTEM OPTIONS
+                     ================================================= -->
+
+                <div class="general-settings-divider"></div>
+
+
+                <div class="general-settings-section-title">
+
+                    <span>
+                        SİSTEM DAVRANIŞLARI
+                    </span>
+
+                    <h3>
+                        Genel Seçenekler
+                    </h3>
+
+                </div>
+
+
+                <!-- =================================================
+                     ALLOW REGISTRATION
+                     ================================================= -->
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Kullanıcı Kaydına İzin Ver
+                        </strong>
+
+                        <p>
+                            Yeni kullanıcıların kayıt ekranı üzerinden
+                            hesap oluşturabilmesine izin verir.
+                        </p>
+
+                    </div>
+
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="AllowUserRegistration"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     EMAIL CONFIRMATION
+                     ================================================= -->
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            E-posta Doğrulaması Zorunlu
+                        </strong>
+
+                        <p>
+                            Kullanıcıların giriş yapmadan önce e-posta
+                            adreslerini doğrulamasını zorunlu tutar.
+                        </p>
+
+                    </div>
+
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireEmailConfirmation"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     MAINTENANCE MODE
+                     ================================================= -->
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Bakım Modu
+                        </strong>
+
+                        <p>
+                            Sistem bakımdayken normal kullanıcıların
+                            platforma erişimini geçici olarak sınırlar.
+                        </p>
+
+                    </div>
+
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="MaintenanceMode"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACTIONS
+                     ================================================= -->
+
+                <div class="general-settings-actions">
+
+                    <a asp-controller="SystemSettings"
+                       asp-action="Index"
+                       class="general-settings-cancel-button">
+
+                        Vazgeç
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="general-settings-save-button">
+
+                        Ayarları Kaydet
+
+                        <span>
+                            →
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

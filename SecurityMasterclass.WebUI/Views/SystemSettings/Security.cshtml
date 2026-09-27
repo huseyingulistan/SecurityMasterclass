@@ -1,0 +1,523 @@
+﻿@model SecurityMasterclass.WebUI.Models.SecuritySettingViewModel
+
+@{
+    ViewData["Title"] = "Güvenlik Ayarları";
+}
+
+<link rel="stylesheet"
+      href="~/css/system-settings-general.css"
+      asp-append-version="true" />
+
+
+<div class="general-settings-page">
+
+    <div class="general-settings-container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <section class="general-settings-header">
+
+            <div>
+
+                <span class="general-settings-eyebrow">
+                    SİSTEM AYARLARI
+                </span>
+
+                <h1>
+                    Güvenlik Ayarları
+                </h1>
+
+                <p>
+                    Şifre politikalarını, hesap kilitleme kurallarını
+                    ve kullanıcı güvenliği seçeneklerini yönetin.
+                </p>
+
+            </div>
+
+
+            <a asp-controller="SystemSettings"
+               asp-action="Index"
+               class="general-settings-back-button">
+
+                ← Sistem Ayarlarına Dön
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================================
+             SUCCESS MESSAGE
+             ===================================================== -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="general-settings-success">
+
+                <span>
+                    ✓
+                </span>
+
+                <div>
+
+                    <strong>
+                        Ayarlar güncellendi
+                    </strong>
+
+                    <p>
+                        @TempData["SuccessMessage"]
+                    </p>
+
+                </div>
+
+            </div>
+        }
+
+
+        <!-- =====================================================
+             SETTINGS CARD
+             ===================================================== -->
+
+        <section class="general-settings-card">
+
+            <div class="general-settings-card-header">
+
+                <div>
+
+                    <span class="general-settings-card-eyebrow">
+                        GÜVENLİK
+                    </span>
+
+                    <h2>
+                        Şifre Politikası
+                    </h2>
+
+                    <p>
+                        Kullanıcı hesaplarında uygulanacak parola
+                        gereksinimlerini belirleyin.
+                    </p>
+
+                </div>
+
+
+                <div class="general-settings-card-icon">
+                    🔐
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FORM
+                 ================================================= -->
+
+            <form asp-controller="SystemSettings"
+                  asp-action="Security"
+                  method="post"
+                  class="general-settings-form">
+
+                @Html.AntiForgeryToken()
+
+
+                <!-- =================================================
+                     VALIDATION SUMMARY
+                     ================================================= -->
+
+                <div asp-validation-summary="ModelOnly"
+                     class="general-settings-validation">
+                </div>
+
+
+                <!-- =================================================
+                     MINIMUM PASSWORD LENGTH
+                     ================================================= -->
+
+                <div class="general-settings-field">
+
+                    <label asp-for="MinimumPasswordLength">
+                        Minimum Şifre Uzunluğu
+                    </label>
+
+                    <input asp-for="MinimumPasswordLength"
+                           type="number"
+                           min="8"
+                           max="128" />
+
+                    <small>
+                        Kullanıcı şifrelerinin sahip olması gereken
+                        minimum karakter sayısı.
+                    </small>
+
+                    <span asp-validation-for="MinimumPasswordLength"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     PASSWORD OPTIONS
+                     ================================================= -->
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Büyük Harf Zorunlu
+                        </strong>
+
+                        <p>
+                            Şifre içerisinde en az bir büyük harf
+                            bulunmasını zorunlu tutar.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireUppercase"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Küçük Harf Zorunlu
+                        </strong>
+
+                        <p>
+                            Şifre içerisinde en az bir küçük harf
+                            bulunmasını zorunlu tutar.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireLowercase"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Rakam Zorunlu
+                        </strong>
+
+                        <p>
+                            Şifre içerisinde en az bir rakam
+                            bulunmasını zorunlu tutar.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireDigit"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Özel Karakter Zorunlu
+                        </strong>
+
+                        <p>
+                            Şifre içerisinde özel karakter bulunmasını
+                            zorunlu tutar.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireSpecialCharacter"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACCOUNT LOCKOUT
+                     ================================================= -->
+
+                <div class="general-settings-divider"></div>
+
+
+                <div class="general-settings-section-title">
+
+                    <span>
+                        HESAP KORUMASI
+                    </span>
+
+                    <h3>
+                        Hesap Kilitleme
+                    </h3>
+
+                </div>
+
+
+                <div class="general-settings-field">
+
+                    <label asp-for="MaxFailedAccessAttempts">
+                        Başarısız Giriş Limiti
+                    </label>
+
+                    <input asp-for="MaxFailedAccessAttempts"
+                           type="number"
+                           min="1"
+                           max="20" />
+
+                    <small>
+                        Hesap kilitlenmeden önce izin verilen
+                        başarısız giriş denemesi sayısı.
+                    </small>
+
+                    <span asp-validation-for="MaxFailedAccessAttempts"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="general-settings-field">
+
+                    <label asp-for="LockoutMinutes">
+                        Hesap Kilit Süresi
+                    </label>
+
+                    <input asp-for="LockoutMinutes"
+                           type="number"
+                           min="1"
+                           max="1440" />
+
+                    <small>
+                        Kilitlenen hesabın kaç dakika boyunca
+                        giriş yapamayacağını belirler.
+                    </small>
+
+                    <span asp-validation-for="LockoutMinutes"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Yeni Kullanıcılarda Kilitleme Aktif
+                        </strong>
+
+                        <p>
+                            Yeni kullanıcı hesaplarının başarısız giriş
+                            korumasına dahil edilmesini sağlar.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="LockoutAllowedForNewUsers"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACCOUNT SECURITY
+                     ================================================= -->
+
+                <div class="general-settings-divider"></div>
+
+
+                <div class="general-settings-section-title">
+
+                    <span>
+                        HESAP GÜVENLİĞİ
+                    </span>
+
+                    <h3>
+                        Kullanıcı Doğrulama
+                    </h3>
+
+                </div>
+
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            E-posta Doğrulaması Zorunlu
+                        </strong>
+
+                        <p>
+                            Kullanıcının giriş yapmadan önce e-posta
+                            adresini doğrulamasını zorunlu tutar.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireConfirmedEmail"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="general-settings-switch-row">
+
+                    <div>
+
+                        <strong>
+                            Benzersiz E-posta Zorunlu
+                        </strong>
+
+                        <p>
+                            Aynı e-posta adresinin birden fazla hesapta
+                            kullanılmasını engeller.
+                        </p>
+
+                    </div>
+
+                    <label class="general-settings-switch">
+
+                        <input asp-for="RequireUniqueEmail"
+                               type="checkbox" />
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- =================================================
+                     SESSION SECURITY
+                     ================================================= -->
+
+                <div class="general-settings-divider"></div>
+
+
+                <div class="general-settings-section-title">
+
+                    <span>
+                        OTURUM GÜVENLİĞİ
+                    </span>
+
+                    <h3>
+                        Güvenlik Kontrolü
+                    </h3>
+
+                </div>
+
+
+                <div class="general-settings-field">
+
+                    <label asp-for="SecurityStampValidationMinutes">
+                        Güvenlik Doğrulama Aralığı
+                    </label>
+
+                    <input asp-for="SecurityStampValidationMinutes"
+                           type="number"
+                           min="1"
+                           max="1440" />
+
+                    <small>
+                        Aktif kullanıcı oturumlarının güvenlik durumunun
+                        kaç dakikada bir yeniden kontrol edileceğini belirler.
+                    </small>
+
+                    <span asp-validation-for="SecurityStampValidationMinutes"
+                          class="general-settings-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACTIONS
+                     ================================================= -->
+
+                <div class="general-settings-actions">
+
+                    <a asp-controller="SystemSettings"
+                       asp-action="Index"
+                       class="general-settings-cancel-button">
+
+                        Vazgeç
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="general-settings-save-button">
+
+                        Ayarları Kaydet
+
+                        <span>
+                            →
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

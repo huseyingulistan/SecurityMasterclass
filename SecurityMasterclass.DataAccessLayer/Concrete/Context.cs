@@ -79,14 +79,19 @@ namespace SecurityMasterclass.DataAccessLayer.Concrete
         // DB SETS
         // =========================================
 
-        public DbSet<Message> Messages { get; set; }
+        public DbSet<Message> Messages { get; set; } = null!;
 
-        public DbSet<AuditLog> AuditLogs { get; set; }
+        public DbSet<AuditLog> AuditLogs { get; set; } = null!;
 
-        public DbSet<SecurityEvent> SecurityEvents { get; set; }
+        public DbSet<SecurityEvent> SecurityEvents { get; set; } = null!;
 
-        public DbSet<Company> Companies { get; set; }
+        public DbSet<Company> Companies { get; set; } = null!;
 
-        public DbSet<CompanyRole> CompanyRoles { get; set; }
+        public DbSet<CompanyRole> CompanyRoles { get; set; } = null!;
+
+        public DbSet<SystemSetting> SystemSettings { get; set; } = null!;
+
+        public DbSet<SecuritySetting> SecuritySettings { get; set; } = null!;
+
     }
 }
