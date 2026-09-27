@@ -4,37 +4,31 @@
     ViewData["Title"] = "Yeni Firma Oluştur";
 }
 
+
+<link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
+
 <link rel="stylesheet"
       href="~/css/admin-create-company.css"
       asp-append-version="true" />
 
 
-<div class="admin-create-company-page"
+<div id="adminCreateCompanyPage"
+     class="admin-dashboard admin-create-company-page"
      data-theme="dark">
-
 
     <div class="admin-layout">
 
-
-        <!-- =====================================================
-             SIDEBAR
-             ===================================================== -->
         @await Html.PartialAsync("_AdminSidebar")
 
-
-        <!-- =====================================================
-             MAIN
-             ===================================================== -->
 
         <main class="admin-main-content">
 
 
-            <!-- =================================================
-                 HEADER
-                 ================================================= -->
+            <!-- HEADER -->
 
             <header class="admin-create-header">
-
 
                 <div>
 
@@ -42,11 +36,9 @@
                         ADMINISTRATION
                     </span>
 
-
                     <h1>
                         Yeni Firma Oluştur
                     </h1>
-
 
                     <p>
                         Platforma yeni bir organizasyon ekleyin ve
@@ -71,34 +63,26 @@
             </header>
 
 
-            <!-- =================================================
-                 CONTENT
-                 ================================================= -->
+            <!-- CONTENT -->
 
             <div class="admin-create-layout">
 
 
-                <!-- =================================================
-                     FORM
-                     ================================================= -->
+                <!-- FORM -->
 
                 <section class="admin-create-card">
 
-
                     <div class="admin-create-card-header">
-
 
                         <div>
 
-                            <span>
+                            <span class="admin-create-card-eyebrow">
                                 COMPANY CREATION
                             </span>
-
 
                             <h2>
                                 Firma bilgileri
                             </h2>
-
 
                             <p>
                                 Sisteme eklenecek organizasyonun
@@ -121,12 +105,10 @@
                     <div class="admin-create-card-body">
 
 
-                        <!-- SUCCESS -->
                         @if (TempData["CompanySuccess"] != null)
                         {
                             <div class="admin-create-alert is-success"
                                  role="alert">
-
 
                                 <div class="admin-create-alert-icon"
                                      aria-hidden="true">
@@ -134,7 +116,6 @@
                                     ✓
 
                                 </div>
-
 
                                 <div>
 
@@ -152,8 +133,6 @@
                         }
 
 
-                        <!-- FORM -->
-
                         <form asp-controller="Admin"
                               asp-action="CreateCompany"
                               method="post"
@@ -162,14 +141,10 @@
                             @Html.AntiForgeryToken()
 
 
-                            <!-- VALIDATION -->
-
                             <div asp-validation-summary="All"
                                  class="admin-create-validation">
                             </div>
 
-
-                            <!-- COMPANY NAME -->
 
                             <div class="admin-create-field">
 
@@ -179,6 +154,12 @@
                                     Firma Adı
 
                                 </label>
+
+
+                                <p class="admin-create-field-description">
+                                    Sistemde ve yönetim ekranlarında görünecek
+                                    organizasyon adını girin.
+                                </p>
 
 
                                 <div class="admin-create-input-wrapper">
@@ -206,10 +187,7 @@
                             </div>
 
 
-                            <!-- ACTIONS -->
-
                             <div class="admin-create-actions">
-
 
                                 <button type="submit"
                                         class="admin-create-submit">
@@ -240,14 +218,10 @@
                 </section>
 
 
-                <!-- =================================================
-                     SIDE
-                     ================================================= -->
+                <!-- SIDE -->
 
                 <aside class="admin-create-side">
 
-
-                    <!-- PROCESS -->
 
                     <section class="admin-create-side-card">
 
@@ -255,13 +229,11 @@
                             TENANT CREATION
                         </span>
 
-
                         <h3>
                             Yeni firma çalışma alanı
                         </h3>
 
-
-                        <p>
+                        <p class="admin-create-side-description">
                             Oluşturulan firma, platform içerisinde
                             bağımsız bir organizasyon alanı olarak yönetilir.
                         </p>
@@ -269,13 +241,11 @@
 
                         <div class="admin-create-steps">
 
-
                             <div class="admin-create-step">
 
-                                <span>
+                                <span class="admin-create-step-number">
                                     01
                                 </span>
-
 
                                 <div>
 
@@ -294,10 +264,9 @@
 
                             <div class="admin-create-step">
 
-                                <span>
+                                <span class="admin-create-step-number">
                                     02
                                 </span>
-
 
                                 <div>
 
@@ -316,10 +285,9 @@
 
                             <div class="admin-create-step">
 
-                                <span>
+                                <span class="admin-create-step-number">
                                     03
                                 </span>
-
 
                                 <div>
 
@@ -340,10 +308,7 @@
                     </section>
 
 
-                    <!-- SECURITY -->
-
                     <section class="admin-create-security">
-
 
                         <div class="admin-create-security-icon"
                              aria-hidden="true">
@@ -352,18 +317,15 @@
 
                         </div>
 
-
                         <div>
 
                             <span>
                                 TENANT SECURITY
                             </span>
 
-
                             <strong>
                                 Firma sınırları korunur
                             </strong>
-
 
                             <p>
                                 Firma kullanıcıları ve firma rolleri
@@ -379,12 +341,9 @@
             </div>
 
 
-            <!-- =================================================
-                 FOOTER
-                 ================================================= -->
+            <!-- FOOTER -->
 
             <footer class="admin-create-footer">
-
 
                 <div>
 
@@ -394,12 +353,12 @@
 
                 </div>
 
-
                 <span>
                     Administration / Create Company
                 </span>
 
             </footer>
+
 
         </main>
 

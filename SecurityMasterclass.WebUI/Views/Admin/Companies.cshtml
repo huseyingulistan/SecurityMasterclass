@@ -20,12 +20,16 @@
 }
 
 <link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
       href="~/css/admin-companies.css"
       asp-append-version="true" />
 
 
 <div id="adminCompaniesPage"
-     class="admin-company-page"
+     class="admin-dashboard admin-company-page"
      data-theme="dark">
 
     <div class="admin-layout">
@@ -34,9 +38,6 @@
 
 
         <main class="admin-main-content">
-
-
-            <!-- HEADER -->
 
             <header class="admin-company-header">
 
@@ -63,18 +64,14 @@
                     <a asp-controller="Admin"
                        asp-action="AuditLogs"
                        class="admin-company-secondary-button">
-
                         Audit Logs
-
                     </a>
 
                     <a asp-controller="Admin"
                        asp-action="CreateCompany"
                        class="admin-company-primary-button">
 
-                        <span aria-hidden="true">
-                            +
-                        </span>
+                        <span aria-hidden="true">+</span>
 
                         Yeni Firma
 
@@ -84,8 +81,6 @@
 
             </header>
 
-
-            <!-- STATS -->
 
             <section class="admin-company-stats">
 
@@ -97,9 +92,7 @@
                             C
                         </div>
 
-                        <span>
-                            TOPLAM FİRMA
-                        </span>
+                        <span>TOPLAM FİRMA</span>
 
                     </div>
 
@@ -122,9 +115,7 @@
                             ✓
                         </div>
 
-                        <span>
-                            AKTİF FİRMA
-                        </span>
+                        <span>AKTİF FİRMA</span>
 
                     </div>
 
@@ -147,9 +138,7 @@
                             !
                         </div>
 
-                        <span>
-                            PASİF FİRMA
-                        </span>
+                        <span>PASİF FİRMA</span>
 
                     </div>
 
@@ -172,9 +161,7 @@
                             U
                         </div>
 
-                        <span>
-                            TOPLAM KULLANICI
-                        </span>
+                        <span>TOPLAM KULLANICI</span>
 
                     </div>
 
@@ -190,8 +177,6 @@
 
             </section>
 
-
-            <!-- OVERVIEW -->
 
             <section class="admin-company-overview">
 
@@ -217,9 +202,7 @@
 
                     <div class="admin-company-overview-item">
 
-                        <span>
-                            FİRMA
-                        </span>
+                        <span>FİRMA</span>
 
                         <strong>
                             @totalCompanies
@@ -229,11 +212,10 @@
 
                     <div class="admin-company-overview-divider"></div>
 
+
                     <div class="admin-company-overview-item">
 
-                        <span>
-                            KULLANICI
-                        </span>
+                        <span>KULLANICI</span>
 
                         <strong>
                             @totalUsers
@@ -243,11 +225,10 @@
 
                     <div class="admin-company-overview-divider"></div>
 
+
                     <div class="admin-company-overview-item">
 
-                        <span>
-                            ÖZEL ROL
-                        </span>
+                        <span>ÖZEL ROL</span>
 
                         <strong>
                             @totalRoles
@@ -259,8 +240,6 @@
 
             </section>
 
-
-            <!-- TABLE -->
 
             <section class="admin-company-table-card">
 
@@ -286,9 +265,7 @@
 
                     <div class="admin-company-table-count">
 
-                        <span>
-                            TOPLAM
-                        </span>
+                        <span>TOPLAM</span>
 
                         <strong>
                             @totalCompanies firma
@@ -306,7 +283,6 @@
                         <table class="admin-company-table">
 
                             <thead>
-
                                 <tr>
                                     <th>Firma</th>
                                     <th>Kullanıcı</th>
@@ -315,7 +291,6 @@
                                     <th>Oluşturulma</th>
                                     <th>İşlem</th>
                                 </tr>
-
                             </thead>
 
 
@@ -488,8 +463,6 @@
 
             </section>
 
-
-            <!-- INFO -->
 
             <section class="admin-company-info">
 

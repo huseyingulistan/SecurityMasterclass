@@ -1,201 +1,15 @@
 /* =========================================================
    SECURITYMASTERCLASS
-   ADMIN COMPANIES
-   ========================================================= */
-
-
-/* =========================================================
-   PAGE
+   ADMIN - COMPANIES
+   Shared foundation: admin-dashboard.css
    ========================================================= */
 
 .admin-company-page {
-    --ac-bg: #08111f;
-    --ac-surface: #101a2a;
-    --ac-surface-soft: #131f31;
-    --ac-surface-hover: #172438;
-    --ac-text: #e7ebf1;
-    --ac-secondary: #8e9aab;
-    --ac-muted: #657386;
-    --ac-border: rgba(255, 255, 255, 0.07);
-    --ac-border-hover: rgba(255, 255, 255, 0.14);
-    --ac-indigo: #818cf8;
-    --ac-green: #22c55e;
-    --ac-red: #ef4444;
-    width: 100vw;
-    min-height: 100vh;
     position: relative;
-    left: 50%;
-    margin-left: -50vw;
-    padding: 20px;
-    box-sizing: border-box;
-    color: var(--ac-text);
-    background: radial-gradient( circle at 88% 4%, rgba(99, 102, 241, 0.08), transparent 25% ), var(--ac-bg);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow-x: hidden;
 }
 
-
-    /* =========================================================
-   LAYOUT
-   ========================================================= */
-
-    .admin-company-page .admin-layout {
-        display: flex;
-        align-items: flex-start;
-        gap: 28px;
-        width: 100%;
-        min-height: calc(100vh - 40px);
-    }
-
-
     .admin-company-page .admin-main-content {
-        flex: 1;
-        min-width: 0;
-        padding: 22px clamp(10px, 2.5vw, 40px) 20px;
-    }
-
-
-    /* =========================================================
-   SIDEBAR
-   ========================================================= */
-
-    .admin-company-page .admin-sidebar {
-        display: flex;
-        flex-direction: column;
-        width: 260px;
-        min-width: 260px;
-        min-height: calc(100vh - 40px);
-        position: sticky;
-        top: 20px;
-        padding: 22px 16px;
-        background: var(--ac-surface);
-        border: 1px solid var(--ac-border);
-        border-radius: 18px;
-    }
-
-
-    .admin-company-page .sidebar-brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 4px 8px 22px;
-        border-bottom: 1px solid var(--ac-border);
-    }
-
-
-    .admin-company-page .sidebar-logo {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        flex-shrink: 0;
-        color: #c7ceff;
-        background: rgba(99, 102, 241, 0.1);
-        border-radius: 12px;
-        font-size: 18px;
-    }
-
-
-    .admin-company-page .sidebar-brand-title {
-        color: var(--ac-text);
-        font-size: 15px;
-        font-weight: 700;
-    }
-
-
-    .admin-company-page .sidebar-brand-subtitle {
-        margin-top: 2px;
-        color: var(--ac-muted);
-        font-size: 10px;
-    }
-
-
-    .admin-company-page .sidebar-navigation {
-        flex: 1;
-        margin-top: 22px;
-    }
-
-
-    .admin-company-page .sidebar-section-title {
-        padding: 0 10px 8px;
-        color: var(--ac-muted);
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 1.1px;
-    }
-
-
-    .admin-company-page .sidebar-link {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        margin-bottom: 5px;
-        padding: 11px 12px;
-        color: var(--ac-secondary);
-        border-radius: 10px;
-        font-size: 11px;
-        text-decoration: none;
-        transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-    }
-
-
-        .admin-company-page .sidebar-link:hover {
-            color: var(--ac-text);
-            background: var(--ac-surface-hover);
-            transform: translateX(2px);
-        }
-
-
-    .admin-company-page .sidebar-icon {
-        width: 22px;
-        flex-shrink: 0;
-        text-align: center;
-    }
-
-
-    .admin-company-page .sidebar-link-disabled {
-        opacity: 0.5;
-        cursor: default;
-    }
-
-
-        .admin-company-page .sidebar-link-disabled:hover {
-            background: transparent;
-            transform: none;
-        }
-
-
-    .admin-company-page .sidebar-footer {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 25px;
-        padding: 16px 10px 0;
-        border-top: 1px solid var(--ac-border);
-    }
-
-
-    .admin-company-page .sidebar-status-dot {
-        width: 8px;
-        height: 8px;
-        flex-shrink: 0;
-        background: var(--ac-green);
-        border-radius: 50%;
-    }
-
-
-    .admin-company-page .sidebar-footer-title {
-        color: var(--ac-text);
-        font-size: 11px;
-        font-weight: 650;
-    }
-
-
-    .admin-company-page .sidebar-footer-text {
-        color: var(--ac-muted);
-        font-size: 8px;
+        padding: 12px clamp(4px, 1.5vw, 24px) 20px;
     }
 
 
@@ -211,51 +25,46 @@
     margin-bottom: 30px;
 }
 
-
     .admin-company-header > div:first-child {
         max-width: 760px;
     }
 
-
 .admin-company-eyebrow {
     display: block;
     margin-bottom: 8px;
-    color: var(--ac-indigo);
-    font-size: 9px;
+    color: #818cf8;
+    font-size: var(--font-xs);
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.3px;
 }
-
 
 .admin-company-header h1 {
-    margin: 0 0 8px;
-    color: var(--ac-text);
-    font-size: clamp( 37px, 4vw, 54px );
+    margin: 0 0 10px;
+    color: var(--text-primary);
+    font-size: clamp(36px, 4vw, 52px);
     font-weight: 730;
-    line-height: 1;
-    letter-spacing: -1.8px;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
 }
-
 
 .admin-company-header p {
     margin: 0;
-    color: var(--ac-secondary);
-    font-size: 12px;
+    color: var(--text-secondary);
+    font-size: var(--font-md);
     line-height: 1.7;
 }
 
 
 /* =========================================================
-   ACTIONS
+   HEADER ACTIONS
    ========================================================= */
 
 .admin-company-header-actions {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     flex-shrink: 0;
 }
-
 
 .admin-company-primary-button,
 .admin-company-secondary-button {
@@ -264,36 +73,35 @@
     justify-content: center;
     gap: 7px;
     min-height: 43px;
-    padding: 0 15px;
+    padding: 0 16px;
     border-radius: 9px;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 700;
     text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
 }
-
 
 .admin-company-primary-button {
     color: #ffffff;
-    background: linear-gradient( 135deg, #553b30, #35231d );
+    background: linear-gradient(135deg, #553b30, #35231d);
     border: 1px solid #67493d;
 }
 
-
     .admin-company-primary-button:hover {
         color: #ffffff;
+        transform: translateY(-1px);
     }
 
-
 .admin-company-secondary-button {
-    color: var(--ac-secondary);
-    background: var(--ac-surface);
-    border: 1px solid var(--ac-border);
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
 }
 
-
     .admin-company-secondary-button:hover {
-        color: var(--ac-text);
-        background: var(--ac-surface-hover);
+        color: var(--text-primary);
+        background: var(--surface-hover);
+        border-color: var(--border-hover);
     }
 
 
@@ -304,93 +112,89 @@
 .admin-company-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 13px;
-    margin-bottom: 17px;
+    gap: 14px;
+    margin-bottom: 18px;
 }
-
 
 .admin-company-stat-card {
     min-width: 0;
-    padding: 20px;
-    background: linear-gradient( 145deg, var(--ac-surface), var(--ac-surface-soft) );
-    border: 1px solid var(--ac-border);
+    padding: 21px;
+    background: linear-gradient(145deg, var(--surface), var(--surface-secondary));
+    border: 1px solid var(--border);
     border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, border-color .2s ease;
 }
 
+    .admin-company-stat-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-2px);
+    }
 
 .admin-company-stat-top {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-bottom: 19px;
+    gap: 10px;
+    margin-bottom: 18px;
 }
 
-
     .admin-company-stat-top > span {
-        color: var(--ac-muted);
-        font-size: 7px;
+        color: var(--text-muted);
+        font-size: var(--font-xs);
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: .9px;
     }
-
 
 .admin-company-stat-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
     color: #a5b4fc;
-    background: rgba(99, 102, 241, 0.1);
-    border-radius: 8px;
-    font-size: 8px;
+    background: rgba(99, 102, 241, .10);
+    border-radius: 9px;
+    font-size: var(--font-xs);
     font-weight: 800;
 }
 
-
     .admin-company-stat-icon.is-success {
         color: #86efac;
-        background: rgba(34, 197, 94, 0.1);
+        background: rgba(34, 197, 94, .10);
     }
-
 
     .admin-company-stat-icon.is-danger {
         color: #fca5a5;
-        background: rgba(239, 68, 68, 0.1);
+        background: rgba(239, 68, 68, .10);
     }
-
 
     .admin-company-stat-icon.is-info {
         color: #93c5fd;
-        background: rgba(59, 130, 246, 0.1);
+        background: rgba(59, 130, 246, .10);
     }
-
 
 .admin-company-stat-card > strong {
     display: block;
-    margin-bottom: 7px;
-    color: var(--ac-text);
-    font-size: 31px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-size: 32px;
     font-weight: 730;
     line-height: 1;
 }
-
 
     .admin-company-stat-card > strong.is-success-text {
         color: #5fd69a;
     }
 
-
     .admin-company-stat-card > strong.is-danger-text {
         color: #ef8888;
     }
 
-
 .admin-company-stat-card > p {
     margin: 0;
-    color: var(--ac-secondary);
-    font-size: 9px;
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
     line-height: 1.55;
 }
 
@@ -404,44 +208,41 @@
     align-items: center;
     justify-content: space-between;
     gap: 30px;
-    margin-bottom: 17px;
-    padding: 21px 23px;
-    background: radial-gradient( circle at 90% 20%, rgba(99, 102, 241, 0.08), transparent 28% ), var(--ac-surface);
-    border: 1px solid var(--ac-border);
+    margin-bottom: 18px;
+    padding: 22px 24px;
+    background: radial-gradient( circle at 90% 20%, rgba(99, 102, 241, .08), transparent 28% ), var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
+    box-shadow: var(--shadow);
 }
-
 
     .admin-company-overview > div:first-child {
         max-width: 580px;
     }
 
-
 .admin-company-overview-label {
     display: block;
-    margin-bottom: 5px;
-    color: var(--ac-indigo);
-    font-size: 7px;
+    margin-bottom: 6px;
+    color: #818cf8;
+    font-size: var(--font-xs);
     font-weight: 800;
-    letter-spacing: 1.1px;
+    letter-spacing: 1px;
 }
-
 
 .admin-company-overview h2 {
-    margin: 0 0 5px;
-    color: var(--ac-text);
-    font-size: 18px;
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-size: var(--font-xl);
     font-weight: 720;
+    line-height: 1.4;
 }
-
 
 .admin-company-overview p {
     margin: 0;
-    color: var(--ac-secondary);
-    font-size: 9px;
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
     line-height: 1.6;
 }
-
 
 .admin-company-overview-metrics {
     display: flex;
@@ -449,40 +250,35 @@
     flex-shrink: 0;
 }
 
-
 .admin-company-overview-item {
-    min-width: 95px;
+    min-width: 105px;
     padding: 0 20px;
     text-align: center;
 }
-
 
     .admin-company-overview-item span,
     .admin-company-overview-item strong {
         display: block;
     }
 
-
     .admin-company-overview-item span {
-        margin-bottom: 4px;
-        color: var(--ac-muted);
-        font-size: 7px;
+        margin-bottom: 5px;
+        color: var(--text-muted);
+        font-size: var(--font-xs);
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: .9px;
     }
 
-
     .admin-company-overview-item strong {
-        color: var(--ac-text);
-        font-size: 20px;
+        color: var(--text-primary);
+        font-size: 22px;
         font-weight: 730;
     }
 
-
 .admin-company-overview-divider {
     width: 1px;
-    height: 33px;
-    background: var(--ac-border);
+    height: 36px;
+    background: var(--border);
 }
 
 
@@ -491,76 +287,70 @@
    ========================================================= */
 
 .admin-company-table-card {
-    background: var(--ac-surface);
-    border: 1px solid var(--ac-border);
-    border-radius: 16px;
     overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
 }
-
 
 .admin-company-table-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    padding: 20px 22px;
-    background: linear-gradient( 180deg, var(--ac-surface), var(--ac-surface-soft) );
-    border-bottom: 1px solid var(--ac-border);
+    padding: 21px 22px;
+    background: linear-gradient(180deg, var(--surface), var(--surface-secondary));
+    border-bottom: 1px solid var(--border);
 }
-
 
 .admin-company-table-eyebrow {
     display: block;
-    margin-bottom: 4px;
-    color: var(--ac-indigo);
-    font-size: 7px;
+    margin-bottom: 5px;
+    color: #818cf8;
+    font-size: var(--font-xs);
     font-weight: 800;
-    letter-spacing: 1.1px;
+    letter-spacing: 1px;
 }
 
-
 .admin-company-table-header h2 {
-    margin: 0 0 4px;
-    color: var(--ac-text);
-    font-size: 18px;
+    margin: 0 0 5px;
+    color: var(--text-primary);
+    font-size: var(--font-xl);
     font-weight: 720;
 }
 
-
 .admin-company-table-header p {
     margin: 0;
-    color: var(--ac-secondary);
-    font-size: 9px;
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.5;
 }
-
 
 .admin-company-table-count {
     flex-shrink: 0;
-    padding: 10px 13px;
-    background: rgba(99, 102, 241, 0.07);
-    border: 1px solid rgba(129, 140, 248, 0.1);
+    padding: 10px 14px;
+    background: rgba(99, 102, 241, .07);
+    border: 1px solid rgba(129, 140, 248, .12);
     border-radius: 9px;
 }
-
 
     .admin-company-table-count span,
     .admin-company-table-count strong {
         display: block;
     }
 
-
     .admin-company-table-count span {
-        margin-bottom: 3px;
-        color: var(--ac-muted);
-        font-size: 7px;
+        margin-bottom: 4px;
+        color: var(--text-muted);
+        font-size: var(--font-xs);
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: .9px;
     }
 
-
     .admin-company-table-count strong {
-        color: var(--ac-text);
-        font-size: 10px;
+        color: var(--text-primary);
+        font-size: var(--font-sm);
     }
 
 
@@ -573,44 +363,45 @@
     overflow-x: auto;
 }
 
-
 .admin-company-table {
     width: 100%;
     min-width: 900px;
     border-collapse: collapse;
 }
 
-
     .admin-company-table th {
-        padding: 12px 16px;
-        color: var(--ac-muted);
-        background: rgba(255, 255, 255, 0.015);
-        border-bottom: 1px solid var(--ac-border);
-        font-size: 7px;
+        padding: 13px 16px;
+        color: var(--table-header);
+        background: rgba(255, 255, 255, .015);
+        border-bottom: 1px solid var(--border);
+        font-size: var(--font-xs);
         font-weight: 800;
-        letter-spacing: 0.8px;
+        letter-spacing: .7px;
         text-align: left;
         text-transform: uppercase;
+        white-space: nowrap;
     }
-
 
     .admin-company-table td {
-        padding: 14px 16px;
-        color: var(--ac-secondary);
-        border-bottom: 1px solid var(--ac-border);
-        font-size: 9px;
+        padding: 15px 16px;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--border);
+        font-size: var(--font-sm);
+        line-height: 1.5;
         vertical-align: middle;
     }
-
 
     .admin-company-table tbody tr:last-child td {
         border-bottom: 0;
     }
 
-
-    .admin-company-table tbody tr:hover {
-        background: rgba(255, 255, 255, 0.02);
+    .admin-company-table tbody tr {
+        transition: background-color .18s ease;
     }
+
+        .admin-company-table tbody tr:hover {
+            background: var(--surface-hover);
+        }
 
 
 /* =========================================================
@@ -620,42 +411,38 @@
 .admin-company-name {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
 }
-
 
 .admin-company-avatar {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 35px;
-    height: 35px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
     color: #c7ceff;
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(99, 102, 241, .10);
     border-radius: 9px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 800;
 }
-
 
 .admin-company-name strong,
 .admin-company-name span {
     display: block;
 }
 
-
 .admin-company-name strong {
     margin-bottom: 3px;
-    color: var(--ac-text);
-    font-size: 10px;
+    color: var(--text-primary);
+    font-size: var(--font-md);
     font-weight: 700;
 }
 
-
 .admin-company-name span {
-    color: var(--ac-muted);
-    font-size: 7px;
+    color: var(--text-muted);
+    font-size: var(--font-xs);
 }
 
 
@@ -667,28 +454,25 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 27px;
-    padding: 0 9px;
+    min-height: 30px;
+    padding: 0 10px;
     color: #93c5fd;
-    background: rgba(59, 130, 246, 0.08);
+    background: rgba(59, 130, 246, .08);
     border-radius: 7px;
 }
 
-
     .admin-company-metric.is-role {
         color: #c4b5fd;
-        background: rgba(139, 92, 246, 0.08);
+        background: rgba(139, 92, 246, .08);
     }
 
-
     .admin-company-metric span {
-        font-size: 7px;
+        font-size: var(--font-xs);
         font-weight: 800;
     }
 
-
     .admin-company-metric strong {
-        font-size: 8px;
+        font-size: var(--font-sm);
     }
 
 
@@ -699,41 +483,36 @@
 .admin-company-status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 26px;
-    padding: 0 8px;
+    gap: 7px;
+    min-height: 30px;
+    padding: 0 10px;
     border-radius: 7px;
-    font-size: 7px;
+    font-size: var(--font-xs);
     font-weight: 750;
 }
 
-
     .admin-company-status > span {
-        width: 5px;
-        height: 5px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
     }
 
-
     .admin-company-status.is-active {
         color: #6fdaa2;
-        background: rgba(34, 197, 94, 0.08);
+        background: rgba(34, 197, 94, .08);
     }
 
-
         .admin-company-status.is-active > span {
-            background: var(--ac-green);
+            background: #22c55e;
         }
-
 
     .admin-company-status.is-passive {
         color: #ee9292;
-        background: rgba(239, 68, 68, 0.08);
+        background: rgba(239, 68, 68, .08);
     }
 
-
         .admin-company-status.is-passive > span {
-            background: var(--ac-red);
+            background: #ef4444;
         }
 
 
@@ -746,17 +525,15 @@
     display: block;
 }
 
-
 .admin-company-date strong {
     margin-bottom: 3px;
-    color: var(--ac-text);
-    font-size: 8px;
+    color: var(--text-primary);
+    font-size: var(--font-sm);
 }
 
-
 .admin-company-date span {
-    color: var(--ac-muted);
-    font-size: 7px;
+    color: var(--text-muted);
+    font-size: var(--font-xs);
 }
 
 
@@ -769,25 +546,27 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 30px;
-    padding: 0 10px;
-    color: var(--ac-secondary);
-    border: 1px solid var(--ac-border);
+    min-height: 34px;
+    padding: 0 12px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border);
     border-radius: 7px;
-    font-size: 7px;
+    font-size: var(--font-xs);
     font-weight: 700;
     text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
 
-
     .admin-company-detail-button:hover {
-        color: var(--ac-text);
-        background: var(--ac-surface-hover);
+        color: var(--text-primary);
+        background: var(--surface-hover);
+        border-color: var(--border-hover);
     }
 
 
 /* =========================================================
-   EMPTY
+   EMPTY STATE
    ========================================================= */
 
 .admin-company-empty-state {
@@ -798,113 +577,113 @@
     text-align: center;
 }
 
-
 .admin-company-empty-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 54px;
-    height: 54px;
-    margin-bottom: 15px;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
     color: #a5b4fc;
-    background: rgba(99, 102, 241, 0.09);
+    background: rgba(99, 102, 241, .09);
     border-radius: 13px;
+    font-size: var(--font-lg);
     font-weight: 800;
 }
-
 
 .admin-company-empty-state > span {
-    margin-bottom: 5px;
-    color: var(--ac-indigo);
-    font-size: 7px;
+    margin-bottom: 6px;
+    color: #818cf8;
+    font-size: var(--font-xs);
     font-weight: 800;
+    letter-spacing: 1px;
 }
-
 
 .admin-company-empty-state h3 {
-    margin: 0 0 6px;
-    color: var(--ac-text);
-    font-size: 17px;
+    margin: 0 0 7px;
+    color: var(--text-primary);
+    font-size: var(--font-xl);
 }
-
 
 .admin-company-empty-state p {
-    margin: 0 0 17px;
-    color: var(--ac-secondary);
-    font-size: 9px;
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
 }
-
 
 .admin-company-empty-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 39px;
-    padding: 0 14px;
+    min-height: 41px;
+    padding: 0 15px;
     color: #ffffff;
-    background: linear-gradient( 135deg, #553b30, #35231d );
+    background: linear-gradient(135deg, #553b30, #35231d);
     border-radius: 8px;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 700;
     text-decoration: none;
 }
 
 
 /* =========================================================
-   INFO / FOOTER
+   INFO
    ========================================================= */
 
 .admin-company-info {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin-top: 14px;
-    padding: 16px;
-    background: var(--ac-surface);
-    border: 1px solid var(--ac-border);
+    gap: 13px;
+    margin-top: 15px;
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 13px;
+    box-shadow: var(--shadow);
 }
-
 
 .admin-company-info-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     color: #c7ceff;
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(99, 102, 241, .10);
     border-radius: 9px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 800;
 }
-
 
 .admin-company-info span {
     display: block;
-    margin-bottom: 3px;
-    color: var(--ac-indigo);
-    font-size: 7px;
+    margin-bottom: 4px;
+    color: #818cf8;
+    font-size: var(--font-xs);
     font-weight: 800;
+    letter-spacing: .8px;
 }
-
 
 .admin-company-info strong {
     display: block;
-    margin-bottom: 4px;
-    color: var(--ac-text);
-    font-size: 10px;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+    font-size: var(--font-sm);
 }
-
 
 .admin-company-info p {
     margin: 0;
-    color: var(--ac-secondary);
-    font-size: 9px;
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
     line-height: 1.6;
 }
 
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
 
 .admin-company-footer {
     display: flex;
@@ -912,11 +691,10 @@
     justify-content: space-between;
     margin-top: 27px;
     padding-top: 17px;
-    color: var(--ac-muted);
-    border-top: 1px solid var(--ac-border);
-    font-size: 8px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    font-size: var(--font-xs);
 }
-
 
     .admin-company-footer > div {
         display: flex;
@@ -924,11 +702,10 @@
         gap: 7px;
     }
 
-
 .admin-company-footer-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--ac-green);
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
     border-radius: 50%;
 }
 
@@ -944,38 +721,12 @@
     }
 }
 
-
 @media (max-width: 992px) {
 
-    .admin-company-page {
-        padding: 18px;
+    .admin-company-page .admin-main-content {
+        width: 100%;
+        padding: 10px 0 20px;
     }
-
-        .admin-company-page .admin-layout {
-            flex-direction: column;
-        }
-
-        .admin-company-page .admin-sidebar {
-            width: 100%;
-            min-width: 100%;
-            min-height: auto;
-            position: static;
-        }
-
-        .admin-company-page .sidebar-navigation {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 5px 10px;
-        }
-
-        .admin-company-page .sidebar-section-title {
-            grid-column: 1 / -1;
-        }
-
-        .admin-company-page .admin-main-content {
-            width: 100%;
-            padding: 18px 4px 20px;
-        }
 
     .admin-company-header {
         align-items: flex-start;
@@ -988,23 +739,11 @@
     }
 }
 
-
 @media (max-width: 600px) {
 
-    .admin-company-page {
-        padding: 14px;
-    }
-
-        .admin-company-page .sidebar-navigation {
-            grid-template-columns: 1fr;
-        }
-
-        .admin-company-page .sidebar-section-title {
-            grid-column: auto;
-        }
-
     .admin-company-header h1 {
-        font-size: 38px;
+        font-size: 36px;
+        letter-spacing: -1px;
     }
 
     .admin-company-header-actions {
@@ -1019,6 +758,10 @@
 
     .admin-company-stats {
         grid-template-columns: 1fr;
+    }
+
+    .admin-company-overview {
+        padding: 19px;
     }
 
     .admin-company-overview-metrics {
@@ -1043,9 +786,13 @@
         flex-direction: column;
     }
 
+    .admin-company-table-count {
+        width: 100%;
+    }
+
     .admin-company-footer {
         align-items: flex-start;
         flex-direction: column;
-        gap: 7px;
+        gap: 8px;
     }
 }

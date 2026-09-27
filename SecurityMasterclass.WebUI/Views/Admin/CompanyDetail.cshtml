@@ -18,26 +18,24 @@
             : "?";
 }
 
+
+<link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
+
 <link rel="stylesheet"
       href="~/css/admin-company-detail.css"
       asp-append-version="true" />
 
 
-<div class="admin-company-detail-page"
+<div id="adminCompanyDetailPage"
+     class="admin-dashboard admin-company-detail-page"
      data-theme="dark">
 
     <div class="admin-layout">
 
-
-        <!-- =====================================================
-             SIDEBAR
-             ===================================================== -->
         @await Html.PartialAsync("_AdminSidebar")
 
-
-        <!-- =====================================================
-             MAIN
-             ===================================================== -->
 
         <main class="admin-main-content">
 
@@ -70,7 +68,6 @@
                             <h1>
                                 @Model.Name
                             </h1>
-
 
                             <p>
                                 Firma kullanıcılarını, özel rollerini
@@ -150,7 +147,6 @@
                             @(Model.IsActive ? "✓" : "!")
 
                         </div>
-
 
                         <span>
                             FİRMA DURUMU
@@ -281,11 +277,9 @@
                         ORGANIZATION
                     </span>
 
-
                     <h2>
                         Firma çalışma alanı
                     </h2>
-
 
                     <p>
                         Kullanıcı ve rol ilişkileri bu organizasyon
@@ -336,7 +330,6 @@
 
             <section class="company-detail-card">
 
-
                 <div class="company-detail-card-header">
 
                     <div>
@@ -345,11 +338,9 @@
                             COMPANY USERS
                         </span>
 
-
                         <h2>
                             Firma Kullanıcıları
                         </h2>
-
 
                         <p>
                             Bu organizasyona bağlı kullanıcı hesapları
@@ -399,8 +390,7 @@
                                 {
                                     var companyRole =
                                     Model.Roles.FirstOrDefault(
-                                    x =>
-                                    x.CompanyRoleId ==
+                                    x => x.CompanyRoleId ==
                                     user.CompanyRoleId
                                     );
 
@@ -415,9 +405,6 @@
 
                                     <tr>
 
-
-                                        <!-- USERNAME -->
-
                                         <td>
 
                                             <div class="company-detail-user">
@@ -425,7 +412,6 @@
                                                 <div class="company-detail-user-avatar">
                                                     @userInitial
                                                 </div>
-
 
                                                 <strong>
                                                     @user.UserName
@@ -436,22 +422,16 @@
                                         </td>
 
 
-                                        <!-- FULL NAME -->
-
                                         <td>
 
                                             <span class="company-detail-text">
-
                                                 @(string.IsNullOrWhiteSpace(fullName)
                                                                                         ? "-"
                                                                                         : fullName)
-
                                     </span>
 
                                         </td>
 
-
-                                        <!-- EMAIL -->
 
                                         <td>
 
@@ -461,8 +441,6 @@
 
                                         </td>
 
-
-                                        <!-- ROLE -->
 
                                         <td>
 
@@ -489,8 +467,6 @@
 
                                         </td>
 
-
-                                        <!-- ACTION -->
 
                                         <td>
 
@@ -524,26 +500,20 @@
 
                         <div class="company-detail-empty-icon"
                              aria-hidden="true">
-
                             U
-
                         </div>
-
 
                         <span>
                             COMPANY USERS
                         </span>
 
-
                         <h3>
                             Kullanıcı bulunmuyor
                         </h3>
 
-
                         <p>
                             Bu firmaya henüz bir kullanıcı hesabı bağlanmamış.
                         </p>
-
 
                         <a asp-controller="Admin"
                            asp-action="CreateCompanyUser"
@@ -566,7 +536,6 @@
 
             <section class="company-detail-card">
 
-
                 <div class="company-detail-card-header">
 
                     <div>
@@ -575,11 +544,9 @@
                             COMPANY ROLES
                         </span>
 
-
                         <h2>
                             Firma Rolleri
                         </h2>
-
 
                         <p>
                             Organizasyon içerisinde kullanılabilecek
@@ -629,20 +596,14 @@
                                 {
                                     <tr>
 
-
-                                        <!-- ROLE NAME -->
-
                                         <td>
 
                                             <div class="company-detail-role-name">
 
                                                 <div class="company-detail-role-icon"
                                                      aria-hidden="true">
-
                                                     R
-
                                                 </div>
-
 
                                                 <strong>
                                                     @role.Name
@@ -653,22 +614,16 @@
                                         </td>
 
 
-                                        <!-- DESCRIPTION -->
-
                                         <td>
 
                                             <span class="company-detail-description">
-
                                                 @(string.IsNullOrWhiteSpace(role.Description)
                                                                                         ? "-"
                                                                                         : role.Description)
-
                                     </span>
 
                                         </td>
 
-
-                                        <!-- MANAGEMENT -->
 
                                         <td>
 
@@ -696,8 +651,6 @@
                                         </td>
 
 
-                                        <!-- STATUS -->
-
                                         <td>
 
                                             @if (role.IsActive)
@@ -723,8 +676,6 @@
 
                                         </td>
 
-
-                                        <!-- CREATED -->
 
                                         <td>
 
@@ -757,26 +708,20 @@
 
                         <div class="company-detail-empty-icon"
                              aria-hidden="true">
-
                             R
-
                         </div>
-
 
                         <span>
                             COMPANY ROLES
                         </span>
 
-
                         <h3>
                             Özel rol bulunmuyor
                         </h3>
 
-
                         <p>
                             Bu firma için henüz özel bir organizasyon rolü oluşturulmamış.
                         </p>
-
 
                         <a asp-controller="Admin"
                            asp-action="CreateCompanyRole"
@@ -801,9 +746,7 @@
 
                 <div class="company-detail-info-icon"
                      aria-hidden="true">
-
                     S
-
                 </div>
 
 
@@ -813,11 +756,9 @@
                         TENANT BOUNDARY
                     </span>
 
-
                     <strong>
                         Kullanıcı ve roller firma sınırları içerisinde yönetilir.
                     </strong>
-
 
                     <p>
                         Bu ekran üzerinden firmanın organizasyon yapısı,
@@ -844,12 +785,12 @@
 
                 </div>
 
-
                 <span>
                     Administration / Company Detail
                 </span>
 
             </footer>
+
 
         </main>
 
