@@ -24,7 +24,6 @@
 
         <aside class="message-sidebar">
 
-
             <div class="message-sidebar-top">
 
 
@@ -34,11 +33,8 @@
 
                     <div class="message-sidebar-brand-icon"
                          aria-hidden="true">
-
                         S
-
                     </div>
-
 
                     <div>
 
@@ -74,11 +70,12 @@
 
                 <nav class="message-sidebar-nav">
 
-
                     <span class="message-nav-label">
                         MESAJLAR
                     </span>
 
+
+                    <!-- INBOX -->
 
                     <a asp-controller="Message"
                        asp-action="Inbox"
@@ -86,9 +83,7 @@
 
                         <span class="message-nav-icon"
                               aria-hidden="true">
-
                             ↓
-
                         </span>
 
                         <span class="message-nav-text">
@@ -98,15 +93,15 @@
                     </a>
 
 
+                    <!-- OUTBOX -->
+
                     <a asp-controller="Message"
                        asp-action="Outbox"
                        class="message-nav-item active">
 
                         <span class="message-nav-icon"
                               aria-hidden="true">
-
                             ↑
-
                         </span>
 
                         <span class="message-nav-text">
@@ -116,15 +111,15 @@
                     </a>
 
 
+                    <!-- STARRED -->
+
                     <a asp-controller="Message"
                        asp-action="Starred"
                        class="message-nav-item">
 
                         <span class="message-nav-icon"
                               aria-hidden="true">
-
                             ★
-
                         </span>
 
                         <span class="message-nav-text">
@@ -134,10 +129,14 @@
                     </a>
 
 
+                    <!-- WORKSPACE -->
+
                     <span class="message-nav-label message-nav-second-label">
                         ÇALIŞMA ALANI
                     </span>
 
+
+                    <!-- HOME -->
 
                     <a asp-controller="Home"
                        asp-action="Index"
@@ -145,9 +144,7 @@
 
                         <span class="message-nav-icon"
                               aria-hidden="true">
-
                             ◫
-
                         </span>
 
                         <span class="message-nav-text">
@@ -157,15 +154,15 @@
                     </a>
 
 
+                    <!-- PROFILE -->
+
                     <a asp-controller="Profile"
                        asp-action="Index"
                        class="message-nav-item">
 
                         <span class="message-nav-icon"
                               aria-hidden="true">
-
                             ◎
-
                         </span>
 
                         <span class="message-nav-text">
@@ -186,7 +183,6 @@
                 <div class="message-sidebar-status">
 
                     <span class="message-sidebar-status-dot"></span>
-
 
                     <div>
 
@@ -220,18 +216,15 @@
 
             <header class="message-detail-page-header">
 
-
                 <div>
 
                     <span class="message-eyebrow">
                         GÖNDERİLEN MESAJ
                     </span>
 
-
                     <h1>
                         Mesaj Detayı
                     </h1>
-
 
                     <p>
                         Gönderdiğiniz mesajın içeriğini ve
@@ -274,49 +267,19 @@
 
                     <div class="message-detail-avatar"
                          aria-hidden="true">
-
                         ↑
-
                     </div>
 
 
-                    <!-- IDENTITY -->
+                    <!-- MESSAGE IDENTITY -->
 
                     <div class="message-detail-identity">
 
+                        <div class="message-detail-sender">
 
-                        <div class="message-detail-label">
-                            GÖNDERİLEN MESAJ
-                        </div>
-
-
-                        <div class="message-detail-sender-row">
-
-                            <strong>
-                                Gönderim Kaydı
-                            </strong>
-
-
-                            @if (Model.IsRead)
-                            {
-                                <span class="message-detail-read-badge">
-
-                                    <span class="message-detail-status-dot"></span>
-
-                                    Okundu
-
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="message-detail-pending-badge">
-
-                                    <span class="message-detail-pending-dot"></span>
-
-                                    Okunmadı
-
-                                </span>
-                            }
+                            <span class="message-detail-label">
+                                GÖNDERİLEN MESAJ
+                            </span>
 
                         </div>
 
@@ -344,24 +307,47 @@
 
                     </div>
 
+
+                    <!-- STATUS -->
+
+                    <div>
+
+                        @if (Model.IsRead)
+                        {
+                            <span class="message-detail-status">
+
+                                <span class="message-detail-status-dot"></span>
+
+                                Okundu
+
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="message-detail-pending-status">
+
+                                <span class="message-detail-pending-dot"></span>
+
+                                Okunmadı
+
+                            </span>
+                        }
+
+                    </div>
+
                 </div>
 
 
                 <!-- =================================================
-                     BODY
+                     MESSAGE BODY
                      ================================================= -->
 
                 <div class="message-detail-body">
 
-
-                    <div class="message-detail-body-header">
-
-                        <span>
-                            MESAJ İÇERİĞİ
-                        </span>
+                    <div class="message-detail-body-label">
 
                         <span>
-                            Gönderilen mesaj
+                            MESAJ
                         </span>
 
                     </div>
@@ -377,74 +363,62 @@
 
 
                 <!-- =================================================
-                     DELIVERY INFO
+                     DELIVERY INFORMATION
                      ================================================= -->
 
-                <div class="message-delivery-section">
+                <div class="message-delivery-grid">
 
 
-                    <div class="message-delivery-heading">
+                    <!-- DATE -->
+
+                    <div class="message-delivery-item">
 
                         <span>
-                            GÖNDERİM BİLGİLERİ
+                            GÖNDERİM TARİHİ
                         </span>
 
                         <strong>
-                            Mesaj durumu
+                            @Model.SentDate.ToString("dd.MM.yyyy")
                         </strong>
 
                     </div>
 
 
-                    <div class="message-delivery-grid">
+                    <!-- TIME -->
+
+                    <div class="message-delivery-item">
+
+                        <span>
+                            GÖNDERİM SAATİ
+                        </span>
+
+                        <strong>
+                            @Model.SentDate.ToString("HH:mm")
+                        </strong>
+
+                    </div>
 
 
-                        <div class="message-delivery-item">
+                    <!-- STATUS -->
 
-                            <span>
-                                GÖNDERİM TARİHİ
-                            </span>
+                    <div class="message-delivery-item">
 
-                            <strong>
-                                @Model.SentDate.ToString("dd.MM.yyyy")
+                        <span>
+                            DURUM
+                        </span>
+
+                        @if (Model.IsRead)
+                        {
+                            <strong class="message-delivery-success">
+                                Okundu
                             </strong>
-
-                        </div>
-
-
-                        <div class="message-delivery-item">
-
-                            <span>
-                                GÖNDERİM SAATİ
-                            </span>
-
-                            <strong>
-                                @Model.SentDate.ToString("HH:mm")
+                        }
+                        else
+                        {
+                            <strong class="message-delivery-pending">
+                                Okunmayı Bekliyor
                             </strong>
-
-                        </div>
-
-
-                        <div class="message-delivery-item">
-
-                            <span>
-                                DURUM
-                            </span>
-
-                            @if (Model.IsRead)
-                            {
-                                <strong class="message-delivery-success">
-                                    Okundu
-                                </strong>
-                            }
-                            else
-                            {
-                                <strong class="message-delivery-pending">
-                                    Okunmayı Bekliyor
-                                </strong>
-                            }
-
-                        </div>
+                        }
 
                     </div>
 
@@ -471,17 +445,14 @@
 
 
             <!-- =================================================
-                 INFO
+                 SECURITY / INFO
                  ================================================= -->
 
             <section class="message-detail-security">
 
-
                 <div class="message-detail-security-icon"
                      aria-hidden="true">
-
                     S
-
                 </div>
 
 

@@ -1,4 +1,4 @@
-﻿@model List<SecurityMasterclass.WebUI.Models.AdminUserViewModel>
+@model List<SecurityMasterclass.WebUI.Models.AdminUserViewModel>
 
 @{
     ViewData["Title"] = "Kullanıcı Yönetimi";
@@ -17,12 +17,16 @@
 }
 
 <link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
       href="~/css/admin-users.css"
       asp-append-version="true" />
 
 
 <div id="adminUsersPage"
-     class="admin-users-page"
+     class="admin-dashboard admin-users-page"
      data-theme="dark">
 
     <div class="admin-layout">

@@ -1,3 +1,34 @@
+/* =========================================================
+   GLOBAL TYPOGRAPHY SCALE
+   ========================================================= */
+
+:root {
+    --font-xs: 12px;
+    --font-sm: 13px;
+    --font-md: 14px;
+    --font-lg: 16px;
+    --font-xl: 18px;
+    --font-2xl: 28px;
+}
+
+html[data-font-size="small"] {
+    --font-xs: 11px;
+    --font-sm: 12px;
+    --font-md: 13px;
+    --font-lg: 15px;
+    --font-xl: 17px;
+    --font-2xl: 26px;
+}
+
+html[data-font-size="large"] {
+    --font-xs: 13px;
+    --font-sm: 14px;
+    --font-md: 15px;
+    --font-lg: 17px;
+    --font-xl: 20px;
+    --font-2xl: 30px;
+}
+
 html {
     font-size: 14px;
 }

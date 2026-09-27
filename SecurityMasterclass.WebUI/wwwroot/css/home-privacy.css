@@ -62,7 +62,7 @@
     display: block;
     margin-bottom: 16px;
     color: var(--privacy-indigo);
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
     letter-spacing: 1.7px;
 }
@@ -210,7 +210,7 @@
     .privacy-floating span {
         margin-bottom: 4px;
         color: #65748c;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -218,7 +218,7 @@
 
     .privacy-floating strong {
         color: #d4dae3;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -268,7 +268,7 @@
     .privacy-status-item > div:last-child span {
         margin-bottom: 3px;
         color: #637188;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -276,7 +276,7 @@
 
     .privacy-status-item > div:last-child strong {
         color: #c7ced8;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -290,7 +290,7 @@
     color: #a5b4fc;
     background: rgba(99, 102, 241, 0.11);
     border-radius: 9px;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
 }
 
@@ -327,7 +327,7 @@
     display: block;
     margin-bottom: 7px;
     color: #927b70;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1.4px;
 }
@@ -383,7 +383,7 @@
     color: #5a5dc8;
     background: #eef0ff;
     border-radius: 9px;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
 }
 
@@ -392,7 +392,7 @@
     display: block;
     margin-bottom: 6px;
     color: #a09a95;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1.1px;
 }
@@ -409,7 +409,7 @@
 .privacy-card p {
     margin: 0;
     color: var(--privacy-secondary);
-    font-size: 11px;
+    font-size: var(--font-md);
     line-height: 1.7;
 }
 
@@ -450,7 +450,7 @@
     display: block;
     margin-bottom: 4px;
     color: #818cf8;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1.2px;
 }
@@ -468,7 +468,7 @@
     max-width: 850px;
     margin: 0;
     color: #94a0b1;
-    font-size: 11px;
+    font-size: var(--font-md);
     line-height: 1.7;
 }
 
@@ -499,7 +499,7 @@
         display: block;
         margin-bottom: 4px;
         color: #927b70;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -507,7 +507,7 @@
 
     .privacy-note strong {
         color: var(--privacy-text);
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -515,7 +515,7 @@
         max-width: 650px;
         margin: 0;
         color: var(--privacy-secondary);
-        font-size: 10px;
+        font-size: var(--font-sm);
         line-height: 1.65;
     }
 
@@ -533,7 +533,7 @@
     padding-top: 19px;
     color: #9ba2ac;
     border-top: 1px solid #e1e4e8;
-    font-size: 9px;
+    font-size: var(--font-sm);
 }
 
 

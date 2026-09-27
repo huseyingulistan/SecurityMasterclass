@@ -79,7 +79,7 @@
     background: #f8f9fb;
     border: 1px solid #e9ecf1;
     border-radius: 8px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     line-height: 1.55;
 }
 
@@ -95,7 +95,7 @@
     color: #ffffff;
     background: #5d6b7b;
     border-radius: 50%;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
 }
 
@@ -252,6 +252,6 @@
 
 
     .auth-register-password-note {
-        font-size: 10px;
+        font-size: var(--font-sm);
     }
 }

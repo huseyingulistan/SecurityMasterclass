@@ -8,9 +8,8 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
-
     <title>
-        @ViewData["Title"] - SecurityMasterclass.WebUI
+        @ViewData["Title"] - SecurityMasterclass
     </title>
 
 
@@ -32,6 +31,15 @@
 
 
     <!-- =====================================================
+         APPLICATION SHELL
+         ===================================================== -->
+
+    <link rel="stylesheet"
+          href="~/css/app-shell.css"
+          asp-append-version="true" />
+
+
+    <!-- =====================================================
          RAZOR / SCOPED CSS
          ===================================================== -->
 
@@ -44,91 +52,126 @@
 
 <body>
 
+    @{
+        var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString()
+        ?? string.Empty;
+
+        var userName =
+        User.Identity?.Name
+        ?? "Kullanıcı";
+
+        var userInitial =
+        !string.IsNullOrWhiteSpace(userName)
+        ? userName.Substring(0, 1).ToUpper()
+        : "?";
+
+        var isAdmin =
+        User.IsInRole("Admin");
+
+        var userRoleLabel =
+        isAdmin
+        ? "Administrator"
+        : "Kullanıcı";
+    }
+
 
     <!-- =====================================================
-         HEADER / NAVBAR
+         GLOBAL NAVBAR
          ===================================================== -->
 
-    <header>
+    <header class="app-header">
 
         <nav class="navbar
-                    navbar-expand-sm
-                    navbar-toggleable-sm
-                    navbar-light
-                    bg-white
-                    border-bottom
-                    box-shadow
-                    mb-3">
+                    navbar-expand-lg
+                    app-navbar">
 
-            <div class="container-fluid">
+            <div class="container-fluid
+                        app-navbar-container">
 
 
-                <!-- BRAND -->
+                <!-- =================================================
+                     BRAND
+                     ================================================= -->
 
-                <a class="navbar-brand"
-                   asp-area=""
+                <a class="app-brand"
                    asp-controller="Home"
                    asp-action="Index">
 
-                    SecurityMasterclass.WebUI
+                    <span class="app-brand-logo">
+                        S
+                    </span>
+
+                    <span class="app-brand-content">
+
+                        <strong>
+                            SecurityMasterclass
+                        </strong>
+
+                        <small>
+                            Secure Workspace
+                        </small>
+
+                    </span>
 
                 </a>
 
 
-                <!-- MOBILE MENU BUTTON -->
+                <!-- =================================================
+                     MOBILE MENU
+                     ================================================= -->
 
-                <button class="navbar-toggler"
+                <button class="navbar-toggler
+                               app-navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
+                        data-bs-target="#appNavbar"
+                        aria-controls="appNavbar"
                         aria-expanded="false"
-                        aria-label="Menüyü aç/kapat">
+                        aria-label="Menüyü aç">
 
                     <span class="navbar-toggler-icon"></span>
 
                 </button>
 
 
-                <div class="navbar-collapse
-                            collapse
-                            d-sm-inline-flex
-                            justify-content-between">
+                <!-- =================================================
+                     NAVBAR CONTENT
+                     ================================================= -->
+
+                <div id="appNavbar"
+                     class="collapse
+                            navbar-collapse">
 
 
-                    <!-- =====================================================
-                         LEFT MENU
-                         ===================================================== -->
+                    <!-- =================================================
+                         LEFT NAVIGATION
+                         ================================================= -->
 
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav
+                               app-nav">
 
 
-                        <!-- HOME -->
+                        <!-- =================================================
+                             HOME
+                             ================================================= -->
 
                         <li class="nav-item">
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
+                            <a class="app-nav-link
+                                      @(currentController == "Home"
+                                                                         ? "active"
+                                                                         : "")"
                                asp-controller="Home"
                                asp-action="Index">
 
-                                Home
+                                <span class="app-nav-icon">
+                                    ◫
+                                </span>
 
-                            </a>
-
-                        </li>
-
-
-                        <!-- PRIVACY -->
-
-                        <li class="nav-item">
-
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-
-                                Privacy
+                                <span>
+                                    Ana Sayfa
+                                </span>
 
                             </a>
 
@@ -136,7 +179,7 @@
 
 
                         <!-- =================================================
-                             MESSAGE MENU
+                             MESSAGES
                              ================================================= -->
                         @if (
                                                 User.Identity != null &&
@@ -145,42 +188,91 @@
                         {
                             <li class="nav-item dropdown">
 
+                                <a class="app-nav-link
+                                              app-nav-dropdown
+                                              @(currentController == "Message"
+                                                                                 ? "active"
+                                                                                 : "")"
+                               href="#"
+                               id="messageDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
 
-                                <a class="nav-link
-                                              dropdown-toggle
-                                              text-dark"
-                                   href="#"
-                                   id="messageDropdown"
-                                   role="button"
-                                   data-bs-toggle="dropdown"
-                                   aria-expanded="false">
+                                    <span class="app-nav-icon">
+                                        ✉
+                                    </span>
 
-                                    Mesajlar
+                                    <span>
+                                        Mesajlar
+                                    </span>
 
-                                    (<span id="unreadMessageCount">
+
+                                    <span class="app-nav-count"
+                                          id="unreadMessageCount">
 
                                         @await Component.InvokeAsync(
-                                        "UnreadMessageCount"
+                                                                        "UnreadMessageCount"
                                                                         )
 
-                                </span>)
+                                </span>
+
+
+                                <span class="app-nav-chevron">
+                                    ▾
+                                </span>
 
                             </a>
 
 
-                            <ul class="dropdown-menu"
+                            <!-- =================================================
+                                 MESSAGE DROPDOWN
+                                 ================================================= -->
+
+                            <ul class="dropdown-menu
+                                           app-dropdown"
                                 aria-labelledby="messageDropdown">
+
+
+                                <!-- HEADER -->
+
+                                <li class="app-dropdown-title">
+
+                                    <span>
+                                        MESAJ MERKEZİ
+                                    </span>
+
+                                    <strong>
+                                        İletişim
+                                    </strong>
+
+                                </li>
 
 
                                 <!-- NEW MESSAGE -->
 
                                 <li>
 
-                                    <a class="dropdown-item"
+                                    <a class="dropdown-item
+                                                  app-dropdown-item"
                                        asp-controller="Message"
                                        asp-action="Create">
 
-                                        Yeni Mesaj
+                                        <span class="app-dropdown-icon">
+                                            +
+                                        </span>
+
+                                        <span>
+
+                                            <strong>
+                                                Yeni Mesaj
+                                            </strong>
+
+                                            <small>
+                                                Yeni bir mesaj oluşturun
+                                            </small>
+
+                                        </span>
 
                                     </a>
 
@@ -191,11 +283,26 @@
 
                                 <li>
 
-                                    <a class="dropdown-item"
+                                    <a class="dropdown-item
+                                                  app-dropdown-item"
                                        asp-controller="Message"
                                        asp-action="Inbox">
 
-                                        Gelen Kutusu
+                                        <span class="app-dropdown-icon">
+                                            ↓
+                                        </span>
+
+                                        <span>
+
+                                            <strong>
+                                                Gelen Kutusu
+                                            </strong>
+
+                                            <small>
+                                                Gelen mesajları görüntüleyin
+                                            </small>
+
+                                        </span>
 
                                     </a>
 
@@ -206,11 +313,26 @@
 
                                 <li>
 
-                                    <a class="dropdown-item"
+                                    <a class="dropdown-item
+                                                  app-dropdown-item"
                                        asp-controller="Message"
                                        asp-action="Outbox">
 
-                                        Giden Kutusu
+                                        <span class="app-dropdown-icon">
+                                            ↑
+                                        </span>
+
+                                        <span>
+
+                                            <strong>
+                                                Gönderilenler
+                                            </strong>
+
+                                            <small>
+                                                Gönderdiğiniz mesajları takip edin
+                                            </small>
+
+                                        </span>
 
                                     </a>
 
@@ -221,11 +343,26 @@
 
                                 <li>
 
-                                    <a class="dropdown-item"
+                                    <a class="dropdown-item
+                                                  app-dropdown-item"
                                        asp-controller="Message"
                                        asp-action="Starred">
 
-                                        Yıldızlı Mesajlar
+                                        <span class="app-dropdown-icon">
+                                            ★
+                                        </span>
+
+                                        <span>
+
+                                            <strong>
+                                                Yıldızlı
+                                            </strong>
+
+                                            <small>
+                                                Önemli mesajlarınızı görüntüleyin
+                                            </small>
+
+                                        </span>
 
                                     </a>
 
@@ -236,110 +373,414 @@
                         </li>
                                                 }
 
+
+                        <!-- =================================================
+                             ADMIN
+                             ================================================= -->
+                        @if (isAdmin)
+                        {
+                            <li class="nav-item">
+
+                                <a class="app-nav-link
+                                              @(currentController == "Admin"
+                                                                                 ? "active"
+                                                                                 : "")"
+                               asp-controller="Admin"
+                               asp-action="Index">
+
+                                    <span class="app-nav-icon">
+                                        ◈
+                                    </span>
+
+                                    <span>
+                                        Yönetim
+                                    </span>
+
+                                </a>
+
+                            </li>
+                                                }
+
                     </ul>
 
 
-                    <!-- =====================================================
-                         USER MENU
-                         ===================================================== -->
+                    <!-- =================================================
+                         RIGHT SIDE
+                         ================================================= -->
                     @if (
                                         User.Identity != null &&
                                         User.Identity.IsAuthenticated
                                         )
                     {
-                        <ul class="navbar-nav ms-auto">
-
-                            <li class="nav-item dropdown">
+                        <div class="app-navbar-right">
 
 
-                                <!-- USER DROPDOWN -->
+                            <!-- =================================================
+                                 NOTIFICATION BUTTON
+                                 ================================================= -->
 
-                                <a class="nav-link
-                                              dropdown-toggle
-                                              text-dark"
-                                   href="#"
-                                   id="userDropdown"
-                                   role="button"
-                                   data-bs-toggle="dropdown"
-                                   aria-expanded="false">
+                            <a asp-controller="Message"
+                               asp-action="Inbox"
+                               class="app-notification-button"
+                               title="Bildirimler"
+                               aria-label="Bildirimleri görüntüle">
 
-                                    @User.Identity.Name
+                                <svg class="app-notification-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     aria-hidden="true">
 
-                                </a>
+                                    <path d="M18 8A6 6 0 0 0 6 8C6 15 3 16 3 16H21C21 16 18 15 18 8Z"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+
+                                    <path d="M13.73 21A2 2 0 0 1 10.27 21"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"
+                                          stroke-linecap="round" />
+
+                                </svg>
 
 
-                                <ul class="dropdown-menu
-                                               dropdown-menu-end"
-                                    aria-labelledby="userDropdown">
+                                <span class="app-notification-indicator">
+                                </span>
+
+                            </a>
 
 
-                                    <!-- PROFILE -->
+                            <!-- =================================================
+                                 USER DROPDOWN
+                                 ================================================= -->
 
-                                    <li>
+                            <div class="dropdown">
 
-                                        <a class="dropdown-item"
-                                           asp-controller="Profile"
+                                <button type="button"
+                                        class="app-user-button"
+                                        id="userDropdown"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+
+
+                                    <!-- AVATAR -->
+
+                                    <span class="app-user-avatar">
+
+                                        @userInitial
+
+                                    </span>
+
+
+                                    <!-- USER INFO -->
+
+                                    <span class="app-user-info">
+
+                                        <strong>
+                                            @userName
+                                        </strong>
+
+                                        <small>
+                                            @userRoleLabel
+                                        </small>
+
+                                    </span>
+
+
+                                    <!-- CHEVRON -->
+
+                                    <span class="app-user-chevron">
+                                        ▾
+                                    </span>
+
+                                </button>
+
+
+                                <!-- =================================================
+                                     USER DROPDOWN MENU
+                                     ================================================= -->
+
+                                <div class="dropdown-menu
+                                                dropdown-menu-end
+                                                app-user-dropdown"
+                                     aria-labelledby="userDropdown">
+
+
+                                    <!-- =================================================
+                                         USER HEADER
+                                         ================================================= -->
+
+                                    <div class="app-user-dropdown-header">
+
+                                        <div class="app-user-dropdown-avatar">
+
+                                            @userInitial
+
+                                        </div>
+
+
+                                        <div>
+
+                                            <strong>
+                                                @userName
+                                            </strong>
+
+                                            <span>
+                                                @userRoleLabel
+                                            </span>
+
+                                            <small>
+                                                Güvenli sistem hesabı
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="app-dropdown-divider">
+                                    </div>
+
+
+                                    <!-- =================================================
+                                         PROFILE
+                                         ================================================= -->
+
+                                    <a class="app-user-menu-item"
+                                       asp-controller="Profile"
+                                       asp-action="Index">
+
+                                        <span class="app-user-menu-icon">
+                                            ◎
+                                        </span>
+
+
+                                        <span>
+
+                                            <strong>
+                                                Profilim
+                                            </strong>
+
+                                            <small>
+                                                Kişisel ve hesap bilgilerinizi görüntüleyin
+                                            </small>
+
+                                        </span>
+
+                                    </a>
+
+
+                                    <!-- =================================================
+                                         PASSWORD & SECURITY
+                                         ================================================= -->
+
+                                    <a class="app-user-menu-item"
+                                       asp-controller="Profile"
+                                       asp-action="ChangePassword">
+
+                                        <span class="app-user-menu-icon">
+
+                                            <svg viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg"
+                                                 width="20"
+                                                 height="20"
+                                                 aria-hidden="true">
+
+                                                <rect x="5"
+                                                      y="10"
+                                                      width="14"
+                                                      height="10"
+                                                      rx="2"
+                                                      stroke="currentColor"
+                                                      stroke-width="1.8" />
+
+                                                <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"
+                                                      stroke="currentColor"
+                                                      stroke-width="1.8"
+                                                      stroke-linecap="round" />
+
+                                            </svg>
+
+                                        </span>
+
+
+                                        <span>
+
+                                            <strong>
+                                                Şifre & Güvenlik
+                                            </strong>
+
+                                            <small>
+                                                Şifrenizi değiştirin ve hesabınızı koruyun
+                                            </small>
+
+                                        </span>
+
+                                    </a>
+
+
+                                    <!-- =================================================
+                                         NOTIFICATIONS
+                                         ================================================= -->
+
+                                    <a class="app-user-menu-item"
+                                       asp-controller="Message"
+                                       asp-action="Inbox">
+
+                                        <span class="app-user-menu-icon">
+
+                                            <svg class="app-menu-bell"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg"
+                                                 aria-hidden="true">
+
+                                                <path d="M18 8A6 6 0 0 0 6 8C6 15 3 16 3 16H21C21 16 18 15 18 8Z"
+                                                      stroke="currentColor"
+                                                      stroke-width="1.8"
+                                                      stroke-linecap="round"
+                                                      stroke-linejoin="round" />
+
+                                                <path d="M13.73 21A2 2 0 0 1 10.27 21"
+                                                      stroke="currentColor"
+                                                      stroke-width="1.8"
+                                                      stroke-linecap="round" />
+
+                                            </svg>
+
+                                        </span>
+
+
+                                        <span>
+
+                                            <strong>
+                                                Bildirimler
+                                            </strong>
+
+                                            <small>
+                                                Mesaj ve sistem bildirimlerini görüntüleyin
+                                            </small>
+
+                                        </span>
+
+                                    </a>
+
+
+                                    <!-- =================================================
+                                         ADMIN AREA
+                                         ================================================= -->
+                                    @if (isAdmin)
+                                    {
+                                        <div class="app-dropdown-divider">
+                                        </div>
+
+
+                                        <!-- ADMIN PANEL -->
+
+                                        <a class="app-user-menu-item"
+                                           asp-controller="Admin"
                                            asp-action="Index">
 
-                                            Profil
+                                            <span class="app-user-menu-icon">
+                                                ◫
+                                            </span>
+
+
+                                            <span>
+
+                                                <strong>
+                                                    Admin Paneli
+                                                </strong>
+
+                                                <small>
+                                                    Sistem yönetim merkezini açın
+                                                </small>
+
+                                            </span>
 
                                         </a>
 
-                                    </li>
+
+                                        <!-- SYSTEM SETTINGS -->
+
+                                        <div class="app-user-menu-item
+                                                            app-user-menu-disabled">
+
+                                            <span class="app-user-menu-icon">
+                                                ⚙
+                                            </span>
 
 
-                                    <!-- ADMIN PANEL -->
-                                    @if (User.IsInRole("Admin"))
-                                    {
-                                        <li>
+                                            <span>
 
-                                            <a class="dropdown-item"
-                                               asp-controller="Admin"
-                                               asp-action="Index">
+                                                <strong>
 
-                                                Admin Paneli
+                                                    Sistem Ayarları
 
-                                            </a>
+                                                    <span class="app-coming-badge">
+                                                        Yakında
+                                                    </span>
 
-                                        </li>
+                                                </strong>
+
+                                                <small>
+                                                    Sistem ve güvenlik yapılandırmasını yönetin
+                                                </small>
+
+                                            </span>
+
+                                        </div>
                                     }
 
 
-                                    <li>
-
-                                        <hr class="dropdown-divider" />
-
-                                    </li>
+                                    <div class="app-dropdown-divider">
+                                    </div>
 
 
-                                    <!-- LOGOUT -->
+                                    <!-- =================================================
+                                         LOGOUT
+                                         ================================================= -->
 
-                                    <li>
+                                    <form asp-controller="Login"
+                                          asp-action="Logout"
+                                          method="post"
+                                          class="app-logout-form">
 
-                                        <form asp-controller="Login"
-                                              asp-action="Logout"
-                                              method="post"
-                                              class="m-0">
-
-                                            @Html.AntiForgeryToken()
+                                        @Html.AntiForgeryToken()
 
 
-                                            <button type="submit"
-                                                    class="dropdown-item text-danger">
+                                        <button type="submit"
+                                                class="app-user-menu-item
+                                                           app-logout-button">
 
-                                                Çıkış Yap
+                                            <span class="app-user-menu-icon">
+                                                →
+                                            </span>
 
-                                            </button>
 
-                                        </form>
+                                            <span>
 
-                                    </li>
+                                                <strong>
+                                                    Çıkış Yap
+                                                </strong>
 
-                                </ul>
+                                                <small>
+                                                    Güvenli şekilde oturumu kapatın
+                                                </small>
 
-                            </li>
+                                            </span>
 
-                        </ul>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
                     }
 
                 </div>
@@ -355,16 +796,12 @@
          PAGE CONTENT
          ===================================================== -->
 
-    <div class="container">
+    <main class="app-content"
+          role="main">
 
-        <main role="main"
-              class="pb-3">
+        @RenderBody()
 
-            @RenderBody()
-
-        </main>
-
-    </div>
+    </main>
 
 
     <!-- =====================================================
@@ -414,7 +851,8 @@
                         Gönderen:
                     </strong>
 
-                    <span id="toastSender"></span>
+                    <span id="toastSender">
+                    </span>
 
                 </div>
 
@@ -425,7 +863,8 @@
                         Konu:
                     </strong>
 
-                    <span id="toastSubject"></span>
+                    <span id="toastSubject">
+                    </span>
 
                 </div>
 
@@ -437,24 +876,66 @@
 
 
     <!-- =====================================================
-         FOOTER
+         GLOBAL FOOTER
          ===================================================== -->
 
-    <footer class="border-top
-                   footer
-                   text-muted">
+    <footer class="app-footer">
 
-        <div class="container">
+        <div class="app-footer-inner">
 
-            &copy; 2026 - SecurityMasterclass.WebUI -
 
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
+            <!-- =================================================
+                 LEFT
+                 ================================================= -->
 
-                Privacy
+            <div class="app-footer-brand">
 
-            </a>
+                <span class="app-footer-status-dot">
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        SecurityMasterclass
+                    </strong>
+
+                    <span>
+                        Sistem aktif ve güvenli
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT
+                 ================================================= -->
+
+            <div class="app-footer-meta">
+
+                <span>
+                    Secure Workspace
+                </span>
+
+                <span class="app-footer-divider">
+                    •
+                </span>
+
+                <span>
+                    v1.0
+                </span>
+
+                <span class="app-footer-divider">
+                    •
+                </span>
+
+                <span>
+                    © 2026
+                </span>
+
+            </div>
 
         </div>
 
@@ -466,17 +947,20 @@
          ===================================================== -->
     <!-- JQUERY -->
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js">
+    </script>
 
 
     <!-- BOOTSTRAP -->
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 
     <!-- SIGNALR -->
 
-    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js">
+    </script>
 
 
     <!-- SITE JS -->

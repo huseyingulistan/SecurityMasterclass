@@ -67,7 +67,7 @@
     display: block;
     margin-bottom: 19px;
     color: var(--cu-indigo);
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
     letter-spacing: 1.7px;
 }
@@ -106,7 +106,7 @@
     gap: 7px;
     margin-bottom: 7px;
     color: #9ce6bd;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 650;
 }
 
@@ -170,7 +170,7 @@
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 9px;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 700;
     text-decoration: none;
 }
@@ -272,7 +272,7 @@
     .company-user-floating span {
         margin-bottom: 4px;
         color: #65748c;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -280,7 +280,7 @@
 
     .company-user-floating strong {
         color: #d4dae3;
-        font-size: 11px;
+        font-size: var(--font-md);
         overflow-wrap: anywhere;
     }
 
@@ -331,7 +331,7 @@
     .company-user-status-item > div:last-child span {
         margin-bottom: 3px;
         color: #637188;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -339,7 +339,7 @@
 
     .company-user-status-item > div:last-child strong {
         color: #c7ced8;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -367,7 +367,7 @@
     color: #a5b4fc;
     background: rgba(99, 102, 241, 0.11);
     border-radius: 9px;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
 }
 
@@ -437,7 +437,7 @@
     width: 33px;
     height: 33px;
     border-radius: 8px;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
 }
 
@@ -445,13 +445,13 @@
 .company-user-alert strong {
     display: block;
     margin-bottom: 3px;
-    font-size: 11px;
+    font-size: var(--font-md);
 }
 
 
 .company-user-alert p {
     margin: 0;
-    font-size: 10px;
+    font-size: var(--font-sm);
     line-height: 1.5;
 }
 
@@ -521,7 +521,7 @@
         display: block;
         margin-bottom: 6px;
         color: #927b70;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1.2px;
     }
@@ -538,7 +538,7 @@
     .company-user-card-header p {
         margin: 0;
         color: var(--cu-secondary);
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -587,7 +587,7 @@
     display: block;
     margin-bottom: 6px;
     color: #9a938f;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -620,7 +620,7 @@
     display: block;
     margin-bottom: 8px;
     color: #3f4856;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 700;
 }
 
@@ -651,7 +651,7 @@
     flex-shrink: 0;
     width: 45px;
     color: #8d98a8;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
 }
 
@@ -691,7 +691,7 @@
     background: linear-gradient( 135deg, #553b30, #35231d );
     border: 1px solid #67493d;
     border-radius: 9px;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 700;
     cursor: pointer;
 }
@@ -720,7 +720,7 @@
     display: block;
     margin-bottom: 9px;
     color: #818cf8;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1.3px;
 }
@@ -737,7 +737,7 @@
 .company-user-side-card > p {
     margin: 0 0 20px;
     color: #8f9cac;
-    font-size: 11px;
+    font-size: var(--font-md);
     line-height: 1.7;
 }
 
@@ -766,7 +766,7 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 800;
 }
 
@@ -787,7 +787,7 @@
     display: block;
     margin-bottom: 3px;
     color: #65748c;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -797,14 +797,14 @@
     display: block;
     margin-bottom: 3px;
     color: #eef2f7;
-    font-size: 10px;
+    font-size: var(--font-sm);
 }
 
 
 .company-user-current-status p {
     margin: 0;
     color: #8996a8;
-    font-size: 9px;
+    font-size: var(--font-sm);
     line-height: 1.5;
 }
 
@@ -826,7 +826,7 @@
     min-height: 43px;
     padding: 0 14px;
     border-radius: 9px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 700;
     cursor: pointer;
 }
@@ -880,7 +880,7 @@
     display: block;
     margin-bottom: 3px;
     color: #9c938e;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -890,14 +890,14 @@
     display: block;
     margin-bottom: 4px;
     color: var(--cu-text);
-    font-size: 11px;
+    font-size: var(--font-md);
 }
 
 
 .company-user-security p {
     margin: 0;
     color: var(--cu-secondary);
-    font-size: 10px;
+    font-size: var(--font-sm);
     line-height: 1.6;
 }
 
@@ -915,7 +915,7 @@
     padding-top: 19px;
     color: #9ba2ac;
     border-top: 1px solid #e1e4e8;
-    font-size: 9px;
+    font-size: var(--font-sm);
 }
 
 

@@ -1,189 +1,264 @@
-﻿@model SecurityMasterclass.WebUI.Models.CreateCompanyRoleViewModel
+@model SecurityMasterclass.WebUI.Models.CreateCompanyRoleViewModel
 
 @{
     ViewData["Title"] = "Firma Rolü Oluştur";
 }
 
-<div class="container mt-5">
+<link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
 
-    <div class="row justify-content-center">
+<link rel="stylesheet"
+      href="~/css/admin-company-form.css"
+      asp-append-version="true" />
 
-        <div class="col-lg-7">
+<div id="adminCreateCompanyRolePage"
+     class="admin-dashboard admin-company-form-page"
+     data-theme="dark">
 
-            <div class="card shadow-sm border-0">
+    <div class="admin-layout">
 
-                <div class="card-body p-4">
+        @await Html.PartialAsync("_AdminSidebar")
 
+        <main class="admin-main-content">
 
-                    <!-- =====================================================
-                         HEADER
-                         ===================================================== -->
+            <header class="admin-company-form-header">
 
-                    <div class="mb-4">
+                <div>
 
-                        <h3 class="mb-1">
-                            Yeni Firma Rolü
-                        </h3>
+                    <span class="admin-company-form-eyebrow">
+                        TENANT MANAGEMENT
+                    </span>
 
-                        <p class="text-muted mb-0">
-                            Firma için yeni bir kullanıcı rolü oluşturun.
-                        </p>
+                    <h1>
+                        Yeni Firma Rolü
+                    </h1>
 
-                    </div>
-
-
-                    <!-- =====================================================
-                         SUCCESS MESSAGE
-                         ===================================================== -->
-                    @if (TempData["CompanyRoleSuccess"] != null)
-                    {
-                        <div class="alert alert-success"
-                             role="alert">
-
-                            @TempData["CompanyRoleSuccess"]
-
-                        </div>
-                    }
-
-
-                    <!-- =====================================================
-                         CREATE ROLE FORM
-                         ===================================================== -->
-
-                    <form asp-controller="Admin"
-                          asp-action="CreateCompanyRole"
-                          method="post">
-
-                        @Html.AntiForgeryToken()
-
-
-                        <!-- =================================================
-                             COMPANY
-                             ================================================= -->
-
-                        <input asp-for="CompanyId"
-                               type="hidden" />
-
-
-                        <!-- =================================================
-                             VALIDATION
-                             ================================================= -->
-
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
-                        </div>
-
-
-                        <!-- =================================================
-                             ROLE NAME
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Name"
-                                   class="form-label">
-
-                                Rol Adı
-
-                            </label>
-
-
-                            <input asp-for="Name"
-                                   class="form-control"
-                                   autocomplete="off"
-                                   placeholder="Örn: Muhasebe" />
-
-
-                            <span asp-validation-for="Name"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             DESCRIPTION
-                             ================================================= -->
-
-                        <div class="mb-4">
-
-                            <label asp-for="Description"
-                                   class="form-label">
-
-                                Açıklama
-
-                            </label>
-
-
-                            <textarea asp-for="Description"
-                                      class="form-control"
-                                      rows="4"
-                                      placeholder="Rolün görev ve sorumluluklarını yazın..."></textarea>
-
-
-                            <span asp-validation-for="Description"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             COMPANY MANAGEMENT PERMISSION
-                             ================================================= -->
-
-                        <div class="form-check mb-4">
-
-                            <input asp-for="CanManageCompany"
-                                   class="form-check-input"
-                                   type="checkbox" />
-
-
-                            <label asp-for="CanManageCompany"
-                                   class="form-check-label">
-
-                                Bu rol firma kullanıcılarını ve rollerini yönetebilsin
-
-                            </label>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
-
-                        <div class="d-flex
-                                    flex-wrap
-                                    gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-
-                                Rol Oluştur
-
-                            </button>
-
-
-                            <a asp-controller="Admin"
-                               asp-action="CompanyDetail"
-                               asp-route-id="@Model.CompanyId"
-                               class="btn btn-outline-secondary">
-
-                                Vazgeç
-
-                            </a>
-
-                        </div>
-
-                    </form>
+                    <p>
+                        Firma için yeni bir kullanıcı rolü oluşturun ve
+                        organizasyon yönetim yetkisini tanımlayın.
+                    </p>
 
                 </div>
 
+                <a asp-controller="Admin"
+                   asp-action="CompanyDetail"
+                   asp-route-id="@Model.CompanyId"
+                   class="admin-company-form-back">
+
+                    <span aria-hidden="true">←</span>
+                    Firma Detayına Dön
+
+                </a>
+
+            </header>
+
+            <div class="admin-company-form-layout">
+
+                <section class="admin-company-form-card">
+
+                    <div class="admin-company-form-card-header">
+
+                        <div>
+
+                            <span class="admin-company-form-card-eyebrow">
+                                ROLE CREATION
+                            </span>
+
+                            <h2>
+                                Rol bilgileri
+                            </h2>
+
+                            <p>
+                                Rol adını, açıklamasını ve firma yönetim yetkisini belirleyin.
+                            </p>
+
+                        </div>
+
+                        <div class="admin-company-form-card-icon"
+                             aria-hidden="true">
+                            R
+                        </div>
+
+                    </div>
+
+                    <div class="admin-company-form-card-body">
+
+                        @if (TempData["CompanyRoleSuccess"] != null)
+                        {
+                            <div class="admin-company-form-alert"
+                                 role="alert">
+
+                                <strong>
+                                    @TempData["CompanyRoleSuccess"]
+                                </strong>
+
+                            </div>
+                        }
+
+                        <form asp-controller="Admin"
+                              asp-action="CreateCompanyRole"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input asp-for="CompanyId"
+                                   type="hidden" />
+
+                            <div asp-validation-summary="All"
+                                 class="admin-company-form-validation">
+                            </div>
+
+                            <div class="admin-company-form-field">
+
+                                <label asp-for="Name"
+                                       class="admin-company-form-label">
+                                    Rol Adı
+                                </label>
+
+                                <p class="admin-company-form-help">
+                                    Kullanıcılara atanacak rol için kısa ve anlaşılır bir ad girin.
+                                </p>
+
+                                <input asp-for="Name"
+                                       class="admin-company-form-input"
+                                       autocomplete="off"
+                                       placeholder="Örn: Muhasebe" />
+
+                                <span asp-validation-for="Name"
+                                      class="admin-company-form-error">
+                                </span>
+
+                            </div>
+
+                            <div class="admin-company-form-field">
+
+                                <label asp-for="Description"
+                                       class="admin-company-form-label">
+                                    Açıklama
+                                </label>
+
+                                <p class="admin-company-form-help">
+                                    Rolün görev ve sorumluluklarını açıklayın.
+                                </p>
+
+                                <textarea asp-for="Description"
+                                          class="admin-company-form-textarea"
+                                          rows="4"
+                                          placeholder="Rolün görev ve sorumluluklarını yazın..."></textarea>
+
+                                <span asp-validation-for="Description"
+                                      class="admin-company-form-error">
+                                </span>
+
+                            </div>
+
+                            <div class="admin-company-form-check">
+
+                                <input asp-for="CanManageCompany"
+                                       type="checkbox" />
+
+                                <label asp-for="CanManageCompany">
+                                    Bu rol firma kullanıcılarını ve rollerini yönetebilsin
+                                </label>
+
+                            </div>
+
+                            <div class="admin-company-form-actions">
+
+                                <button type="submit"
+                                        class="admin-company-form-submit">
+
+                                    Rol Oluştur
+                                    <span aria-hidden="true">→</span>
+
+                                </button>
+
+                                <a asp-controller="Admin"
+                                   asp-action="CompanyDetail"
+                                   asp-route-id="@Model.CompanyId"
+                                   class="admin-company-form-cancel">
+
+                                    Vazgeç
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+                <aside class="admin-company-form-side">
+
+                    <section class="admin-company-form-side-card">
+
+                        <span class="admin-company-form-side-eyebrow">
+                            ROLE POLICY
+                        </span>
+
+                        <h3>
+                            Firma bazlı yetkilendirme
+                        </h3>
+
+                        <p>
+                            Oluşturulan rol yalnızca seçili organizasyon içerisinde
+                            kullanılabilir ve firma kullanıcılarına atanabilir.
+                        </p>
+
+                    </section>
+
+                    <section class="admin-company-form-note">
+
+                        <div class="admin-company-form-note-icon"
+                             aria-hidden="true">
+                            S
+                        </div>
+
+                        <div>
+
+                            <span class="admin-company-form-side-eyebrow">
+                                MANAGEMENT ACCESS
+                            </span>
+
+                            <h3>
+                                Yönetim yetkisini kontrollü verin
+                            </h3>
+
+                            <p>
+                                Firma yönetim izni verilen roller kullanıcı ve rol yönetimi işlemlerine erişebilir.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
             </div>
 
-        </div>
+            <footer class="admin-company-form-footer">
+
+                <div>
+                    <span class="admin-company-form-footer-dot"></span>
+                    SecurityMasterclass
+                </div>
+
+                <span>
+                    Administration / Create Company Role
+                </span>
+
+            </footer>
+
+        </main>
 
     </div>
 
 </div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

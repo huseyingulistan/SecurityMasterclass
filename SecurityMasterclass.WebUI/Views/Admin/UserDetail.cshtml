@@ -1,8 +1,12 @@
-﻿@model SecurityMasterclass.WebUI.Models.AdminUserDetailViewModel
+@model SecurityMasterclass.WebUI.Models.AdminUserDetailViewModel
 
 @{
     ViewData["Title"] = "Kullanıcı Detayı";
 }
+
+<link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
 
 <link rel="stylesheet"
       href="~/css/admin-user-detail.css"
@@ -12,7 +16,7 @@
 
 
 <div id="userDetailPage"
-     class="user-detail-page"
+     class="admin-dashboard user-detail-page"
      data-theme="dark">
 
     <div class="admin-layout">

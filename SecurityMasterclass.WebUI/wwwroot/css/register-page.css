@@ -118,7 +118,7 @@
 .register-brand-subtitle {
     margin-top: 2px;
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--font-md);
 }
 
 
@@ -142,7 +142,7 @@
 .register-eyebrow {
     margin-bottom: 20px;
     color: #818cf8;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
     letter-spacing: 1.9px;
 }
@@ -210,7 +210,7 @@
     color: #a5b4fc;
     background: rgba(99, 102, 241, 0.14);
     border-radius: 10px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 800;
 }
 
@@ -230,7 +230,7 @@
 
 .register-feature span {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--font-md);
     line-height: 1.5;
 }
 
@@ -244,7 +244,7 @@
     align-items: center;
     gap: 9px;
     color: #94a3b8;
-    font-size: 11px;
+    font-size: var(--font-md);
     position: relative;
     z-index: 2;
 }
@@ -292,7 +292,7 @@
     display: inline-block;
     margin-bottom: 11px;
     color: var(--register-primary);
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1.6px;
 }
@@ -429,7 +429,7 @@
     display: block;
     margin-top: 5px;
     color: #dc2626;
-    font-size: 11px;
+    font-size: var(--font-md);
 }
 
 
@@ -446,7 +446,7 @@
     color: var(--register-text-secondary);
     background: var(--register-primary-soft);
     border-radius: 10px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     line-height: 1.5;
 }
 
@@ -520,7 +520,7 @@
     padding-top: 19px;
     color: var(--register-text-muted);
     border-top: 1px solid var(--register-border);
-    font-size: 10px;
+    font-size: var(--font-sm);
 }
 
 

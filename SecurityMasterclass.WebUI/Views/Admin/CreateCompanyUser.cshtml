@@ -1,4 +1,4 @@
-﻿@using SecurityMasterclass.EntityLayer.Concrete
+@using SecurityMasterclass.EntityLayer.Concrete
 @model SecurityMasterclass.WebUI.Models.CreateCompanyUserViewModel
 
 @{
@@ -9,252 +9,312 @@
         ?? new List<CompanyRole>();
 }
 
-<div class="container mt-5">
+<link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
 
-    <div class="row justify-content-center">
+<link rel="stylesheet"
+      href="~/css/admin-company-form.css"
+      asp-append-version="true" />
 
-        <div class="col-lg-7">
+<div id="adminCreateCompanyUserPage"
+     class="admin-dashboard admin-company-form-page"
+     data-theme="dark">
 
-            <div class="card shadow-sm border-0">
+    <div class="admin-layout">
 
-                <div class="card-body p-4">
+        @await Html.PartialAsync("_AdminSidebar")
 
+        <main class="admin-main-content">
 
-                    <!-- =====================================================
-                         HEADER
-                         ===================================================== -->
+            <header class="admin-company-form-header">
 
-                    <div class="mb-4">
+                <div>
 
-                        <h3 class="mb-1">
-                            Yeni Firma Kullanıcısı
-                        </h3>
+                    <span class="admin-company-form-eyebrow">
+                        TENANT MANAGEMENT
+                    </span>
 
-                        <p class="text-muted mb-0">
-                            Seçili firmaya yeni bir kullanıcı ekleyin.
-                            Kullanıcıya davet bağlantısı e-posta ile gönderilecektir.
-                        </p>
+                    <h1>
+                        Yeni Firma Kullanıcısı
+                    </h1>
 
-                    </div>
-
-
-                    <!-- =====================================================
-                         CREATE USER FORM
-                         ===================================================== -->
-
-                    <form asp-controller="Admin"
-                          asp-action="CreateCompanyUser"
-                          method="post">
-
-                        @Html.AntiForgeryToken()
-
-
-                        <!-- =================================================
-                             COMPANY
-                             ================================================= -->
-
-                        <input asp-for="CompanyId"
-                               type="hidden" />
-
-
-                        <!-- =================================================
-                             VALIDATION
-                             ================================================= -->
-
-                        <div asp-validation-summary="All"
-                             class="text-danger mb-3">
-                        </div>
-
-
-                        <!-- =================================================
-                             NAME / SURNAME
-                             ================================================= -->
-
-                        <div class="row">
-
-                            <!-- NAME -->
-
-                            <div class="col-md-6 mb-3">
-
-                                <label asp-for="Name"
-                                       class="form-label">
-
-                                    Ad
-
-                                </label>
-
-
-                                <input asp-for="Name"
-                                       class="form-control"
-                                       autocomplete="given-name"
-                                       placeholder="Ad" />
-
-
-                                <span asp-validation-for="Name"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-
-                            <!-- SURNAME -->
-
-                            <div class="col-md-6 mb-3">
-
-                                <label asp-for="Surname"
-                                       class="form-label">
-
-                                    Soyad
-
-                                </label>
-
-
-                                <input asp-for="Surname"
-                                       class="form-control"
-                                       autocomplete="family-name"
-                                       placeholder="Soyad" />
-
-
-                                <span asp-validation-for="Surname"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             USERNAME
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="UserName"
-                                   class="form-label">
-
-                                Kullanıcı Adı
-
-                            </label>
-
-
-                            <input asp-for="UserName"
-                                   class="form-control"
-                                   autocomplete="username"
-                                   placeholder="Örn: ahmet.yilmaz" />
-
-
-                            <span asp-validation-for="UserName"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             EMAIL
-                             ================================================= -->
-
-                        <div class="mb-3">
-
-                            <label asp-for="Email"
-                                   class="form-label">
-
-                                E-posta
-
-                            </label>
-
-
-                            <input asp-for="Email"
-                                   type="email"
-                                   class="form-control"
-                                   autocomplete="email"
-                                   placeholder="ornek@firma.com" />
-
-
-                            <span asp-validation-for="Email"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             COMPANY ROLE
-                             ================================================= -->
-
-                        <div class="mb-4">
-
-                            <label asp-for="CompanyRoleId"
-                                   class="form-label">
-
-                                Firma Rolü
-
-                            </label>
-
-
-                            <select asp-for="CompanyRoleId"
-                                    class="form-select">
-
-                                <option value="">
-                                    Rol seçiniz...
-                                </option>
-
-
-                                @foreach (var role in companyRoles)
-                                {
-                                    <option value="@role.CompanyRoleId">
-
-                                        @role.Name
-
-                                    </option>
-                                }
-
-                            </select>
-
-
-                            <span asp-validation-for="CompanyRoleId"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             ACTIONS
-                             ================================================= -->
-
-                        <div class="d-flex
-                                    flex-wrap
-                                    gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-
-                                Kullanıcı Oluştur
-
-                            </button>
-
-
-                            <a asp-controller="Admin"
-                               asp-action="CompanyDetail"
-                               asp-route-id="@Model.CompanyId"
-                               class="btn btn-outline-secondary">
-
-                                Vazgeç
-
-                            </a>
-
-                        </div>
-
-                    </form>
+                    <p>
+                        Seçili firmaya yeni bir kullanıcı ekleyin.
+                        Kullanıcıya davet bağlantısı e-posta ile gönderilecektir.
+                    </p>
 
                 </div>
 
+                <a asp-controller="Admin"
+                   asp-action="CompanyDetail"
+                   asp-route-id="@Model.CompanyId"
+                   class="admin-company-form-back">
+
+                    <span aria-hidden="true">←</span>
+                    Firma Detayına Dön
+
+                </a>
+
+            </header>
+
+            <div class="admin-company-form-layout">
+
+                <section class="admin-company-form-card">
+
+                    <div class="admin-company-form-card-header">
+
+                        <div>
+
+                            <span class="admin-company-form-card-eyebrow">
+                                USER CREATION
+                            </span>
+
+                            <h2>
+                                Kullanıcı bilgileri
+                            </h2>
+
+                            <p>
+                                Hesap bilgilerini ve kullanıcının firma rolünü tanımlayın.
+                            </p>
+
+                        </div>
+
+                        <div class="admin-company-form-card-icon"
+                             aria-hidden="true">
+                            U
+                        </div>
+
+                    </div>
+
+                    <div class="admin-company-form-card-body">
+
+                        <form asp-controller="Admin"
+                              asp-action="CreateCompanyUser"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input asp-for="CompanyId"
+                                   type="hidden" />
+
+                            <div asp-validation-summary="All"
+                                 class="admin-company-form-validation">
+                            </div>
+
+                            <div class="admin-company-form-grid">
+
+                                <div class="admin-company-form-field">
+
+                                    <label asp-for="Name"
+                                           class="admin-company-form-label">
+                                        Ad
+                                    </label>
+
+                                    <input asp-for="Name"
+                                           class="admin-company-form-input"
+                                           autocomplete="given-name"
+                                           placeholder="Ad" />
+
+                                    <span asp-validation-for="Name"
+                                          class="admin-company-form-error">
+                                    </span>
+
+                                </div>
+
+                                <div class="admin-company-form-field">
+
+                                    <label asp-for="Surname"
+                                           class="admin-company-form-label">
+                                        Soyad
+                                    </label>
+
+                                    <input asp-for="Surname"
+                                           class="admin-company-form-input"
+                                           autocomplete="family-name"
+                                           placeholder="Soyad" />
+
+                                    <span asp-validation-for="Surname"
+                                          class="admin-company-form-error">
+                                    </span>
+
+                                </div>
+
+                                <div class="admin-company-form-field is-full">
+
+                                    <label asp-for="UserName"
+                                           class="admin-company-form-label">
+                                        Kullanıcı Adı
+                                    </label>
+
+                                    <p class="admin-company-form-help">
+                                        Kullanıcının sisteme giriş yaparken kullanacağı kullanıcı adını belirleyin.
+                                    </p>
+
+                                    <input asp-for="UserName"
+                                           class="admin-company-form-input"
+                                           autocomplete="username"
+                                           placeholder="Örn: ahmet.yilmaz" />
+
+                                    <span asp-validation-for="UserName"
+                                          class="admin-company-form-error">
+                                    </span>
+
+                                </div>
+
+                                <div class="admin-company-form-field is-full">
+
+                                    <label asp-for="Email"
+                                           class="admin-company-form-label">
+                                        E-posta
+                                    </label>
+
+                                    <p class="admin-company-form-help">
+                                        Davet bağlantısı bu e-posta adresine gönderilir.
+                                    </p>
+
+                                    <input asp-for="Email"
+                                           type="email"
+                                           class="admin-company-form-input"
+                                           autocomplete="email"
+                                           placeholder="ornek@firma.com" />
+
+                                    <span asp-validation-for="Email"
+                                          class="admin-company-form-error">
+                                    </span>
+
+                                </div>
+
+                                <div class="admin-company-form-field is-full">
+
+                                    <label asp-for="CompanyRoleId"
+                                           class="admin-company-form-label">
+                                        Firma Rolü
+                                    </label>
+
+                                    <p class="admin-company-form-help">
+                                        Kullanıcının organizasyon içerisindeki yetki rolünü seçin.
+                                    </p>
+
+                                    <select asp-for="CompanyRoleId"
+                                            class="admin-company-form-select">
+
+                                        <option value="">
+                                            Rol seçiniz...
+                                        </option>
+
+                                        @foreach (var role in companyRoles)
+                                        {
+                                            <option value="@role.CompanyRoleId">
+                                                @role.Name
+                                            </option>
+                                        }
+
+                                    </select>
+
+                                    <span asp-validation-for="CompanyRoleId"
+                                          class="admin-company-form-error">
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="admin-company-form-actions">
+
+                                <button type="submit"
+                                        class="admin-company-form-submit">
+
+                                    Kullanıcı Oluştur
+                                    <span aria-hidden="true">→</span>
+
+                                </button>
+
+                                <a asp-controller="Admin"
+                                   asp-action="CompanyDetail"
+                                   asp-route-id="@Model.CompanyId"
+                                   class="admin-company-form-cancel">
+
+                                    Vazgeç
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+                <aside class="admin-company-form-side">
+
+                    <section class="admin-company-form-side-card">
+
+                        <span class="admin-company-form-side-eyebrow">
+                            USER ONBOARDING
+                        </span>
+
+                        <h3>
+                            Firma kullanıcısı oluşturma
+                        </h3>
+
+                        <p>
+                            Oluşturulan kullanıcı seçili firmaya bağlanır ve
+                            yalnızca atanan firma rolü kapsamında işlem yapar.
+                        </p>
+
+                    </section>
+
+                    <section class="admin-company-form-note">
+
+                        <div class="admin-company-form-note-icon"
+                             aria-hidden="true">
+                            S
+                        </div>
+
+                        <div>
+
+                            <span class="admin-company-form-side-eyebrow">
+                                TENANT SECURITY
+                            </span>
+
+                            <h3>
+                                Firma sınırı korunur
+                            </h3>
+
+                            <p>
+                                Kullanıcı başka bir firmanın kullanıcı ve rol verilerine erişemez.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
             </div>
 
-        </div>
+            <footer class="admin-company-form-footer">
+
+                <div>
+                    <span class="admin-company-form-footer-dot"></span>
+                    SecurityMasterclass
+                </div>
+
+                <span>
+                    Administration / Create Company User
+                </span>
+
+            </footer>
+
+        </main>
 
     </div>
 
 </div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

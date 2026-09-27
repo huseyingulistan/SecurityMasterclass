@@ -1,4 +1,4 @@
-﻿@model List<SecurityMasterclass.EntityLayer.Concrete.SecurityEvent>
+@model List<SecurityMasterclass.EntityLayer.Concrete.SecurityEvent>
 
 @{
     ViewData["Title"] = "Security Events";
@@ -13,11 +13,15 @@
 }
 
 <link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
       href="~/css/admin-security-events.css"
       asp-append-version="true" />
 
 <div id="adminSecurityPage"
-     class="admin-security-page"
+     class="admin-dashboard admin-security-page"
      data-theme="dark">
 
     <div class="admin-layout">

@@ -1,4 +1,4 @@
-﻿@model List<SecurityMasterclass.EntityLayer.Concrete.AuditLog>
+@model List<SecurityMasterclass.EntityLayer.Concrete.AuditLog>
 
 @{
     ViewData["Title"] = "Audit Logs";
@@ -19,12 +19,16 @@
 }
 
 <link rel="stylesheet"
+      href="~/css/admin-dashboard.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
       href="~/css/admin-audit-logs.css"
       asp-append-version="true" />
 
 
 <div id="adminAuditPage"
-     class="admin-audit-page"
+     class="admin-dashboard admin-audit-page"
      data-theme="dark">
 
 

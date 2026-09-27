@@ -63,7 +63,7 @@
     display: block;
     margin-bottom: 16px;
     color: var(--error-indigo);
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
     letter-spacing: 1.7px;
 }
@@ -216,7 +216,7 @@
     .error-floating span {
         margin-bottom: 4px;
         color: #65748c;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -224,7 +224,7 @@
 
     .error-floating strong {
         color: #d4dae3;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -274,7 +274,7 @@
     .error-status-item > div:last-child span {
         margin-bottom: 3px;
         color: #637188;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -282,7 +282,7 @@
 
     .error-status-item > div:last-child strong {
         color: #c7ced8;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -305,7 +305,7 @@
     color: #a5b4fc;
     background: rgba(99, 102, 241, 0.11);
     border-radius: 9px;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
 }
 
@@ -370,7 +370,7 @@
     display: block;
     margin-bottom: 6px;
     color: #927b70;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1.2px;
 }
@@ -416,7 +416,7 @@
     .error-reference span {
         margin-bottom: 5px;
         color: #9c938e;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -425,7 +425,7 @@
     .error-reference strong {
         color: #4b5563;
         font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-        font-size: 11px;
+        font-size: var(--font-md);
         overflow-wrap: anywhere;
     }
 
@@ -448,7 +448,7 @@
     color: #ffffff;
     background: #4f382f;
     border-radius: 9px;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 700;
     text-decoration: none;
 }
@@ -495,7 +495,7 @@
     display: block;
     margin-bottom: 3px;
     color: #9c938e;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -505,14 +505,14 @@
     display: block;
     margin-bottom: 4px;
     color: var(--error-text);
-    font-size: 11px;
+    font-size: var(--font-md);
 }
 
 
 .error-info p {
     margin: 0;
     color: var(--error-secondary);
-    font-size: 10px;
+    font-size: var(--font-sm);
     line-height: 1.6;
 }
 
@@ -530,7 +530,7 @@
     padding-top: 19px;
     color: #9ba2ac;
     border-top: 1px solid #e1e4e8;
-    font-size: 9px;
+    font-size: var(--font-sm);
 }
 
 

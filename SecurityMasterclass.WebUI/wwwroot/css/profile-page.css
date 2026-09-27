@@ -67,7 +67,7 @@
 .profile-hero-label {
     margin-bottom: 21px;
     color: var(--profile-indigo);
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 800;
     letter-spacing: 1.7px;
 }
@@ -107,7 +107,7 @@
     gap: 7px;
     margin-bottom: 8px;
     color: #9ce6bd;
-    font-size: 10px;
+    font-size: var(--font-sm);
     font-weight: 650;
 }
 
@@ -287,7 +287,7 @@
     .profile-floating-card span {
         margin-bottom: 4px;
         color: #65748c;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -295,7 +295,7 @@
 
     .profile-floating-card strong {
         color: #d4dae3;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -346,7 +346,7 @@
     .profile-status-item > div:last-child span {
         margin-bottom: 3px;
         color: #637188;
-        font-size: 8px;
+        font-size: var(--font-xs);
         font-weight: 800;
         letter-spacing: 1px;
     }
@@ -354,7 +354,7 @@
 
     .profile-status-item > div:last-child strong {
         color: #c7ced8;
-        font-size: 11px;
+        font-size: var(--font-md);
     }
 
 
@@ -376,7 +376,7 @@
     color: #a5b4fc;
     background: rgba(99, 102, 241, 0.11);
     border-radius: 9px;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
 }
 
@@ -416,7 +416,7 @@
         display: block;
         margin-bottom: 7px;
         color: #927b70;
-        font-size: 10px;
+        font-size: var(--font-sm);
         font-weight: 800;
         letter-spacing: 1.4px;
     }
@@ -449,7 +449,7 @@
     background: #ffffff;
     border: 1px solid var(--profile-border);
     border-radius: 9px;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 700;
     text-decoration: none;
 }
@@ -496,7 +496,7 @@
 
 .profile-info-number {
     color: #9a918c;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -526,7 +526,7 @@
 .profile-info-card-body span {
     margin-bottom: 6px;
     color: #9c938e;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1.1px;
 }
@@ -560,7 +560,7 @@
     display: block;
     margin-bottom: 7px;
     color: #927b70;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1.3px;
 }
@@ -610,7 +610,7 @@
     background: #f2eeeb;
     border: 1px solid #e5ddd8;
     border-radius: 9px;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
 }
 
@@ -619,7 +619,7 @@
     display: block;
     margin-bottom: 5px;
     color: #9d9692;
-    font-size: 8px;
+    font-size: var(--font-xs);
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -636,7 +636,7 @@
 .profile-security-card p {
     margin: 0;
     color: var(--profile-secondary);
-    font-size: 11px;
+    font-size: var(--font-md);
     line-height: 1.6;
 }
 
@@ -661,7 +661,7 @@
     display: block;
     margin-bottom: 6px;
     color: #818cf8;
-    font-size: 9px;
+    font-size: var(--font-sm);
     font-weight: 800;
     letter-spacing: 1.3px;
 }
@@ -696,7 +696,7 @@
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 9px;
-    font-size: 11px;
+    font-size: var(--font-md);
     font-weight: 700;
     text-decoration: none;
 }
@@ -721,7 +721,7 @@
     padding-top: 19px;
     color: #9ba2ac;
     border-top: 1px solid #e1e4e8;
-    font-size: 10px;
+    font-size: var(--font-sm);
 }
 
 

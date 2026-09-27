@@ -1,0 +1,872 @@
+/* =========================================================
+   SECURITYMASTERCLASS
+   GLOBAL APPLICATION SHELL
+   ========================================================= */
+
+:root {
+    --shell-bg: #f5f6f8;
+    --shell-surface: #ffffff;
+    --shell-text: #182233;
+    --shell-secondary: #6b7482;
+    --shell-muted: #929ba7;
+    --shell-border: #e3e6ea;
+    --shell-dark: #07101f;
+    --shell-dark-soft: #101a2b;
+    --shell-brown: #4f382f;
+    --shell-brown-dark: #35231d;
+    --shell-brown-soft: #f3efec;
+    --shell-indigo: #6366f1;
+    --shell-indigo-soft: #eef0ff;
+    --shell-green: #22c55e;
+    --shell-danger: #dc2626;
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+
+body {
+    margin: 0;
+    color: var(--shell-text);
+    background: var(--shell-bg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.app-header {
+    position: relative;
+    z-index: 1030;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--shell-border);
+}
+
+
+.app-navbar {
+    min-height: 76px;
+    padding: 0;
+    background: #ffffff;
+}
+
+
+.app-navbar-container {
+    min-height: 76px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.app-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 38px;
+    color: var(--shell-text);
+    text-decoration: none;
+}
+
+
+    .app-brand:hover {
+        color: var(--shell-text);
+    }
+
+
+.app-brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    color: #ffffff;
+    background: linear-gradient( 135deg, #62483d, #35231d );
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(53, 35, 29, 0.16);
+}
+
+
+.app-brand-content {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+
+    .app-brand-content strong {
+        color: #182233;
+        font-size: 15px;
+        font-weight: 750;
+    }
+
+
+    .app-brand-content small {
+        margin-top: 4px;
+        color: #8d96a2;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   MAIN NAVIGATION
+   ========================================================= */
+
+.app-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+.app-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    color: #5f6976;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+
+    .app-nav-link:hover {
+        color: #303947;
+        background: #f7f8f9;
+    }
+
+
+    .app-nav-link.active {
+        color: #4f382f;
+        background: #f3efec;
+        border-color: #e6dfda;
+    }
+
+
+.app-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    font-size: 15px;
+}
+
+
+.app-nav-chevron {
+    margin-left: 2px;
+    color: #929ba7;
+    font-size: 12px;
+}
+
+
+.app-nav-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    color: #5f62cf;
+    background: #eef0ff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   MESSAGE DROPDOWN
+   ========================================================= */
+
+.app-dropdown {
+    min-width: 320px;
+    margin-top: 12px !important;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e3e6ea;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+}
+
+
+.app-dropdown-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 12px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #eef0f2;
+}
+
+
+    .app-dropdown-title span {
+        color: #968b85;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+
+    .app-dropdown-title strong {
+        color: #606a77;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+
+.app-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 64px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background-color 0.16s ease;
+}
+
+
+    .app-dropdown-item:hover {
+        background: #f7f8f9;
+    }
+
+
+.app-dropdown-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    color: #5d4439;
+    background: #f3efec;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+.app-dropdown-item > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+.app-dropdown-item strong {
+    color: #35404e;
+    font-size: 14px;
+    font-weight: 720;
+    line-height: 1.3;
+}
+
+
+.app-dropdown-item small {
+    margin-top: 4px;
+    color: #8d96a2;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   NAVBAR RIGHT
+   ========================================================= */
+
+.app-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+
+/* =========================================================
+   NOTIFICATION BUTTON
+   ========================================================= */
+
+.app-notification-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: #4f382f;
+    background: #f7f3f1;
+    border: 1px solid #e4d9d4;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+    .app-notification-button:hover {
+        color: #35231d;
+        background: #f1ebe8;
+        border-color: #d6c7c0;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 22px rgba(53, 35, 29, 0.12);
+    }
+
+
+.app-notification-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+
+.app-notification-indicator {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 11px;
+    height: 11px;
+    background: #ef4444;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.10);
+}
+
+
+/* =========================================================
+   USER BUTTON
+   ========================================================= */
+
+.app-user-button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 50px;
+    padding: 5px 11px 5px 6px;
+    color: var(--shell-text);
+    background: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+
+    .app-user-button:hover,
+    .app-user-button[aria-expanded="true"] {
+        background: #f7f8f9;
+        border-color: #e4e7eb;
+    }
+
+
+.app-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    color: #ffffff;
+    background: linear-gradient( 135deg, #5b4237, #35231d );
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+.app-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 115px;
+    text-align: left;
+    line-height: 1.15;
+}
+
+
+    .app-user-info strong {
+        color: #303947;
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+
+    .app-user-info small {
+        margin-top: 4px;
+        color: #89929e;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+.app-user-chevron {
+    color: #929ba7;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   USER DROPDOWN
+   ========================================================= */
+
+.app-user-dropdown {
+    width: 355px;
+    margin-top: 11px !important;
+    padding: 11px;
+    background: #ffffff;
+    border: 1px solid #e2e5e9;
+    border-radius: 15px;
+    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.17);
+}
+
+
+/* =========================================================
+   USER DROPDOWN HEADER
+   ========================================================= */
+
+.app-user-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+}
+
+
+.app-user-dropdown-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    color: #ffffff;
+    background: linear-gradient( 135deg, #60463a, #35231d );
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.app-user-dropdown-header > div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+.app-user-dropdown-header strong {
+    color: #283240;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+
+.app-user-dropdown-header span {
+    margin-top: 3px;
+    color: #685247;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.app-user-dropdown-header small {
+    margin-top: 4px;
+    color: #8d96a2;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.app-dropdown-divider {
+    height: 1px;
+    margin: 8px 5px;
+    background: #edf0f2;
+}
+
+
+/* =========================================================
+   USER MENU ITEMS
+   ========================================================= */
+
+.app-user-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+
+    .app-user-menu-item:hover {
+        color: inherit;
+        background: #f7f8f9;
+    }
+
+
+.app-user-menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    color: #5e493f;
+    background: #f3efec;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.app-menu-bell {
+    display: block;
+    width: 19px;
+    height: 19px;
+}
+
+
+.app-user-menu-item > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+.app-user-menu-item strong {
+    color: #36414f;
+    font-size: 14px;
+    font-weight: 720;
+    line-height: 1.3;
+}
+
+
+.app-user-menu-item small {
+    margin-top: 4px;
+    color: #8d96a2;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   SYSTEM SETTINGS BADGE
+   ========================================================= */
+
+.app-coming-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 7px;
+    padding: 3px 7px;
+    color: #6265d2;
+    background: #eef0ff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DISABLED ITEM
+   ========================================================= */
+
+.app-user-menu-disabled {
+    opacity: 0.60;
+    cursor: not-allowed;
+}
+
+
+    .app-user-menu-disabled:hover {
+        background: transparent;
+    }
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.app-logout-form {
+    margin: 0;
+}
+
+
+.app-logout-button {
+    cursor: pointer;
+}
+
+
+    .app-logout-button .app-user-menu-icon {
+        color: #b54848;
+        background: #fff2f2;
+    }
+
+
+    .app-logout-button strong {
+        color: #b54848;
+        font-size: 14px;
+    }
+
+
+    .app-logout-button small {
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.app-content {
+    width: 100%;
+    min-height: calc(100vh - 144px);
+    background: var(--shell-bg);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.app-footer {
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid #e1e4e8;
+}
+
+
+.app-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+    padding: 0 32px;
+}
+
+
+.app-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.app-footer-status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: var(--shell-green);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.08);
+}
+
+
+.app-footer-brand > div {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.app-footer-brand strong {
+    color: #53606e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.app-footer-brand span {
+    margin-top: 3px;
+    color: #8d96a2;
+    font-size: 12px;
+}
+
+
+.app-footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8d96a2;
+    font-size: 12px;
+}
+
+
+.app-footer-divider {
+    color: #c7ccd2;
+}
+
+
+/* =========================================================
+   BOOTSTRAP DROPDOWN RESET
+   ========================================================= */
+
+.app-dropdown .dropdown-item:active,
+.app-user-dropdown .dropdown-item:active {
+    color: inherit;
+    background: #f3f4f6;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+    .app-navbar-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+
+    .app-navbar-toggler {
+        border: 0;
+        box-shadow: none !important;
+    }
+
+
+    #appNavbar {
+        padding: 14px 0 17px;
+    }
+
+
+    .app-nav {
+        align-items: stretch;
+        gap: 6px;
+    }
+
+
+    .app-nav-link {
+        width: 100%;
+        min-height: 44px;
+    }
+
+
+    .app-navbar-right {
+        align-items: stretch;
+        flex-direction: column;
+        margin-top: 14px;
+        margin-left: 0;
+    }
+
+
+    .app-notification-button {
+        display: none;
+    }
+
+
+    .app-user-button {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+
+    .app-user-chevron {
+        margin-left: auto;
+    }
+
+
+    .app-user-dropdown {
+        width: 100%;
+    }
+
+
+    .app-dropdown {
+        width: 100%;
+    }
+
+
+    .app-footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 20px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .app-navbar {
+        min-height: 68px;
+    }
+
+
+    .app-navbar-container {
+        min-height: 68px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+
+    .app-brand-logo {
+        width: 39px;
+        height: 39px;
+    }
+
+
+    .app-brand-content strong {
+        font-size: 14px;
+    }
+
+
+    .app-brand-content small {
+        display: none;
+    }
+
+
+    .app-user-dropdown {
+        min-width: 0;
+    }
+
+
+    .app-user-menu-item {
+        min-height: 60px;
+    }
+
+
+        .app-user-menu-item strong {
+            font-size: 14px;
+        }
+
+
+        .app-user-menu-item small {
+            font-size: 12px;
+        }
+
+
+    .app-footer-meta {
+        flex-wrap: wrap;
+        font-size: 12px;
+    }
+}
