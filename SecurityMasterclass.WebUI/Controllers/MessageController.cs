@@ -7,6 +7,7 @@ using SecurityMasterclass.DataAccessLayer.Concrete;
 using SecurityMasterclass.EntityLayer.Concrete;
 using SecurityMasterclass.WebUI.Hubs;
 using SecurityMasterclass.WebUI.Models;
+using SecurityMasterclass.WebUI.Services;
 
 namespace SecurityMasterclass.WebUI.Controllers
 {
@@ -16,15 +17,19 @@ namespace SecurityMasterclass.WebUI.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly Context _context;
         private readonly IHubContext<MessageHub> _hubContext;
+        private readonly INotificationSettingsService _notificationSettingsService;
 
         public MessageController(
-            UserManager<AppUser> userManager,
-            Context context,
-            IHubContext<MessageHub> hubContext)
+    UserManager<AppUser> userManager,
+    Context context,
+    IHubContext<MessageHub> hubContext,
+    INotificationSettingsService notificationSettingsService)
         {
             _userManager = userManager;
             _context = context;
             _hubContext = hubContext;
+            _notificationSettingsService =
+                notificationSettingsService;
         }
 
 
@@ -82,7 +87,7 @@ namespace SecurityMasterclass.WebUI.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            CreateMessageViewModel model)
+     CreateMessageViewModel model)
         {
             var sender =
                 await GetCurrentTenantUserAsync();
@@ -192,17 +197,39 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
             // =====================================================
-            // SIGNALR
+            // NOTIFICATION SETTINGS
             // =====================================================
 
-            await _hubContext.Clients
-                .User(receiver.Id)
-                .SendAsync(
-                    "ReceiveMessageNotification",
-                    sender.UserName,
-                    message.Subject,
-                    message.MessageId
-                );
+            var notificationSettings =
+                await _notificationSettingsService
+                    .GetSettingsAsync();
+
+
+            // =====================================================
+            // SIGNALR
+            // =====================================================
+            //
+            // Mesaj her durumda veritabanına kaydedilir.
+            //
+            // Ancak anlık uygulama içi bildirim için:
+            //
+            // 1) Uygulama içi bildirimler açık olmalı
+            // 2) Mesaj bildirimleri açık olmalı
+            //
+            // =====================================================
+
+            if (notificationSettings.EnableInAppNotifications &&
+                notificationSettings.EnableMessageNotifications)
+            {
+                await _hubContext.Clients
+                    .User(receiver.Id)
+                    .SendAsync(
+                        "ReceiveMessageNotification",
+                        sender.UserName,
+                        message.Subject,
+                        message.MessageId
+                    );
+            }
 
 
             TempData["SuccessMessage"] =
@@ -607,7 +634,7 @@ namespace SecurityMasterclass.WebUI.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Reply(
-            ReplyMessageViewModel model)
+     ReplyMessageViewModel model)
         {
             var sender =
                 await GetCurrentTenantUserAsync();
@@ -630,6 +657,7 @@ namespace SecurityMasterclass.WebUI.Controllers
                 );
 
 
+            // TENANT + ACTIVE KONTROLÜ
             if (receiver == null ||
                 receiver.CompanyId != sender.CompanyId ||
                 !receiver.IsActive)
@@ -656,26 +684,14 @@ namespace SecurityMasterclass.WebUI.Controllers
 
             var message = new Message
             {
-                // Mesajın kalıcı tenant bilgisi
                 CompanyId = sender.CompanyId,
 
-                SenderId =
-                    sender.Id,
-
-                ReceiverId =
-                    receiver.Id,
-
-                Subject =
-                    model.Subject,
-
-                Content =
-                    model.Content,
-
-                SentDate =
-                    DateTime.Now,
-
-                IsRead =
-                    false
+                SenderId = sender.Id,
+                ReceiverId = receiver.Id,
+                Subject = model.Subject,
+                Content = model.Content,
+                SentDate = DateTime.Now,
+                IsRead = false
             };
 
 
@@ -690,12 +706,10 @@ namespace SecurityMasterclass.WebUI.Controllers
 
             var auditLog = new AuditLog
             {
-                UserId =
-                    sender.Id,
+                UserId = sender.Id,
 
                 UserName =
-                    sender.UserName
-                    ?? string.Empty,
+                    sender.UserName ?? string.Empty,
 
                 Action =
                     "ReplyMessage",
@@ -728,17 +742,30 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
             // =====================================================
+            // NOTIFICATION SETTINGS
+            // =====================================================
+
+            var notificationSettings =
+                await _notificationSettingsService
+                    .GetSettingsAsync();
+
+
+            // =====================================================
             // SIGNALR
             // =====================================================
 
-            await _hubContext.Clients
-                .User(receiver.Id)
-                .SendAsync(
-                    "ReceiveMessageNotification",
-                    sender.UserName,
-                    message.Subject,
-                    message.MessageId
-                );
+            if (notificationSettings.EnableInAppNotifications &&
+                notificationSettings.EnableMessageNotifications)
+            {
+                await _hubContext.Clients
+                    .User(receiver.Id)
+                    .SendAsync(
+                        "ReceiveMessageNotification",
+                        sender.UserName,
+                        message.Subject,
+                        message.MessageId
+                    );
+            }
 
 
             TempData["SuccessMessage"] =

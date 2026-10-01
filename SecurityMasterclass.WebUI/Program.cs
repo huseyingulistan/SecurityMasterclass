@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -15,13 +16,22 @@ using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+});
+
 
 // =========================================================
 // MVC
 // =========================================================
 
-builder.Services.AddControllersWithViews();
-
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(
+        new AutoValidateAntiforgeryTokenAttribute()
+    );
+});
 
 // =========================================================
 // SIGNALR
@@ -47,6 +57,11 @@ builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<
     ISecuritySettingsService,
     SecuritySettingsService
+>();
+
+builder.Services.AddScoped<
+    INotificationService,
+    NotificationService
 >();
 
 builder.Services.AddScoped<

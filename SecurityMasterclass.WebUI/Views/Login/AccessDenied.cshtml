@@ -13,19 +13,10 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
-    <title>
-        Erişim Reddedildi - SecurityMasterclass
-    </title>
+    <title>Erişim Reddedildi - SecurityMasterclass</title>
 
     <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
-    <link rel="stylesheet"
-          href="~/css/auth-login.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/auth-access-denied.css"
+          href="~/css/access-denied.css"
           asp-append-version="true" />
 
 </head>
@@ -33,39 +24,49 @@
 
 <body>
 
-
-    <main class="auth-page access-denied-page">
+    <main class="access-page">
 
 
         <!-- =====================================================
-             LEFT VISUAL
+             LEFT SIDE
              ===================================================== -->
 
-        <section class="auth-visual">
+        <section class="access-visual">
 
-
-            <div class="auth-visual-content">
+            <div class="access-visual-inner">
 
 
                 <!-- BRAND -->
 
-                <div class="auth-brand">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="access-brand">
 
-                    <div class="auth-brand-icon">
+                    <span class="access-brand-mark">
                         S
-                    </div>
+                    </span>
+
+                    <span>
+                        <strong>SecurityMasterclass</strong>
+                        <small>Secure Workspace</small>
+                    </span>
+
+                </a>
 
 
-                    <div>
+                <!-- DECORATION -->
 
-                        <strong>
-                            SecurityMasterclass
-                        </strong>
+                <div class="access-radar"
+                     aria-hidden="true">
 
-                        <span>
-                            Secure Workspace
-                        </span>
+                    <div class="access-radar-circle circle-one"></div>
 
+                    <div class="access-radar-circle circle-two"></div>
+
+                    <div class="access-radar-circle circle-three"></div>
+
+                    <div class="access-radar-center">
+                        !
                     </div>
 
                 </div>
@@ -73,151 +74,101 @@
 
                 <!-- CONTENT -->
 
-                <div class="access-denied-visual-copy">
+                <div class="access-visual-content">
 
-                    <span class="auth-eyebrow">
+                    <span class="access-eyebrow">
                         ACCESS CONTROL
                     </span>
 
-
                     <h1>
                         Güvenli alan.
-                        <span>
-                            Kontrollü erişim.
-                        </span>
+                        <span>Kontrollü erişim.</span>
                     </h1>
-
 
                     <p>
                         SecurityMasterclass, kullanıcıların yalnızca
                         yetkilendirildikleri alanlara erişmesini sağlar.
                     </p>
 
-                </div>
 
+                    <div class="access-security-label">
 
-                <!-- VISUAL -->
-
-                <div class="access-denied-orbit"
-                     aria-hidden="true">
-
-
-                    <div class="access-denied-orbit-ring access-denied-ring-one">
-                    </div>
-
-                    <div class="access-denied-orbit-ring access-denied-ring-two">
-                    </div>
-
-                    <div class="access-denied-orbit-ring access-denied-ring-three">
-                    </div>
-
-
-                    <div class="access-denied-core">
+                        <span class="access-security-dot"></span>
 
                         <span>
-                            !
+                            SecurityMasterclass Secure Identity Platform
                         </span>
-
-                    </div>
-
-
-                    <div class="access-denied-floating access-denied-floating-one">
-
-                        <span>
-                            ACCESS
-                        </span>
-
-                        <strong>
-                            Restricted
-                        </strong>
-
-                    </div>
-
-
-                    <div class="access-denied-floating access-denied-floating-two">
-
-                        <span>
-                            SECURITY
-                        </span>
-
-                        <strong>
-                            Protected
-                        </strong>
 
                     </div>
 
                 </div>
 
-            </div>
 
+                <!-- STATUS -->
 
-            <!-- FOOTER -->
+                <div class="access-protected-card">
 
-            <div class="auth-visual-footer">
+                    <span>
+                        SECURITY
+                    </span>
 
-                <span>
-                    SecurityMasterclass
-                </span>
+                    <strong>
+                        Protected
+                    </strong>
 
-                <span>
-                    Secure Identity Platform
-                </span>
+                </div>
 
             </div>
 
         </section>
 
 
+
         <!-- =====================================================
-             RIGHT CONTENT
+             RIGHT SIDE
              ===================================================== -->
 
-        <section class="auth-form-panel">
+        <section class="access-content">
+
+            <div class="access-content-inner">
 
 
-            <div class="auth-form-container access-denied-container">
+                <!-- ICON -->
 
-
-                <!-- STATUS ICON -->
-
-                <div class="access-denied-icon"
+                <div class="access-warning-icon"
                      aria-hidden="true">
 
-                    <span>
-                        !
-                    </span>
+                    !
 
                 </div>
 
 
-                <!-- TEXT -->
+                <!-- HEADER -->
 
-                <span class="access-denied-eyebrow">
-                    YETKİ KONTROLÜ
-                </span>
+                <div class="access-header">
 
+                    <span class="access-content-eyebrow">
+                        YETKİ KONTROLÜ
+                    </span>
 
-                <h2>
-                    Erişim reddedildi
-                </h2>
+                    <h2>
+                        Erişim reddedildi
+                    </h2>
 
+                    <p>
+                        Bu sayfayı görüntülemek için gerekli
+                        yetkiye sahip değilsiniz.
+                    </p>
 
-                <p class="access-denied-description">
-                    Bu sayfayı görüntülemek için gerekli yetkiye
-                    sahip değilsiniz.
-                </p>
-
-
-                <!-- INFO -->
-
-                <div class="access-denied-info">
+                </div>
 
 
-                    <div class="access-denied-info-icon"
-                         aria-hidden="true">
+                <!-- INFO CARD -->
 
+                <div class="access-info-card">
+
+                    <div class="access-info-icon">
                         S
-
                     </div>
 
 
@@ -239,12 +190,11 @@
 
                 <!-- ACTIONS -->
 
-                <div class="access-denied-actions">
-
+                <div class="access-actions">
 
                     <a asp-controller="Home"
                        asp-action="Index"
-                       class="access-denied-primary">
+                       class="access-primary-button">
 
                         Ana Sayfaya Dön
 
@@ -257,7 +207,7 @@
 
                     <a asp-controller="Profile"
                        asp-action="Index"
-                       class="access-denied-secondary">
+                       class="access-secondary-button">
 
                         Profilimi Görüntüle
 
@@ -266,15 +216,16 @@
                 </div>
 
 
-                <!-- FOOT NOTE -->
+                <!-- FOOTER INFO -->
 
-                <div class="access-denied-note">
+                <div class="access-help">
 
-                    <span class="access-denied-note-dot"></span>
+                    <span class="access-help-dot"></span>
 
                     <p>
                         Yetkinizin olması gerektiğini düşünüyorsanız
-                        firma yöneticinizle iletişime geçebilirsiniz.
+                        firma yöneticiniz veya sistem yöneticiniz ile
+                        iletişime geçebilirsiniz.
                     </p>
 
                 </div>
@@ -283,8 +234,8 @@
 
         </section>
 
-    </main>
 
+    </main>
 
 </body>
 

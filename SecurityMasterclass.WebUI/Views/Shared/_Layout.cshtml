@@ -146,8 +146,8 @@
 
                             <a class="app-nav-link
                                       @(currentController == "Home"
-                                                                         ? "active"
-                                                                         : "")"
+                                                                                                        ? "active"
+                                                                                                        : "")"
                                asp-controller="Home"
                                asp-action="Index">
 
@@ -175,10 +175,10 @@
                             <li class="nav-item dropdown">
 
                                 <a class="app-nav-link
-                                              app-nav-dropdown
-                                              @(currentController == "Message"
-                                                                                 ? "active"
-                                                                                 : "")"
+                                                  app-nav-dropdown
+                                                  @(currentController == "Message"
+                                                                                                                    ? "active"
+                                                                                                                    : "")"
                                href="#"
                                id="messageDropdown"
                                role="button"
@@ -368,10 +368,10 @@
                             <li class="nav-item">
 
                                 <a class="app-nav-link
-                                              @(currentController == "Admin" ||
-                                                                               currentController == "SystemSettings"
-                                                                                 ? "active"
-                                                                                 : "")"
+                                                  @(currentController == "Admin" ||
+                                                                                                                  currentController == "SystemSettings"
+                                                                                                                    ? "active"
+                                                                                                                    : "")"
                                asp-controller="Admin"
                                asp-action="Index">
 
@@ -406,8 +406,8 @@
                                  NOTIFICATION BUTTON
                                  ================================================= -->
 
-                            <a asp-controller="Message"
-                               asp-action="Inbox"
+                            <a asp-controller="Notification"
+                               asp-action="Index"
                                class="app-notification-button"
                                title="Bildirimler"
                                aria-label="Bildirimleri görüntüle">
@@ -432,8 +432,14 @@
                                 </svg>
 
 
-                                <span class="app-notification-indicator">
-                                </span>
+                                <span class="app-notification-indicator"
+                                      id="unreadNotificationCount">
+
+                                    @await Component.InvokeAsync(
+                                    "UnreadNotificationCount"
+                                                                )
+
+                            </span>
 
                             </a>
 
@@ -487,8 +493,8 @@
                                      ================================================= -->
 
                                 <div class="dropdown-menu
-                                                dropdown-menu-end
-                                                app-user-dropdown"
+                                                    dropdown-menu-end
+                                                    app-user-dropdown"
                                      aria-labelledby="userDropdown">
 
 
@@ -609,8 +615,8 @@
                                          ================================================= -->
 
                                     <a class="app-user-menu-item"
-                                       asp-controller="Message"
-                                       asp-action="Inbox">
+                                       asp-controller="Notification"
+                                       asp-action="Index">
 
                                         <span class="app-user-menu-icon">
 
@@ -735,7 +741,7 @@
 
                                         <button type="submit"
                                                 class="app-user-menu-item
-                                                           app-logout-button">
+                                                               app-logout-button">
 
                                             <span class="app-user-menu-icon">
                                                 →

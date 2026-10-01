@@ -97,5 +97,7 @@ namespace SecurityMasterclass.DataAccessLayer.Concrete
 
         public DbSet<NotificationSetting> NotificationSettings { get; set; }
 
+        public DbSet<Notification> Notifications { get; set; }
+
     }
 }

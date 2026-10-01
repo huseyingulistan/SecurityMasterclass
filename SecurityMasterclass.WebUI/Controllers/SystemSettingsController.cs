@@ -4,8 +4,10 @@ using Microsoft.EntityFrameworkCore;
 using SecurityMasterclass.DataAccessLayer.Concrete;
 using SecurityMasterclass.EntityLayer.Concrete;
 using SecurityMasterclass.WebUI.Models;
+using SecurityMasterclass.WebUI.Services;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Claims;
 
 
 namespace SecurityMasterclass.WebUI.Controllers
@@ -14,13 +16,15 @@ namespace SecurityMasterclass.WebUI.Controllers
     public class SystemSettingsController : Controller
     {
         private readonly Context _context;
+        private readonly INotificationService _notificationService;
 
-
-        public SystemSettingsController(Context context)
+        public SystemSettingsController(
+            Context context,
+            INotificationService notificationService)
         {
             _context = context;
+            _notificationService = notificationService;
         }
-
 
         // =====================================================
         // SYSTEM SETTINGS
@@ -205,8 +209,23 @@ namespace SecurityMasterclass.WebUI.Controllers
             }
 
 
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(); 
 
+            var currentUserId =
+    User.FindFirstValue(
+        ClaimTypes.NameIdentifier
+    );
+
+            if (!string.IsNullOrWhiteSpace(currentUserId))
+            {
+                await _notificationService.CreateAsync(
+                    currentUserId,
+                    "Sistem ayarları güncellendi",
+                    "Genel sistem ayarları başarıyla güncellendi.",
+                    "System",
+                    "/SystemSettings/General"
+                );
+            }
 
             TempData["SuccessMessage"] =
                 "Genel sistem ayarları başarıyla güncellendi.";

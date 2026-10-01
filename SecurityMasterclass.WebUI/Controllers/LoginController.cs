@@ -17,21 +17,26 @@ namespace SecurityMasterclass.WebUI.Controllers
         private readonly IEmailService _emailService;
         private readonly Context _context;
         private readonly IDynamicLockoutService _dynamicLockoutService;
+        private readonly INotificationSettingsService _notificationSettingsService;
+        private readonly INotificationService _notificationService;
 
         public LoginController(
-     SignInManager<AppUser> signInManager,
-     UserManager<AppUser> userManager,
-     IEmailService emailService,
-     IDynamicLockoutService dynamicLockoutService,
-     Context context)
+       SignInManager<AppUser> signInManager,
+       UserManager<AppUser> userManager,
+       IEmailService emailService,
+       IDynamicLockoutService dynamicLockoutService,
+       Context context,
+       INotificationSettingsService notificationSettingsService,
+       INotificationService notificationService)
         {
             _signInManager = signInManager;
             _userManager = userManager;
             _emailService = emailService;
             _dynamicLockoutService = dynamicLockoutService;
             _context = context;
+            _notificationSettingsService = notificationSettingsService;
+            _notificationService = notificationService;
         }
-
 
         // =========================================================
         // LOGIN - GET
@@ -44,15 +49,11 @@ namespace SecurityMasterclass.WebUI.Controllers
         }
 
 
-        // =========================================================
-        // LOGIN - POST
-        // =========================================================
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         [EnableRateLimiting("AuthPolicy")]
         public async Task<IActionResult> Index(
-            LoginViewModel model)
+     LoginViewModel model)
         {
             if (string.IsNullOrWhiteSpace(model.UserName) ||
                 string.IsNullOrWhiteSpace(model.Password))
@@ -411,67 +412,113 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
                     // =================================================
-                    // ADMINLERE EMAIL
+                    // SECURITY NOTIFICATION SETTINGS
                     // =================================================
 
-                    var adminUsers =
-                        await _userManager
-                            .GetUsersInRoleAsync(
+                    var notificationSettings =
+                        await _notificationSettingsService
+                            .GetSettingsAsync();
+
+                    // =================================================
+                    // ADMINLERE UYGULAMA İÇİ GÜVENLİK BİLDİRİMİ
+                    // =================================================
+
+                    if (notificationSettings.EnableInAppNotifications &&
+                        notificationSettings.EnableSecurityNotifications)
+                    {
+                        var notificationAdminUsers =
+                            await _userManager.GetUsersInRoleAsync(
                                 "Admin"
                             );
 
-
-                    foreach (var admin
-                             in adminUsers)
-                    {
-                        if (string.IsNullOrWhiteSpace(
-                            admin.Email))
+                        foreach (var admin in notificationAdminUsers)
                         {
-                            continue;
+                            await _notificationService.CreateAsync(
+                                admin.Id,
+                                "Güvenlik uyarısı",
+                                $"'{userName}' kullanıcısı için son 10 dakika içerisinde " +
+                                $"{failedAttemptCount} başarısız giriş denemesi tespit edildi.",
+                                "Security",
+                                "/Admin/SecurityEvents"
+                            );
                         }
+                    }
 
 
-                        await _emailService.SendEmailAsync(
-                            admin.Email,
-                            "⚠ Security Alert - Tekrarlanan Başarısız Giriş",
-                            $@"
-                            <h2>⚠ Güvenlik Uyarısı</h2>
+                    // =================================================
+                    // ADMINLERE EMAIL
+                    // =================================================
+                    //
+                    // SecurityEvent her durumda DB'ye kaydedilir.
+                    //
+                    // Mail gönderilmesi için:
+                    //
+                    // 1) Güvenlik bildirimleri açık olmalı
+                    // 2) E-posta bildirimleri açık olmalı
+                    //
+                    // =================================================
 
-                            <p>
-                                <strong>Kullanıcı:</strong>
-                                {userName}
-                            </p>
+                    if (notificationSettings.EnableSecurityNotifications &&
+                        notificationSettings.EnableEmailNotifications)
+                    {
+                        var adminUsers =
+                            await _userManager
+                                .GetUsersInRoleAsync(
+                                    "Admin"
+                                );
 
-                            <p>
-                                <strong>Olay:</strong>
-                                Tekrarlanan başarısız giriş denemesi
-                            </p>
 
-                            <p>
-                                <strong>Deneme Sayısı:</strong>
-                                {failedAttemptCount}
-                            </p>
+                        foreach (var admin in adminUsers)
+                        {
+                            if (string.IsNullOrWhiteSpace(
+                                admin.Email))
+                            {
+                                continue;
+                            }
 
-                            <p>
-                                <strong>IP:</strong>
-                                {ipAddress}
-                            </p>
 
-                            <p>
-                                <strong>Seviye:</strong>
-                                High
-                            </p>
+                            await _emailService.SendEmailAsync(
+                                admin.Email,
+                                "⚠ Security Alert - Tekrarlanan Başarısız Giriş",
+                                $@"
+                        <h2>⚠ Güvenlik Uyarısı</h2>
 
-                            <p>
-                                <strong>Zaman Aralığı:</strong>
-                                Son 10 dakika
-                            </p>
+                        <p>
+                            <strong>Kullanıcı:</strong>
+                            {userName}
+                        </p>
 
-                            <p>
-                                <strong>Tarih:</strong>
-                                {securityEvent.CreatedDate}
-                            </p>"
-                        );
+                        <p>
+                            <strong>Olay:</strong>
+                            Tekrarlanan başarısız giriş denemesi
+                        </p>
+
+                        <p>
+                            <strong>Deneme Sayısı:</strong>
+                            {failedAttemptCount}
+                        </p>
+
+                        <p>
+                            <strong>IP:</strong>
+                            {ipAddress}
+                        </p>
+
+                        <p>
+                            <strong>Seviye:</strong>
+                            High
+                        </p>
+
+                        <p>
+                            <strong>Zaman Aralığı:</strong>
+                            Son 10 dakika
+                        </p>
+
+                        <p>
+                            <strong>Tarih:</strong>
+                            {securityEvent.CreatedDate}
+                        </p>"
+                            );
+                        }
                     }
                 }
             }
@@ -505,6 +552,9 @@ namespace SecurityMasterclass.WebUI.Controllers
 
             return View(model);
         }
+
+
+
 
 
         // =========================================================
