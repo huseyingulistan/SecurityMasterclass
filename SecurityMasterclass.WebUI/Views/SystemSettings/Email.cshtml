@@ -1,0 +1,464 @@
+﻿@model SecurityMasterclass.WebUI.Models.EmailSettingViewModel
+
+@{
+    ViewData["Title"] = "E-posta Ayarları";
+}
+
+<link rel="stylesheet"
+      href="~/css/system-settings-general.css"
+      asp-append-version="true" />
+
+
+<div class="general-settings-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="general-settings-header mb-4">
+
+        <div>
+
+            <span class="general-settings-eyebrow">
+                SİSTEM AYARLARI
+            </span>
+
+            <h1 class="mb-2">
+                E-posta Ayarları
+            </h1>
+
+            <p class="mb-0">
+                SMTP bağlantı bilgilerini ve sistem e-posta gönderim
+                davranışını yönetin.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="SystemSettings"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Sistem Ayarlarına Dön
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         SUCCESS
+         ===================================================== -->
+    @if (TempData["EmailSettingsSuccess"] != null)
+    {
+        <div class="alert alert-success shadow-sm mb-4">
+
+            <strong>
+                ✓ Ayarlar kaydedildi
+            </strong>
+
+            <div class="mt-1">
+                @TempData["EmailSettingsSuccess"]
+            </div>
+
+        </div>
+    }
+
+
+    <form asp-controller="SystemSettings"
+          asp-action="Email"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+
+        <div asp-validation-summary="ModelOnly"
+             class="alert alert-danger">
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- =================================================
+                 LEFT COLUMN
+                 SMTP SETTINGS
+                 ================================================= -->
+
+            <div class="col-xl-8">
+
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-start
+                                    mb-4">
+
+                            <div>
+
+                                <h2 class="h4 mb-2">
+                                    SMTP Yapılandırması
+                                </h2>
+
+                                <p class="text-secondary mb-0">
+                                    E-postaların gönderileceği SMTP
+                                    sunucusunu yapılandırın.
+                                </p>
+
+                            </div>
+
+
+                            <span class="badge
+                                         bg-primary
+                                         px-3
+                                         py-2">
+
+                                SMTP
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="row g-4">
+
+
+                            <!-- HOST -->
+
+                            <div class="col-md-8">
+
+                                <label asp-for="Host"
+                                       class="form-label fw-semibold">
+
+                                    SMTP Sunucusu
+
+                                </label>
+
+                                <input asp-for="Host"
+                                       class="form-control form-control-lg"
+                                       placeholder="smtp.gmail.com" />
+
+                                <span asp-validation-for="Host"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- PORT -->
+
+                            <div class="col-md-4">
+
+                                <label asp-for="Port"
+                                       class="form-label fw-semibold">
+
+                                    Port
+
+                                </label>
+
+                                <input asp-for="Port"
+                                       type="number"
+                                       min="1"
+                                       max="65535"
+                                       class="form-control form-control-lg" />
+
+                                <span asp-validation-for="Port"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="SenderEmail"
+                                       class="form-label fw-semibold">
+
+                                    Gönderen E-posta
+
+                                </label>
+
+                                <input asp-for="SenderEmail"
+                                       type="email"
+                                       class="form-control form-control-lg"
+                                       placeholder="mail@domain.com" />
+
+                                <span asp-validation-for="SenderEmail"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- NAME -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="SenderName"
+                                       class="form-label fw-semibold">
+
+                                    Gönderen Adı
+
+                                </label>
+
+                                <input asp-for="SenderName"
+                                       class="form-control form-control-lg"
+                                       placeholder="SecurityMasterclass" />
+
+                                <span asp-validation-for="SenderName"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SECURITY INFO -->
+
+                        <div class="alert
+                                    alert-light
+                                    border
+                                    mt-4
+                                    mb-0">
+
+                            <div class="d-flex gap-3">
+
+                                <div style="font-size: 22px;">
+                                    🔐
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        SMTP şifresi güvenli alanda tutuluyor
+                                    </strong>
+
+                                    <div class="mt-1 text-secondary">
+
+                                        App Password veya SMTP Password
+                                        bu panelde ve veritabanında saklanmaz.
+
+                                        Development ortamında
+                                        <strong>User Secrets</strong>,
+                                        production ortamında ise
+                                        <strong>Environment Variable</strong>
+                                        kullanılacaktır.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT COLUMN
+                 STATUS SETTINGS
+                 ================================================= -->
+
+            <div class="col-xl-4">
+
+
+                <div class="card border-0 shadow-sm mb-4">
+
+                    <div class="card-body p-4">
+
+
+                        <div class="mb-4">
+
+                            <h2 class="h4 mb-2">
+                                Gönderim Durumu
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                E-posta servisinin çalışma durumunu yönetin.
+                            </p>
+
+                        </div>
+
+
+                        <!-- EMAIL ENABLED -->
+
+                        <div class="general-settings-switch-row">
+
+                            <div>
+
+                                <strong>
+                                    E-posta Sistemi
+                                </strong>
+
+                                <p>
+                                    Sistem genelinde e-posta gönderimini
+                                    açar veya kapatır.
+                                </p>
+
+                            </div>
+
+
+                            <label class="general-settings-switch">
+
+                                <input asp-for="IsEnabled"
+                                       type="checkbox" />
+
+                                <span></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <hr />
+
+
+                        <!-- SSL -->
+
+                        <div class="general-settings-switch-row">
+
+                            <div>
+
+                                <strong>
+                                    SSL Bağlantısı
+                                </strong>
+
+                                <p>
+                                    SMTP bağlantısında güvenli iletişim
+                                    kullanılmasını sağlar.
+                                </p>
+
+                            </div>
+
+
+                            <label class="general-settings-switch">
+
+                                <input asp-for="EnableSsl"
+                                       type="checkbox" />
+
+                                <span></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     RECOMMENDED SETTINGS
+                     ================================================= -->
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+
+                        <h2 class="h5 mb-3">
+                            Önerilen Yapı
+                        </h2>
+
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    mb-3">
+
+                            <span class="text-secondary">
+                                Sunucu
+                            </span>
+
+                            <strong>
+                                smtp.gmail.com
+                            </strong>
+
+                        </div>
+
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    mb-3">
+
+                            <span class="text-secondary">
+                                Port
+                            </span>
+
+                            <strong>
+                                587
+                            </strong>
+
+                        </div>
+
+
+                        <div class="d-flex
+                                    justify-content-between">
+
+                            <span class="text-secondary">
+                                Güvenlik
+                            </span>
+
+                            <span class="badge bg-success">
+                                SSL / TLS
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ACTIONS
+             ===================================================== -->
+
+        <div class="d-flex
+                    justify-content-end
+                    align-items-center
+                    gap-3
+                    mt-4">
+
+            <a asp-controller="SystemSettings"
+               asp-action="Index"
+               class="btn btn-outline-secondary px-4">
+
+                İptal
+
+            </a>
+
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+
+                Ayarları Kaydet
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

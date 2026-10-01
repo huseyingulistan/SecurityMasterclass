@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore;
 using SecurityMasterclass.DataAccessLayer.Concrete;
 using SecurityMasterclass.EntityLayer.Concrete;
 using SecurityMasterclass.WebUI.Models;
+using System.Reflection;
+using System.Runtime.InteropServices;
+
 
 namespace SecurityMasterclass.WebUI.Controllers
 {
@@ -419,6 +422,367 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
             return RedirectToAction(nameof(Security));
+        }
+
+        // =========================================================
+        // EMAIL SETTINGS - GET
+        // =========================================================
+
+        [HttpGet]
+        public async Task<IActionResult> Email()
+        {
+            var setting =
+                await _context.EmailSettings
+                    .OrderBy(x => x.EmailSettingId)
+                    .FirstOrDefaultAsync();
+
+            var model =
+                setting == null
+                    ? new EmailSettingViewModel()
+                    : new EmailSettingViewModel
+                    {
+                        Host = setting.Host,
+                        Port = setting.Port,
+                        SenderEmail = setting.SenderEmail,
+                        SenderName = setting.SenderName,
+                        EnableSsl = setting.EnableSsl,
+                        IsEnabled = setting.IsEnabled
+                    };
+
+            return View(model);
+        }
+
+
+        // =========================================================
+        // EMAIL SETTINGS - POST
+        // =========================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Email(
+            EmailSettingViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var setting =
+                await _context.EmailSettings
+                    .OrderBy(x => x.EmailSettingId)
+                    .FirstOrDefaultAsync();
+
+            if (setting == null)
+            {
+                setting = new EmailSetting
+                {
+                    Host = model.Host.Trim(),
+                    Port = model.Port,
+                    SenderEmail = model.SenderEmail.Trim(),
+                    SenderName = model.SenderName.Trim(),
+                    EnableSsl = model.EnableSsl,
+                    IsEnabled = model.IsEnabled,
+                    UpdatedDate = DateTime.Now
+                };
+
+                _context.EmailSettings.Add(setting);
+            }
+            else
+            {
+                setting.Host = model.Host.Trim();
+                setting.Port = model.Port;
+                setting.SenderEmail = model.SenderEmail.Trim();
+                setting.SenderName = model.SenderName.Trim();
+                setting.EnableSsl = model.EnableSsl;
+                setting.IsEnabled = model.IsEnabled;
+                setting.UpdatedDate = DateTime.Now;
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["EmailSettingsSuccess"] =
+                "E-posta ayarları başarıyla güncellendi.";
+
+            return RedirectToAction(nameof(Email));
+        }
+
+        // =========================================================
+        // NOTIFICATION SETTINGS
+        // =========================================================
+
+        [HttpGet]
+        public async Task<IActionResult> Notification()
+        {
+            var setting =
+                await _context.NotificationSettings
+                    .AsNoTracking()
+                    .OrderBy(x => x.NotificationSettingId)
+                    .FirstOrDefaultAsync();
+
+            var model =
+                new NotificationSettingViewModel
+                {
+                    EnableInAppNotifications =
+                        setting?.EnableInAppNotifications
+                        ?? true,
+
+                    EnableEmailNotifications =
+                        setting?.EnableEmailNotifications
+                        ?? true,
+
+                    EnableSecurityNotifications =
+                        setting?.EnableSecurityNotifications
+                        ?? true,
+
+                    EnableMessageNotifications =
+                        setting?.EnableMessageNotifications
+                        ?? true,
+
+                    EnableSystemNotifications =
+                        setting?.EnableSystemNotifications
+                        ?? true
+                };
+
+            return View(model);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Notification(
+    NotificationSettingViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var setting =
+                await _context.NotificationSettings
+                    .OrderBy(x => x.NotificationSettingId)
+                    .FirstOrDefaultAsync();
+
+            if (setting == null)
+            {
+                setting =
+                    new NotificationSetting
+                    {
+                        EnableInAppNotifications =
+                            model.EnableInAppNotifications,
+
+                        EnableEmailNotifications =
+                            model.EnableEmailNotifications,
+
+                        EnableSecurityNotifications =
+                            model.EnableSecurityNotifications,
+
+                        EnableMessageNotifications =
+                            model.EnableMessageNotifications,
+
+                        EnableSystemNotifications =
+                            model.EnableSystemNotifications,
+
+                        UpdatedDate =
+                            DateTime.Now
+                    };
+
+                _context.NotificationSettings.Add(setting);
+            }
+            else
+            {
+                setting.EnableInAppNotifications =
+                    model.EnableInAppNotifications;
+
+                setting.EnableEmailNotifications =
+                    model.EnableEmailNotifications;
+
+                setting.EnableSecurityNotifications =
+                    model.EnableSecurityNotifications;
+
+                setting.EnableMessageNotifications =
+                    model.EnableMessageNotifications;
+
+                setting.EnableSystemNotifications =
+                    model.EnableSystemNotifications;
+
+                setting.UpdatedDate =
+                    DateTime.Now;
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["NotificationSettingsSuccess"] =
+                "Bildirim ayarları başarıyla güncellendi.";
+
+            return RedirectToAction(nameof(Notification));
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> SystemInformation()
+        {
+            var databaseStatus = "Bağlantı Yok";
+            var databaseName = "-";
+
+            try
+            {
+                var canConnect =
+                    await _context.Database.CanConnectAsync();
+
+                databaseStatus =
+                    canConnect
+                        ? "Bağlantı Aktif"
+                        : "Bağlantı Yok";
+
+                databaseName =
+                    _context.Database
+                        .GetDbConnection()
+                        .Database;
+            }
+            catch
+            {
+                databaseStatus =
+                    "Bağlantı Hatası";
+            }
+
+
+            var version =
+                Assembly
+                    .GetEntryAssembly()?
+                    .GetName()
+                    .Version?
+                    .ToString()
+                ?? "-";
+
+
+            var environmentName =
+                Environment.GetEnvironmentVariable(
+                    "ASPNETCORE_ENVIRONMENT"
+                )
+                ?? Environment.GetEnvironmentVariable(
+                    "DOTNET_ENVIRONMENT"
+                )
+                ?? "Production";
+
+
+            var model =
+                new SystemInformationViewModel
+                {
+                    ApplicationName =
+                        "SecurityMasterclass",
+
+                    ApplicationVersion =
+                        version,
+
+                    EnvironmentName =
+                        environmentName,
+
+                    FrameworkVersion =
+                        RuntimeInformation.FrameworkDescription,
+
+                    OperatingSystem =
+                        RuntimeInformation.OSDescription,
+
+                    MachineName =
+                        Environment.MachineName,
+
+                    DatabaseStatus =
+                        databaseStatus,
+
+                    DatabaseName =
+                        databaseName,
+
+                    ServerTime =
+                        DateTime.Now
+                };
+
+
+            return View(model);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Maintenance()
+        {
+            // =========================================================
+            // GENERAL SETTINGS
+            // =========================================================
+
+            var systemSetting =
+                await _context.SystemSettings
+                    .AsNoTracking()
+                    .OrderBy(x => x.SystemSettingId)
+                    .FirstOrDefaultAsync();
+
+
+            // =========================================================
+            // EMAIL SETTINGS
+            // =========================================================
+
+            var emailSetting =
+                await _context.EmailSettings
+                    .AsNoTracking()
+                    .OrderBy(x => x.EmailSettingId)
+                    .FirstOrDefaultAsync();
+
+
+            // =========================================================
+            // DATABASE HEALTH
+            // =========================================================
+
+            var databaseHealthy = false;
+
+            try
+            {
+                databaseHealthy =
+                    await _context.Database
+                        .CanConnectAsync();
+            }
+            catch
+            {
+                databaseHealthy = false;
+            }
+
+
+            // =========================================================
+            // ENVIRONMENT
+            // =========================================================
+
+            var environmentName =
+                Environment.GetEnvironmentVariable(
+                    "ASPNETCORE_ENVIRONMENT"
+                )
+                ?? Environment.GetEnvironmentVariable(
+                    "DOTNET_ENVIRONMENT"
+                )
+                ?? "Production";
+
+
+            // =========================================================
+            // VIEW MODEL
+            // =========================================================
+
+            var model =
+                new MaintenanceViewModel
+                {
+                    MaintenanceMode =
+                        systemSetting?.MaintenanceMode
+                        ?? false,
+
+                    DatabaseHealthy =
+                        databaseHealthy,
+
+                    EmailSystemEnabled =
+                        emailSetting?.IsEnabled
+                        ?? true,
+
+                    EnvironmentName =
+                        environmentName,
+
+                    CheckedDate =
+                        DateTime.Now
+                };
+
+
+            return View(model);
         }
 
 

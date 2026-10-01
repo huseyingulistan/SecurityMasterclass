@@ -16,16 +16,19 @@ namespace SecurityMasterclass.WebUI.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly IEmailService _emailService;
         private readonly Context _context;
+        private readonly IDynamicLockoutService _dynamicLockoutService;
 
         public LoginController(
-            SignInManager<AppUser> signInManager,
-            UserManager<AppUser> userManager,
-            IEmailService emailService,
-            Context context)
+     SignInManager<AppUser> signInManager,
+     UserManager<AppUser> userManager,
+     IEmailService emailService,
+     IDynamicLockoutService dynamicLockoutService,
+     Context context)
         {
             _signInManager = signInManager;
             _userManager = userManager;
             _emailService = emailService;
+            _dynamicLockoutService = dynamicLockoutService;
             _context = context;
         }
 
@@ -139,7 +142,7 @@ namespace SecurityMasterclass.WebUI.Controllers
                     userName,
                     model.Password,
                     isPersistent: false,
-                    lockoutOnFailure: true
+                    lockoutOnFailure: false
                 );
 
 
@@ -159,6 +162,10 @@ namespace SecurityMasterclass.WebUI.Controllers
 
                 if (user != null)
                 {
+                    await _dynamicLockoutService
+                        .ResetFailedAttemptsAsync(user);
+
+
                     var auditLog =
                         new AuditLog
                         {
@@ -224,6 +231,22 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
             // =====================================================
+            // ZATEN KİLİTLİ HESAP
+            // =====================================================
+
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Hesabınız geçici olarak kilitlenmiştir. Lütfen daha sonra tekrar deneyin."
+                );
+
+
+                return View(model);
+            }
+
+
+            // =====================================================
             // BAŞARISIZ GİRİŞ
             // =====================================================
 
@@ -277,6 +300,17 @@ namespace SecurityMasterclass.WebUI.Controllers
             );
 
             await _context.SaveChangesAsync();
+
+
+            // =====================================================
+            // DYNAMIC LOCKOUT
+            // =====================================================
+
+            if (failedUser != null)
+            {
+                await _dynamicLockoutService
+                    .RegisterFailedAttemptAsync(failedUser);
+            }
 
 
             // =====================================================
@@ -444,14 +478,18 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
             // =====================================================
-            // HESAP KİLİTLENDİ
+            // HESAP BU DENEMEDE KİLİTLENDİ Mİ?
             // =====================================================
 
-            if (result.IsLockedOut)
+            if (
+                failedUser != null &&
+                await _dynamicLockoutService
+                    .IsLockedOutAsync(failedUser)
+            )
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Çok fazla başarısız giriş denemesi yapıldı. Hesabınız 15 dakika boyunca kilitlendi."
+                    "Çok fazla başarısız giriş denemesi yapıldı. Hesabınız geçici olarak kilitlendi."
                 );
 
 
@@ -506,7 +544,7 @@ namespace SecurityMasterclass.WebUI.Controllers
         [ValidateAntiForgeryToken]
         [EnableRateLimiting("AuthPolicy")]
         public async Task<IActionResult> ForgotPassword(
-            ForgotPasswordViewModel model)
+     ForgotPasswordViewModel model)
         {
             if (!ModelState.IsValid)
             {
@@ -518,27 +556,64 @@ namespace SecurityMasterclass.WebUI.Controllers
                 model.Email.Trim();
 
 
-            var user =
-                await _userManager.FindByEmailAsync(
-                    email
-                );
+            var normalizedEmail =
+                _userManager.NormalizeEmail(email);
 
 
-            // =====================================================
-            // ACCOUNT ENUMERATION KORUMASI
-            // =====================================================
-            // Kullanıcı yoksa veya e-posta henüz doğrulanmamışsa
-            // dışarıya aynı cevap verilir.
+            var users =
+                await _userManager.Users
+                    .Where(x =>
+                        x.NormalizedEmail == normalizedEmail)
+                    .Take(2)
+                    .ToListAsync();
 
-            if (user == null ||
-                !await _userManager
-                    .IsEmailConfirmedAsync(user))
+
+            const string successMessage =
+                "Eğer bu e-posta adresi sistemde kayıtlıysa, " +
+                "şifre sıfırlama bağlantısı gönderildi.";
+
+
+            // =========================================================
+            // USER CHECK
+            // =========================================================
+            // Kullanıcı bulunamazsa veya aynı e-posta birden fazla
+            // kullanıcıya aitse hesap bilgisi sızdırmıyoruz.
+            // =========================================================
+
+            if (users.Count != 1)
             {
-                return Content(
-                    "Eğer bu email adresi sistemde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi."
+                TempData["ForgotPasswordSuccess"] =
+                    successMessage;
+
+                return RedirectToAction(
+                    nameof(ForgotPassword)
                 );
             }
 
+
+            var user =
+                users[0];
+
+
+            // =========================================================
+            // EMAIL CONFIRMATION CHECK
+            // =========================================================
+
+            if (!await _userManager
+                .IsEmailConfirmedAsync(user))
+            {
+                TempData["ForgotPasswordSuccess"] =
+                    successMessage;
+
+                return RedirectToAction(
+                    nameof(ForgotPassword)
+                );
+            }
+
+
+            // =========================================================
+            // PASSWORD RESET TOKEN
+            // =========================================================
 
             var token =
                 await _userManager
@@ -547,17 +622,19 @@ namespace SecurityMasterclass.WebUI.Controllers
                     );
 
 
+            // =========================================================
+            // RESET LINK
+            // =========================================================
+
             var resetLink =
                 Url.Action(
                     "ResetPassword",
                     "Login",
                     new
                     {
-                        email =
-                            email,
-
-                        token =
-                            token
+                        userId = user.Id,
+                        email = email,
+                        token = token
                     },
                     Request.Scheme
                 );
@@ -566,32 +643,47 @@ namespace SecurityMasterclass.WebUI.Controllers
             if (string.IsNullOrWhiteSpace(
                 resetLink))
             {
-                return Content(
-                    "Eğer bu email adresi sistemde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi."
+                TempData["ForgotPasswordSuccess"] =
+                    successMessage;
+
+                return RedirectToAction(
+                    nameof(ForgotPassword)
                 );
             }
 
+
+            // =========================================================
+            // SEND EMAIL
+            // =========================================================
 
             await _emailService.SendEmailAsync(
                 email,
                 "Şifre Sıfırlama",
                 $@"
-                <h3>Şifre Sıfırlama</h3>
+        <h3>Şifre Sıfırlama</h3>
 
-                <p>
-                    Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:
-                </p>
+        <p>
+            Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:
+        </p>
 
-                <p>
-                    <a href='{resetLink}'>
-                        Şifremi Sıfırla
-                    </a>
-                </p>"
+        <p>
+            <a href='{resetLink}'>
+                Şifremi Sıfırla
+            </a>
+        </p>"
             );
 
 
-            return Content(
-                "Eğer bu email adresi sistemde kayıtlıysa, şifre sıfırlama bağlantısı gönderildi."
+            // =========================================================
+            // SUCCESS
+            // =========================================================
+
+            TempData["ForgotPasswordSuccess"] =
+                successMessage;
+
+
+            return RedirectToAction(
+                nameof(ForgotPassword)
             );
         }
 
@@ -602,30 +694,26 @@ namespace SecurityMasterclass.WebUI.Controllers
 
         [HttpGet]
         public IActionResult ResetPassword(
-            string email,
-            string token,
-            bool isInvitation = false)
+     string userId,
+     string email,
+     string token,
+     bool isInvitation = false)
         {
-            if (string.IsNullOrWhiteSpace(email) ||
+            if (string.IsNullOrWhiteSpace(userId) ||
+                string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(token))
             {
                 return BadRequest();
             }
 
-
             var model =
                 new ResetPasswordViewModel
                 {
-                    Email =
-                        email,
-
-                    Token =
-                        token,
-
-                    IsInvitation =
-                        isInvitation
+                    UserId = userId,
+                    Email = email,
+                    Token = token,
+                    IsInvitation = isInvitation
                 };
-
 
             return View(model);
         }
@@ -661,9 +749,9 @@ namespace SecurityMasterclass.WebUI.Controllers
 
 
             var user =
-                await _userManager.FindByEmailAsync(
-                    model.Email
-                );
+     await _userManager.FindByIdAsync(
+         model.UserId
+     );
 
 
             // Kullanıcı bilgisi dışarıya açıkça verilmez.

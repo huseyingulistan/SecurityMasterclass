@@ -89,11 +89,14 @@
 
             </a>
 
+
             <!-- =================================================
                  SECURITY SETTINGS
                  ================================================= -->
 
-            <article class="settings-card">
+            <a asp-controller="SystemSettings"
+               asp-action="Security"
+               class="settings-card settings-card-link">
 
                 <div class="settings-card-icon">
 
@@ -135,18 +138,20 @@
 
                 </div>
 
-                <span class="settings-card-status">
-                    Yakında
+                <span class="settings-card-status settings-card-status-active">
+                    Aktif
                 </span>
 
-            </article>
+            </a>
 
 
             <!-- =================================================
                  NOTIFICATION SETTINGS
                  ================================================= -->
 
-            <article class="settings-card">
+            <a asp-controller="SystemSettings"
+               asp-action="Notification"
+               class="settings-card settings-card-link">
 
                 <div class="settings-card-icon">
 
@@ -187,17 +192,19 @@
                 </div>
 
                 <span class="settings-card-status">
-                    Yakında
+                    Yapılandırılıyor
                 </span>
 
-            </article>
+            </a>
 
 
             <!-- =================================================
                  EMAIL SETTINGS
                  ================================================= -->
 
-            <article class="settings-card">
+            <a asp-controller="SystemSettings"
+               asp-action="Email"
+               class="settings-card settings-card-link">
 
                 <div class="settings-card-icon">
                     ✉
@@ -214,24 +221,26 @@
                     </h2>
 
                     <p>
-                        Sistem e-postaları, davet mesajları ve
+                        SMTP sunucusu, gönderen bilgileri ve
                         e-posta servis yapılandırmalarını yönetin.
                     </p>
 
                 </div>
 
-                <span class="settings-card-status">
-                    Yakında
+                <span class="settings-card-status settings-card-status-active">
+                    Aktif
                 </span>
 
-            </article>
+            </a>
 
 
             <!-- =================================================
                  SYSTEM INFORMATION
                  ================================================= -->
 
-            <article class="settings-card">
+            <a asp-controller="SystemSettings"
+               asp-action="SystemInformation"
+               class="settings-card settings-card-link">
 
                 <div class="settings-card-icon">
                     ◫
@@ -248,24 +257,26 @@
                     </h2>
 
                     <p>
-                        Uygulama sürümü, ortam bilgisi ve sistem
-                        durumunu görüntüleyin.
+                        Uygulama sürümü, ortam bilgisi ve
+                        sistem durumunu görüntüleyin.
                     </p>
 
                 </div>
 
-                <span class="settings-card-status settings-card-status-active">
-                    Aktif
+                <span class="settings-card-status">
+                    Yapılandırılıyor
                 </span>
 
-            </article>
+            </a>
 
 
             <!-- =================================================
                  MAINTENANCE
                  ================================================= -->
 
-            <article class="settings-card">
+            <a asp-controller="SystemSettings"
+               asp-action="Maintenance"
+               class="settings-card settings-card-link">
 
                 <div class="settings-card-icon">
                     ◇
@@ -289,10 +300,11 @@
                 </div>
 
                 <span class="settings-card-status">
-                    Yakında
+                    Yapılandırılıyor
                 </span>
 
-            </article>
+            </a>
+
 
         </section>
 

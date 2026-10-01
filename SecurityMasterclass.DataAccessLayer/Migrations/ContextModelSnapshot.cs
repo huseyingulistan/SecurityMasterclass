@@ -347,6 +347,43 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
                     b.ToTable("CompanyRoles");
                 });
 
+            modelBuilder.Entity("SecurityMasterclass.EntityLayer.Concrete.EmailSetting", b =>
+                {
+                    b.Property<int>("EmailSettingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EmailSettingId"));
+
+                    b.Property<bool>("EnableSsl")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Host")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Port")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SenderEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SenderName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("EmailSettingId");
+
+                    b.ToTable("EmailSettings");
+                });
+
             modelBuilder.Entity("SecurityMasterclass.EntityLayer.Concrete.Message", b =>
                 {
                     b.Property<int>("MessageId")
@@ -398,6 +435,37 @@ namespace SecurityMasterclass.DataAccessLayer.Migrations
                     b.HasIndex("CompanyId");
 
                     b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("SecurityMasterclass.EntityLayer.Concrete.NotificationSetting", b =>
+                {
+                    b.Property<int>("NotificationSettingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NotificationSettingId"));
+
+                    b.Property<bool>("EnableEmailNotifications")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EnableInAppNotifications")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EnableMessageNotifications")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EnableSecurityNotifications")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EnableSystemNotifications")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("NotificationSettingId");
+
+                    b.ToTable("NotificationSettings");
                 });
 
             modelBuilder.Entity("SecurityMasterclass.EntityLayer.Concrete.SecurityEvent", b =>

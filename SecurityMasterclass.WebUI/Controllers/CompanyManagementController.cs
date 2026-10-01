@@ -15,15 +15,18 @@ namespace SecurityMasterclass.WebUI.Controllers
         private readonly Context _context;
         private readonly UserManager<AppUser> _userManager;
         private readonly IEmailService _emailService;
+        private readonly ISecuritySettingsService _securitySettingsService;
 
         public CompanyManagementController(
-            Context context,
-            UserManager<AppUser> userManager,
-            IEmailService emailService)
+     Context context,
+     UserManager<AppUser> userManager,
+     IEmailService emailService,
+     ISecuritySettingsService securitySettingsService)
         {
             _context = context;
             _userManager = userManager;
             _emailService = emailService;
+            _securitySettingsService = securitySettingsService;
         }
 
 
@@ -626,25 +629,32 @@ namespace SecurityMasterclass.WebUI.Controllers
             // EMAIL KONTROLÜ
             // =====================================================
 
-            var existingEmail =
-                await _userManager
-                    .FindByEmailAsync(
+            var securitySettings =
+       await _securitySettingsService.GetAsync();
+
+
+            // =====================================================
+            // BENZERSİZ E-POSTA KONTROLÜ
+            // =====================================================
+
+            if (securitySettings.RequireUniqueEmail)
+            {
+                var existingEmail =
+                    await _userManager.FindByEmailAsync(
                         model.Email.Trim()
                     );
 
+                if (existingEmail != null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.Email),
+                        "Bu e-posta adresi zaten kullanılıyor."
+                    );
 
-            if (existingEmail != null)
-            {
-                ModelState.AddModelError(
-                    nameof(model.Email),
-                    "Bu e-posta adresi zaten kullanılıyor."
-                );
+                    await LoadCompanyRoles();
 
-
-                await LoadCompanyRoles();
-
-
-                return View(model);
+                    return View(model);
+                }
             }
 
 
@@ -652,34 +662,27 @@ namespace SecurityMasterclass.WebUI.Controllers
             // KULLANICI OLUŞTUR
             // =====================================================
 
-            var user =
-                new AppUser
-                {
-                    Name =
-                        model.Name.Trim(),
 
-                    Surname =
-                        model.Surname.Trim(),
 
-                    UserName =
-                        model.UserName.Trim(),
+            var user = new AppUser
+            {
+                Name = model.Name.Trim(),
+                Surname = model.Surname.Trim(),
 
-                    Email =
-                        model.Email.Trim(),
+                UserName = model.UserName.Trim(),
+                Email = model.Email.Trim(),
 
-                    EmailConfirmed =
-                        false,
+                EmailConfirmed = false,
 
-                    CompanyId =
-                        currentUser.CompanyId,
+                LockoutEnabled =
+                    securitySettings.LockoutAllowedForNewUsers,
 
-                    CompanyRoleId =
-                        model.CompanyRoleId,
+                CompanyId =
+                    currentUser.CompanyId,
 
-                    IsActive =
-                        true
-                };
-
+                CompanyRoleId =
+                    model.CompanyRoleId
+            };
 
             var createResult =
                 await _userManager
@@ -747,23 +750,18 @@ namespace SecurityMasterclass.WebUI.Controllers
                     );
 
 
-            var invitationLink =
-                Url.Action(
-                    "ResetPassword",
-                    "Login",
-                    new
-                    {
-                        email =
-                            user.Email,
-
-                        token =
-                            invitationToken,
-
-                        isInvitation =
-                            true
-                    },
-                    Request.Scheme
-                );
+            var invitationLink = Url.Action(
+    "ResetPassword",
+    "Login",
+    new
+    {
+        userId = user.Id,
+        email = user.Email,
+        token = invitationToken,
+        isInvitation = true
+    },
+    Request.Scheme
+);
 
 
             if (string.IsNullOrWhiteSpace(

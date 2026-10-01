@@ -11,5 +11,7 @@
         public string ConfirmPassword { get; set; }
 
         public bool IsInvitation { get; set; }
+
+        public string UserId { get; set; } = string.Empty;
     }
 }

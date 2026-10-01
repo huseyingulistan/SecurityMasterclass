@@ -1,0 +1,430 @@
+﻿@model SecurityMasterclass.WebUI.Models.SystemInformationViewModel
+
+@{
+    ViewData["Title"] = "Sistem Bilgileri";
+
+    var databaseIsActive =
+        Model.DatabaseStatus == "Bağlantı Aktif";
+}
+
+<link rel="stylesheet"
+      href="~/css/system-settings-general.css"
+      asp-append-version="true" />
+
+
+<div class="general-settings-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="general-settings-header mb-4">
+
+        <div>
+
+            <span class="general-settings-eyebrow">
+                SİSTEM AYARLARI
+            </span>
+
+            <h1 class="mb-2">
+                Sistem Bilgileri
+            </h1>
+
+            <p class="mb-0">
+                Uygulamanın çalışma ortamı, altyapısı ve
+                veritabanı durumunu görüntüleyin.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="SystemSettings"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Sistem Ayarlarına Dön
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATUS SUMMARY
+         ===================================================== -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- APPLICATION -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="text-secondary mb-2">
+                        Uygulama
+                    </div>
+
+                    <h2 class="h4 mb-2">
+                        @Model.ApplicationName
+                    </h2>
+
+                    <div class="text-secondary">
+                        Sürüm @Model.ApplicationVersion
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ENVIRONMENT -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="text-secondary mb-2">
+                        Çalışma Ortamı
+                    </div>
+
+                    <h2 class="h4 mb-2">
+                        @Model.EnvironmentName
+                    </h2>
+
+                    <div class="text-secondary">
+                        ASP.NET Core Environment
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATABASE -->
+
+        <div class="col-xl-4 col-md-12">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="text-secondary mb-2">
+                        Veritabanı
+                    </div>
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center
+                                gap-3">
+
+                        <div>
+
+                            <h2 class="h4 mb-2">
+                                @Model.DatabaseName
+                            </h2>
+
+                            <div class="text-secondary">
+                                SQL Server bağlantı durumu
+                            </div>
+
+                        </div>
+
+
+                        @if (databaseIsActive)
+                        {
+                            <span class="badge bg-success px-3 py-2">
+                                Aktif
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger px-3 py-2">
+                                @Model.DatabaseStatus
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SYSTEM DETAILS
+         ===================================================== -->
+
+    <div class="row g-4">
+
+
+        <!-- APPLICATION DETAILS -->
+
+        <div class="col-xl-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h2 class="h4 mb-2">
+                            Uygulama Bilgileri
+                        </h2>
+
+                        <p class="text-secondary mb-0">
+                            Çalışan uygulama ve .NET ortamı bilgileri.
+                        </p>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center
+                                py-3
+                                border-bottom">
+
+                        <span class="text-secondary">
+                            Uygulama Adı
+                        </span>
+
+                        <strong>
+                            @Model.ApplicationName
+                        </strong>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center
+                                py-3
+                                border-bottom">
+
+                        <span class="text-secondary">
+                            Uygulama Sürümü
+                        </span>
+
+                        <strong>
+                            @Model.ApplicationVersion
+                        </strong>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center
+                                py-3
+                                border-bottom">
+
+                        <span class="text-secondary">
+                            Ortam
+                        </span>
+
+                        <strong>
+                            @Model.EnvironmentName
+                        </strong>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center
+                                py-3">
+
+                        <span class="text-secondary">
+                            .NET
+                        </span>
+
+                        <strong>
+                            @Model.FrameworkVersion
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVER DETAILS -->
+
+        <div class="col-xl-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h2 class="h4 mb-2">
+                            Sunucu Bilgileri
+                        </h2>
+
+                        <p class="text-secondary mb-0">
+                            Uygulamanın çalıştığı sistem ve makine bilgileri.
+                        </p>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-start
+                                gap-4
+                                py-3
+                                border-bottom">
+
+                        <span class="text-secondary">
+                            Makine Adı
+                        </span>
+
+                        <strong class="text-end">
+                            @Model.MachineName
+                        </strong>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-start
+                                gap-4
+                                py-3
+                                border-bottom">
+
+                        <span class="text-secondary">
+                            İşletim Sistemi
+                        </span>
+
+                        <strong class="text-end">
+                            @Model.OperatingSystem
+                        </strong>
+
+                    </div>
+
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center
+                                py-3">
+
+                        <span class="text-secondary">
+                            Sunucu Tarihi
+                        </span>
+
+                        <strong>
+                            @Model.ServerTime.ToString("dd.MM.yyyy HH:mm:ss")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DATABASE DETAILS -->
+
+        <div class="col-12">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-start
+                                gap-4
+                                flex-wrap">
+
+                        <div>
+
+                            <h2 class="h4 mb-2">
+                                Veritabanı Durumu
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Uygulamanın ana veritabanına erişim durumu.
+                            </p>
+
+                        </div>
+
+
+                        @if (databaseIsActive)
+                        {
+                            <span class="badge bg-success px-3 py-2">
+                                ● Bağlantı Aktif
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger px-3 py-2">
+                                ● @Model.DatabaseStatus
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <hr class="my-4" />
+
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <div class="text-secondary mb-2">
+                                Veritabanı Adı
+                            </div>
+
+                            <strong>
+                                @Model.DatabaseName
+                            </strong>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="text-secondary mb-2">
+                                Bağlantı Durumu
+                            </div>
+
+                            <strong>
+                                @Model.DatabaseStatus
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

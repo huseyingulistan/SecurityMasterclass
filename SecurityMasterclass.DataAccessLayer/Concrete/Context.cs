@@ -93,5 +93,9 @@ namespace SecurityMasterclass.DataAccessLayer.Concrete
 
         public DbSet<SecuritySetting> SecuritySettings { get; set; } = null!;
 
+        public DbSet<EmailSetting> EmailSettings { get; set; }
+
+        public DbSet<NotificationSetting> NotificationSettings { get; set; }
+
     }
 }

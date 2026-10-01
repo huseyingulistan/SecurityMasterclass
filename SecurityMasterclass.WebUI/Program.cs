@@ -3,14 +3,15 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using SecurityMasterclass.DataAccessLayer.Concrete;
 using SecurityMasterclass.EntityLayer.Concrete;
 using SecurityMasterclass.WebUI.Authorization;
 using SecurityMasterclass.WebUI.Hubs;
+using SecurityMasterclass.WebUI.Middleware;
 using SecurityMasterclass.WebUI.Services;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,6 +49,11 @@ builder.Services.AddScoped<
     SecuritySettingsService
 >();
 
+builder.Services.AddScoped<
+    INotificationSettingsService,
+    NotificationSettingsService
+>();
+
 
 // =========================================================
 // DATABASE
@@ -70,10 +76,9 @@ builder.Services
     .AddIdentity<AppUser, AppRole>(options =>
     {
         // E-posta doðrulanmadan giriþ yapýlamaz.
-        options.SignIn.RequireConfirmedEmail = true;
-
+        options.SignIn.RequireConfirmedEmail = false;
         // Ayný e-posta ile birden fazla kullanýcý oluþturulamaz.
-        options.User.RequireUniqueEmail = true;
+        options.User.RequireUniqueEmail = false;
 
 
         // =====================================================
@@ -105,7 +110,8 @@ builder.Services
         options.Lockout.AllowedForNewUsers = true;
     })
     .AddEntityFrameworkStores<Context>()
-    .AddDefaultTokenProviders();
+.AddSignInManager<DynamicSignInManager>()
+.AddDefaultTokenProviders();
 
 // =========================================================
 // DYNAMIC PASSWORD VALIDATOR
@@ -118,17 +124,34 @@ builder.Services.AddScoped<
     DynamicPasswordValidator
 >();
 
+
 // =========================================================
-// SECURITY STAMP
+// DYNAMIC USER VALIDATOR
 // =========================================================
 
-builder.Services.Configure<SecurityStampValidatorOptions>(
-    options =>
-    {
-        options.ValidationInterval =
-            TimeSpan.FromMinutes(1);
-    }
-);
+builder.Services.AddScoped<
+    IUserValidator<AppUser>,
+    DynamicUserValidator
+>();
+
+// =========================================================
+// DYNAMIC SECURITY STAMP VALIDATOR
+// =========================================================
+
+builder.Services.RemoveAll<ISecurityStampValidator>();
+
+builder.Services.AddScoped<
+    ISecurityStampValidator,
+    DynamicSecurityStampValidator
+>();
+
+
+builder.Services.AddScoped<
+    IDynamicLockoutService,
+    DynamicLockoutService
+>();
+
+
 
 
 // =========================================================
@@ -665,6 +688,13 @@ app.UseRateLimiter();
 
 app.UseAuthentication();
 
+
+
+// =========================================================
+// MAINTENANCE MODE
+// =========================================================
+
+app.UseMiddleware<MaintenanceModeMiddleware>();
 
 // =========================================================
 // AUTHORIZATION

@@ -1,0 +1,352 @@
+﻿@model SecurityMasterclass.WebUI.Models.NotificationSettingViewModel
+
+@{
+    ViewData["Title"] = "Bildirim Ayarları";
+}
+
+<link rel="stylesheet"
+      href="~/css/system-settings-general.css"
+      asp-append-version="true" />
+
+
+<div class="general-settings-page">
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="general-settings-header mb-4">
+
+        <div>
+
+            <span class="general-settings-eyebrow">
+                SİSTEM AYARLARI
+            </span>
+
+            <h1 class="mb-2">
+                Bildirim Ayarları
+            </h1>
+
+            <p class="mb-0">
+                Sistem genelindeki bildirim kanallarını ve
+                bildirim türlerini yönetin.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="SystemSettings"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            ← Sistem Ayarlarına Dön
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         SUCCESS MESSAGE
+         ===================================================== -->
+    @if (TempData["NotificationSettingsSuccess"] != null)
+    {
+        <div class="alert alert-success mb-4"
+             role="alert">
+
+            @TempData["NotificationSettingsSuccess"]
+
+        </div>
+    }
+
+
+    <form asp-controller="SystemSettings"
+          asp-action="Notification"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+
+        <div class="row g-4">
+
+
+            <!-- =================================================
+                 NOTIFICATION CHANNELS
+                 ================================================= -->
+
+            <div class="col-xl-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+
+                            <h2 class="h4 mb-2">
+                                Bildirim Kanalları
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Sistemin hangi kanallar üzerinden
+                                bildirim gönderebileceğini belirleyin.
+                            </p>
+
+                        </div>
+
+
+                        <!-- IN APP -->
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    gap-4
+                                    py-3
+                                    border-bottom">
+
+                            <div>
+
+                                <strong>
+                                    Uygulama İçi Bildirimler
+                                </strong>
+
+                                <div class="text-secondary mt-1">
+                                    Kullanıcılara platform içerisinde
+                                    bildirim gösterilmesini sağlar.
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-check form-switch">
+
+                                <input asp-for="EnableInAppNotifications"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       role="switch" />
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    gap-4
+                                    py-3">
+
+                            <div>
+
+                                <strong>
+                                    E-posta Bildirimleri
+                                </strong>
+
+                                <div class="text-secondary mt-1">
+                                    Uygun bildirimlerin e-posta
+                                    üzerinden gönderilmesine izin verir.
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-check form-switch">
+
+                                <input asp-for="EnableEmailNotifications"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       role="switch" />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 NOTIFICATION TYPES
+                 ================================================= -->
+
+            <div class="col-xl-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+
+                            <h2 class="h4 mb-2">
+                                Bildirim Türleri
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Hangi olay kategorilerinin bildirim
+                                oluşturabileceğini belirleyin.
+                            </p>
+
+                        </div>
+
+
+                        <!-- SECURITY -->
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    gap-4
+                                    py-3
+                                    border-bottom">
+
+                            <div>
+
+                                <strong>
+                                    Güvenlik Bildirimleri
+                                </strong>
+
+                                <div class="text-secondary mt-1">
+                                    Kritik güvenlik olayları ve
+                                    hesap hareketleri.
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-check form-switch">
+
+                                <input asp-for="EnableSecurityNotifications"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       role="switch" />
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    gap-4
+                                    py-3
+                                    border-bottom">
+
+                            <div>
+
+                                <strong>
+                                    Mesaj Bildirimleri
+                                </strong>
+
+                                <div class="text-secondary mt-1">
+                                    Yeni dahili mesajlar ve mesaj
+                                    hareketleri.
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-check form-switch">
+
+                                <input asp-for="EnableMessageNotifications"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       role="switch" />
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SYSTEM -->
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    gap-4
+                                    py-3">
+
+                            <div>
+
+                                <strong>
+                                    Sistem Bildirimleri
+                                </strong>
+
+                                <div class="text-secondary mt-1">
+                                    Sistem ve yönetim kaynaklı genel
+                                    bildirimler.
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-check form-switch">
+
+                                <input asp-for="EnableSystemNotifications"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       role="switch" />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 INFORMATION
+                 ================================================= -->
+
+            <div class="col-12">
+
+                <div class="alert alert-light border mb-0">
+
+                    <strong>
+                        Bildirim Politikası
+                    </strong>
+
+                    <div class="text-secondary mt-1">
+                        Bu ayarlar sistem genelinde uygulanır.
+                        Kullanıcı bazlı bildirim tercihleri v1 kapsamında
+                        kullanılmamaktadır.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ACTIONS
+                 ================================================= -->
+
+            <div class="col-12">
+
+                <div class="d-flex justify-content-end">
+
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+
+                        Ayarları Kaydet
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
